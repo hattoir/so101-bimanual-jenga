@@ -1,0 +1,22 @@
+{
+  "leader": {
+    "port": "COM8",
+    "serial_number": "5AE7044016",
+    "id": "so101_leader"
+  },
+  "follower": {
+    "port": "COM9",
+    "serial_number": "5AE7043971",
+    "id": "so101_follower"
+  },
+  "cameras": {
+    "wrist": {
+      "type": "opencv",
+      "index_or_path": 1,
+      "device_name": "Innomaker-U20CAM-1080p-S1",
+      "width": 640,
+      "height": 480,
+      "fps": 30
+    }
+  }
+}

@@ -1,0 +1,23 @@
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+MUJOCO_LOG.TXT
+wandb/
+.cache/
+*.mp4
+*.parquet
+.env
+
+# Ignore large intermediate outputs except shared XMLs & best trained Jenga models
+outputs/*
+!outputs/share_xml/
+!outputs/share_xml/**
+!outputs/train/
+outputs/train/*
+!outputs/train/bimanual_jenga/
+outputs/train/bimanual_jenga/*
+!outputs/train/bimanual_jenga/policy_best.pt
+!outputs/train/bimanual_jenga/vision_wood_best.pt
+!outputs/train/bimanual_jenga/STATUS_DASHBOARD.md

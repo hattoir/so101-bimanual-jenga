@@ -1,0 +1,1727 @@
+<?xml version="1.0" ?>
+<mujoco model="so101_10arm_paraballoon_frictional_grasp">
+  <compiler angle="radian" meshdir="assets" autolimits="true"/>
+  <option timestep="0.002" gravity="0 0 -9.81" integrator="implicitfast" cone="elliptic" impratio="30" solver="Newton" iterations="35" noslip_iterations="2"/>
+
+  <visual>
+    <headlight diffuse="0.62 0.62 0.62" ambient="0.38 0.38 0.40" specular="0.22 0.22 0.22"/>
+    <rgba haze="0.10 0.15 0.22 1"/>
+    <global azimuth="135" elevation="-28" offwidth="1280" offheight="720"/>
+    <map force="0.1" zfar="10"/>
+  </visual>
+
+  <default>
+    <default class="so101_arm">
+      <joint damping="1.0" frictionloss="0.08" armature="0.005"/>
+      <position kp="85"/>
+      <default class="visual">
+        <geom type="mesh" contype="0" conaffinity="0" group="2"/>
+      </default>
+      <default class="collision">
+        <geom group="3" friction="0.8 0.02 0.002" condim="4"/>
+      </default>
+    </default>
+    <default class="sts3215">
+      <geom contype="0" conaffinity="0"/>
+      <joint damping="0.70" frictionloss="0.05" armature="0.028"/>
+      <position kp="90.0" kv="3.8" forcerange="-5.5 5.5"/>
+    </default>
+  </default>
+
+  <asset>
+    <mesh file="waveshare_mounting_plate_so101_v2.stl"/>
+    <mesh file="sts3215_03a_v1.stl"/>
+    <mesh file="motor_holder_so101_base_v1.stl"/>
+    <mesh file="wrist_roll_follower_so101_v1.stl"/>
+    <mesh file="moving_jaw_so101_v1.stl"/>
+    <mesh file="base_motor_holder_so101_v1.stl"/>
+    <mesh file="upper_arm_so101_v1.stl"/>
+    <mesh file="wrist_roll_pitch_so101_v2.stl"/>
+    <mesh file="under_arm_so101_v1.stl"/>
+    <mesh file="rotation_pitch_so101_v1.stl"/>
+    <mesh file="motor_holder_so101_wrist_v1.stl"/>
+    <mesh file="sts3215_03a_no_horn_v1.stl"/>
+    <mesh file="base_so101_v2.stl"/>
+    <mesh file="wrist_camera_mount_so101_v1.stl" scale="0.001 0.001 0.001"/>
+    <mesh file="wrist_camera_so101_v1.stl"/>
+
+    <texture type="skybox" builtin="gradient" rgb1="0.22 0.34 0.52" rgb2="0.06 0.09 0.15" width="512" height="3072"/>
+    <texture type="2d" name="groundplane" builtin="checker" mark="edge" rgb1="0.18 0.22 0.28" rgb2="0.13 0.16 0.21" markrgb="0.38 0.44 0.52" width="512" height="512"/>
+    <material name="groundplane" texture="groundplane" texuniform="true" texrepeat="4 4" reflectance="0.14"/>
+    <material name="servo_black" rgba="0.12 0.12 0.14 1.0" specular="0.25"/>
+  </asset>
+
+  <worldbody>
+    <light pos="0.0 0.0 2.4" dir="0 0 -1" directional="true" diffuse="0.78 0.78 0.76"/>
+    <light pos="1.2 1.0 1.6" dir="-0.5 -0.4 -1" directional="false" diffuse="0.42 0.42 0.46"/>
+    <light pos="-1.2 -1.0 1.6" dir="0.5 0.4 -1" directional="false" diffuse="0.38 0.40 0.45"/>
+    <geom name="floor" size="2.0 2.0 0.05" pos="0 0 0" type="plane" material="groundplane" contype="1" conaffinity="7" friction="0.8 0.01 0.001"/>
+
+    <!-- Center stage ring marker -->
+    <site name="stage_center" pos="0 0 0.002" type="cylinder" size="0.72 0.001" rgba="0.35 0.45 0.60 0.25"/>
+
+    <!-- Overview & Multi-Angle Cameras -->
+    <camera name="overview" pos="1.38 -1.05 0.98" xyaxes="0.606 0.795 0 -0.365 0.278 0.889" fovy="46"/>
+    <camera name="top" pos="0.0 0.0 1.95" xyaxes="1 0 0 0 1 0" fovy="48"/>
+    <camera name="low_side" pos="1.42 0.0 0.36" xyaxes="0 1 0 -0.14 0 0.99" fovy="44"/>
+    <camera name="grip_closeup" pos="0.46 -0.24 0.34" xyaxes="0.52 0.85 0 -0.26 0.16 0.95" fovy="34"/>
+
+    <!-- Circular Pedestals for 10 SO-101 Arms -->
+    <body name="pedestal_0" pos="0.7200 0.0000 0.0400" quat="0.000000 0 0 1.000000">
+      <geom name="pedestal_geom_0" type="cylinder" size="0.058 0.0400" rgba="0.20 0.23 0.28 1.0" contype="0" conaffinity="0"/>
+      <geom name="pedestal_ring_0" type="cylinder" size="0.062 0.004" pos="0 0 0.0360" rgba="0.96 0.20 0.22 1.0" contype="0" conaffinity="0"/>
+    </body>
+    <body name="pedestal_1" pos="0.5825 0.4232 0.0400" quat="-0.309017 0 0 0.951057">
+      <geom name="pedestal_geom_1" type="cylinder" size="0.058 0.0400" rgba="0.20 0.23 0.28 1.0" contype="0" conaffinity="0"/>
+      <geom name="pedestal_ring_1" type="cylinder" size="0.062 0.004" pos="0 0 0.0360" rgba="0.98 0.52 0.12 1.0" contype="0" conaffinity="0"/>
+    </body>
+    <body name="pedestal_2" pos="0.2225 0.6848 0.0400" quat="-0.587785 0 0 0.809017">
+      <geom name="pedestal_geom_2" type="cylinder" size="0.058 0.0400" rgba="0.20 0.23 0.28 1.0" contype="0" conaffinity="0"/>
+      <geom name="pedestal_ring_2" type="cylinder" size="0.062 0.004" pos="0 0 0.0360" rgba="0.98 0.86 0.14 1.0" contype="0" conaffinity="0"/>
+    </body>
+    <body name="pedestal_3" pos="-0.2225 0.6848 0.0400" quat="-0.809017 0 0 0.587785">
+      <geom name="pedestal_geom_3" type="cylinder" size="0.058 0.0400" rgba="0.20 0.23 0.28 1.0" contype="0" conaffinity="0"/>
+      <geom name="pedestal_ring_3" type="cylinder" size="0.062 0.004" pos="0 0 0.0360" rgba="0.56 0.88 0.18 1.0" contype="0" conaffinity="0"/>
+    </body>
+    <body name="pedestal_4" pos="-0.5825 0.4232 0.0400" quat="-0.951057 0 0 0.309017">
+      <geom name="pedestal_geom_4" type="cylinder" size="0.058 0.0400" rgba="0.20 0.23 0.28 1.0" contype="0" conaffinity="0"/>
+      <geom name="pedestal_ring_4" type="cylinder" size="0.062 0.004" pos="0 0 0.0360" rgba="0.15 0.78 0.36 1.0" contype="0" conaffinity="0"/>
+    </body>
+    <body name="pedestal_5" pos="-0.7200 0.0000 0.0400" quat="-1.000000 0 0 0.000000">
+      <geom name="pedestal_geom_5" type="cylinder" size="0.058 0.0400" rgba="0.20 0.23 0.28 1.0" contype="0" conaffinity="0"/>
+      <geom name="pedestal_ring_5" type="cylinder" size="0.062 0.004" pos="0 0 0.0360" rgba="0.12 0.82 0.76 1.0" contype="0" conaffinity="0"/>
+    </body>
+    <body name="pedestal_6" pos="-0.5825 -0.4232 0.0400" quat="-0.951057 0 0 -0.309017">
+      <geom name="pedestal_geom_6" type="cylinder" size="0.058 0.0400" rgba="0.20 0.23 0.28 1.0" contype="0" conaffinity="0"/>
+      <geom name="pedestal_ring_6" type="cylinder" size="0.062 0.004" pos="0 0 0.0360" rgba="0.18 0.62 0.96 1.0" contype="0" conaffinity="0"/>
+    </body>
+    <body name="pedestal_7" pos="-0.2225 -0.6848 0.0400" quat="-0.809017 0 0 -0.587785">
+      <geom name="pedestal_geom_7" type="cylinder" size="0.058 0.0400" rgba="0.20 0.23 0.28 1.0" contype="0" conaffinity="0"/>
+      <geom name="pedestal_ring_7" type="cylinder" size="0.062 0.004" pos="0 0 0.0360" rgba="0.26 0.36 0.96 1.0" contype="0" conaffinity="0"/>
+    </body>
+    <body name="pedestal_8" pos="0.2225 -0.6848 0.0400" quat="-0.587785 0 0 -0.809017">
+      <geom name="pedestal_geom_8" type="cylinder" size="0.058 0.0400" rgba="0.20 0.23 0.28 1.0" contype="0" conaffinity="0"/>
+      <geom name="pedestal_ring_8" type="cylinder" size="0.062 0.004" pos="0 0 0.0360" rgba="0.62 0.26 0.94 1.0" contype="0" conaffinity="0"/>
+    </body>
+    <body name="pedestal_9" pos="0.5825 -0.4232 0.0400" quat="-0.309017 0 0 -0.951057">
+      <geom name="pedestal_geom_9" type="cylinder" size="0.058 0.0400" rgba="0.20 0.23 0.28 1.0" contype="0" conaffinity="0"/>
+      <geom name="pedestal_ring_9" type="cylinder" size="0.062 0.004" pos="0 0 0.0360" rgba="0.94 0.24 0.68 1.0" contype="0" conaffinity="0"/>
+    </body>
+
+    <!-- ==================== ARM_0_ SO-101 ARM ==================== -->
+    <body name="arm_0_base" pos="0.72000 0.00000 0.08000" quat="0.000000 0 0 1.000000" childclass="so101_arm">
+      <inertial pos="0.0137179 -5.19711e-05 0.0334843" mass="0.147" fullinertia="0.000114686 0.000136117 0.000130364 -4.59787e-07 4.97151e-06 9.75275e-08"/>
+      <geom type="mesh" class="visual" pos="-0.00636471 -9.94414e-05 -0.0024" quat="0.5 0.5 0.5 0.5" mesh="base_motor_holder_so101_v1" rgba="0.96 0.20 0.22 1.0"/>
+      <geom type="mesh" class="visual" pos="-0.00636471 -8.97657e-09 -0.0024" quat="0.5 0.5 0.5 0.5" mesh="base_so101_v2" rgba="0.96 0.20 0.22 1.0"/>
+      <geom type="mesh" class="visual" pos="0.0263353 -8.97657e-09 0.0437" quat="1 0 0 0" mesh="sts3215_03a_v1" material="servo_black"/>
+      <geom type="mesh" class="visual" pos="-0.0309827 -0.000199441 0.0474" quat="0.5 0.5 0.5 0.5" mesh="waveshare_mounting_plate_so101_v2" rgba="0.96 0.20 0.22 1.0"/>
+      <site group="3" name="arm_0_baseframe" pos="0 0 0" quat="1 0 0 0"/>
+
+      <body name="arm_0_shoulder" pos="0.0388353 -8.97657e-09 0.0624" quat="3.56167e-16 1.22818e-15 -1 -4.14635e-16">
+        <joint axis="0 0 1" name="arm_0_shoulder_pan" type="hinge" range="-1.91986218 1.91986218" class="sts3215"/>
+        <inertial pos="-0.0307604 -1.66727e-05 -0.0252713" mass="0.100006" fullinertia="8.3759e-05 8.10403e-05 2.39783e-05 7.55525e-08 -1.16342e-06 1.54663e-07"/>
+        <geom type="mesh" class="visual" pos="-0.0303992 0.000422241 -0.0417" quat="0.5 0.5 0.5 -0.5" mesh="sts3215_03a_v1" material="servo_black"/>
+        <geom type="mesh" class="visual" pos="-0.0675992 -0.000177759 0.0158499" quat="0.5 0.5 -0.5 0.5" mesh="motor_holder_so101_base_v1" rgba="0.96 0.20 0.22 1.0"/>
+        <geom type="mesh" class="visual" pos="0.0122008 2.22413e-05 0.0464" quat="0.707107 -0.707107 0 0" mesh="rotation_pitch_so101_v1" rgba="0.96 0.20 0.22 1.0"/>
+
+        <body name="arm_0_upper_arm" pos="-0.0303992 -0.0182778 -0.0542" quat="0.5 -0.5 -0.5 -0.5">
+          <joint axis="0 0 1" name="arm_0_shoulder_lift" type="hinge" range="-1.74532925 1.74532925" class="sts3215"/>
+          <inertial pos="-0.0898471 -0.00838224 0.0184089" mass="0.103" fullinertia="4.08002e-05 0.000147318 0.000142487 -1.97819e-05 -4.03016e-08 8.97326e-09"/>
+          <geom type="mesh" class="visual" pos="-0.11257 -0.0155 0.0187" quat="0 -0.707107 0.707107 0" mesh="sts3215_03a_v1" material="servo_black"/>
+          <geom type="mesh" class="visual" pos="-0.065085 0.012 0.0182" quat="0 1 0 0" mesh="upper_arm_so101_v1" rgba="0.96 0.20 0.22 1.0"/>
+
+          <body name="arm_0_lower_arm" pos="-0.11257 -0.028 0" quat="0.707107 0 0 0.707107">
+            <joint axis="0 0 1" name="arm_0_elbow_flex" type="hinge" range="-1.69 1.69" class="sts3215"/>
+            <inertial pos="-0.0980701 0.00324376 0.0182831" mass="0.104" fullinertia="2.87438e-05 0.000159844 0.00014529 7.41152e-06 1.26409e-06 -4.90188e-08"/>
+            <geom type="mesh" class="visual" pos="-0.0648499 -0.032 0.0182" quat="0 1 0 0" mesh="under_arm_so101_v1" rgba="0.96 0.20 0.22 1.0"/>
+            <geom type="mesh" class="visual" pos="-0.0648499 -0.032 0.018" quat="0 -1 0 0" mesh="motor_holder_so101_wrist_v1" rgba="0.96 0.20 0.22 1.0"/>
+            <geom type="mesh" class="visual" pos="-0.1224 0.0052 0.0187" quat="0 0 1 0" mesh="sts3215_03a_v1" material="servo_black"/>
+
+            <body name="arm_0_wrist" pos="-0.1349 0.0052 0" quat="0.707107 0 0 -0.707107">
+              <joint axis="0 0 1" name="arm_0_wrist_flex" type="hinge" range="-1.65806285 1.65806273" class="sts3215"/>
+              <inertial pos="-0.000103312 -0.0386143 0.0281156" mass="0.079" fullinertia="3.68263e-05 2.5391e-05 2.1e-05 1.7893e-08 -5.28128e-08 3.6412e-06"/>
+              <geom type="mesh" class="visual" pos="0 -0.0424 0.0306" quat="0.5 0.5 0.5 -0.5" mesh="sts3215_03a_no_horn_v1" material="servo_black"/>
+              <geom type="mesh" class="visual" pos="0 -0.028 0.0181" quat="0.5 -0.5 -0.5 -0.5" mesh="wrist_roll_pitch_so101_v2" rgba="0.96 0.20 0.22 1.0"/>
+
+              <body name="arm_0_gripper" pos="0 -0.0611 0.0181" quat="0.0172091 -0.0172091 0.706897 0.706897">
+                <joint axis="0 0 1" name="arm_0_wrist_roll" type="hinge" range="-2.7438473 2.84120631" class="sts3215"/>
+                <inertial pos="0.000213627 0.000245138 -0.025187" mass="0.087" fullinertia="2.75087e-05 4.33657e-05 3.45059e-05 -3.35241e-07 -5.7352e-06 -5.17847e-08"/>
+                <geom type="mesh" class="visual" pos="0.0077 0.0001 -0.0234" quat="0.707107 -0.707107 0 0" mesh="sts3215_03a_v1" material="servo_black"/>
+                <geom type="mesh" class="visual" pos="0 -0.000218214 0.000949706" quat="0 1 0 0" mesh="wrist_roll_follower_so101_v1" rgba="0.96 0.20 0.22 1.0"/>
+                <!-- Bottom Fixed Jaw Elastomeric Rubber Tape Pad -->
+                <geom name="arm_0_fixed_rubber" type="box" pos="-0.0110 0.0 -0.0750" size="0.0058 0.0140 0.0220" rgba="0.10 0.11 0.13 1.0" friction="3.2 0.10 0.01" condim="4" priority="2" solref="0.006 1.0" solimp="0.90 0.98 0.001" contype="2" conaffinity="2"/>
+                <geom name="arm_0_fixed_rubber_rib" type="capsule" fromto="-0.0044 -0.015 -0.088 -0.0044 0.015 -0.088" size="0.0025" rgba="0.06 0.06 0.08 1.0" friction="3.2 0.10 0.01" condim="4" priority="2" solref="0.005 1.0" solimp="0.92 0.99 0.001" contype="2" conaffinity="2"/>
+                <geom name="arm_0_fixed_rubber_back_rib" type="capsule" fromto="-0.0044 -0.015 -0.061 -0.0044 0.015 -0.061" size="0.0025" rgba="0.06 0.06 0.08 1.0" friction="3.2 0.10 0.01" condim="4" priority="2" solref="0.005 1.0" solimp="0.92 0.99 0.001" contype="2" conaffinity="2"/>
+                <geom name="arm_0_fixed_rubber_cheek_l" type="box" pos="-0.0020 -0.0165 -0.0750" size="0.0055 0.0020 0.0180" rgba="0.08 0.09 0.11 1.0" friction="3.2 0.10 0.01" condim="4" priority="2" contype="2" conaffinity="2"/>
+                <geom name="arm_0_fixed_rubber_cheek_r" type="box" pos="-0.0020 0.0165 -0.0750" size="0.0055 0.0020 0.0180" rgba="0.08 0.09 0.11 1.0" friction="3.2 0.10 0.01" condim="4" priority="2" contype="2" conaffinity="2"/>
+                <geom name="arm_0_fixed_rubber_stripe" type="box" pos="-0.0110 0.0 -0.0750" size="0.0046 0.0155 0.0210" rgba="0.95 0.55 0.10 0.95" contype="0" conaffinity="0" group="2"/>
+                <site group="3" name="arm_0_gripperframe" pos="-0.004 0.0 -0.075" quat="0.707107 0 0.707107 0"/>
+
+                <body name="arm_0_wrist_camera_mount" pos="-0.0150 0.0240 -0.0315" quat="0.499798 -0.500200 0.499802 -0.500200">
+                  <inertial pos="0 0 0" mass="0.02" diaginertia="1e-5 1e-5 1e-5"/>
+                  <geom type="mesh" class="visual" mesh="wrist_camera_mount_so101_v1" rgba="0.96 0.20 0.22 1.0"/>
+                  <body name="arm_0_wrist_camera" pos="-0.04941 -0.03813 0.0175" quat="0.379787 -0.596458 -0.379788 -0.596456">
+                    <inertial pos="0 0 0" mass="0.015" diaginertia="1e-5 1e-5 1e-5"/>
+                    <geom type="mesh" class="visual" mesh="wrist_camera_so101_v1" material="servo_black"/>
+                    <camera name="arm_0_wrist" pos="0 0 0.024" quat="0.091069 0.715304 0.692136 -0.031529" fovy="70"/>
+                  </body>
+                </body>
+
+                <body name="arm_0_moving_jaw" pos="0.0202 0.0188 -0.0234" quat="0.707107 0.707107 0 0">
+                  <joint axis="0 0 1" name="arm_0_gripper" type="hinge" range="-0.17453298 1.7453292" class="sts3215"/>
+                  <inertial pos="-0.00157495 -0.0300244 0.0192755" mass="0.012" fullinertia="6.61427e-06 1.89032e-06 5.28738e-06 -3.19807e-07 -5.90717e-09 -1.09945e-07"/>
+                  <geom type="mesh" class="visual" pos="0 0 0.0189" quat="1 0 0 0" mesh="moving_jaw_so101_v1" rgba="0.96 0.20 0.22 1.0"/>
+                  <!-- Top Moving Jaw Elastomeric Rubber Tape Pad -->
+                  <geom name="arm_0_moving_rubber" type="box" pos="-0.0080 -0.0525 0.0188" size="0.0058 0.0220 0.0140" rgba="0.10 0.11 0.13 1.0" friction="3.2 0.10 0.01" condim="4" priority="2" solref="0.006 1.0" solimp="0.90 0.98 0.001" contype="2" conaffinity="2"/>
+                  <geom name="arm_0_moving_rubber_rib" type="capsule" fromto="-0.0130 -0.065 0.0038 -0.0130 -0.065 0.0338" size="0.0025" rgba="0.06 0.06 0.08 1.0" friction="3.2 0.10 0.01" condim="4" priority="2" solref="0.005 1.0" solimp="0.92 0.99 0.001" contype="2" conaffinity="2"/>
+                  <geom name="arm_0_moving_rubber_stripe" type="box" pos="-0.0080 -0.0525 0.0188" size="0.0046 0.0210 0.0155" rgba="0.95 0.55 0.10 0.95" contype="0" conaffinity="0" group="2"/>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+
+
+    <!-- ==================== ARM_1_ SO-101 ARM ==================== -->
+    <body name="arm_1_base" pos="0.58249 0.42321 0.08000" quat="-0.309017 0 0 0.951057" childclass="so101_arm">
+      <inertial pos="0.0137179 -5.19711e-05 0.0334843" mass="0.147" fullinertia="0.000114686 0.000136117 0.000130364 -4.59787e-07 4.97151e-06 9.75275e-08"/>
+      <geom type="mesh" class="visual" pos="-0.00636471 -9.94414e-05 -0.0024" quat="0.5 0.5 0.5 0.5" mesh="base_motor_holder_so101_v1" rgba="0.98 0.52 0.12 1.0"/>
+      <geom type="mesh" class="visual" pos="-0.00636471 -8.97657e-09 -0.0024" quat="0.5 0.5 0.5 0.5" mesh="base_so101_v2" rgba="0.98 0.52 0.12 1.0"/>
+      <geom type="mesh" class="visual" pos="0.0263353 -8.97657e-09 0.0437" quat="1 0 0 0" mesh="sts3215_03a_v1" material="servo_black"/>
+      <geom type="mesh" class="visual" pos="-0.0309827 -0.000199441 0.0474" quat="0.5 0.5 0.5 0.5" mesh="waveshare_mounting_plate_so101_v2" rgba="0.98 0.52 0.12 1.0"/>
+      <site group="3" name="arm_1_baseframe" pos="0 0 0" quat="1 0 0 0"/>
+
+      <body name="arm_1_shoulder" pos="0.0388353 -8.97657e-09 0.0624" quat="3.56167e-16 1.22818e-15 -1 -4.14635e-16">
+        <joint axis="0 0 1" name="arm_1_shoulder_pan" type="hinge" range="-1.91986218 1.91986218" class="sts3215"/>
+        <inertial pos="-0.0307604 -1.66727e-05 -0.0252713" mass="0.100006" fullinertia="8.3759e-05 8.10403e-05 2.39783e-05 7.55525e-08 -1.16342e-06 1.54663e-07"/>
+        <geom type="mesh" class="visual" pos="-0.0303992 0.000422241 -0.0417" quat="0.5 0.5 0.5 -0.5" mesh="sts3215_03a_v1" material="servo_black"/>
+        <geom type="mesh" class="visual" pos="-0.0675992 -0.000177759 0.0158499" quat="0.5 0.5 -0.5 0.5" mesh="motor_holder_so101_base_v1" rgba="0.98 0.52 0.12 1.0"/>
+        <geom type="mesh" class="visual" pos="0.0122008 2.22413e-05 0.0464" quat="0.707107 -0.707107 0 0" mesh="rotation_pitch_so101_v1" rgba="0.98 0.52 0.12 1.0"/>
+
+        <body name="arm_1_upper_arm" pos="-0.0303992 -0.0182778 -0.0542" quat="0.5 -0.5 -0.5 -0.5">
+          <joint axis="0 0 1" name="arm_1_shoulder_lift" type="hinge" range="-1.74532925 1.74532925" class="sts3215"/>
+          <inertial pos="-0.0898471 -0.00838224 0.0184089" mass="0.103" fullinertia="4.08002e-05 0.000147318 0.000142487 -1.97819e-05 -4.03016e-08 8.97326e-09"/>
+          <geom type="mesh" class="visual" pos="-0.11257 -0.0155 0.0187" quat="0 -0.707107 0.707107 0" mesh="sts3215_03a_v1" material="servo_black"/>
+          <geom type="mesh" class="visual" pos="-0.065085 0.012 0.0182" quat="0 1 0 0" mesh="upper_arm_so101_v1" rgba="0.98 0.52 0.12 1.0"/>
+
+          <body name="arm_1_lower_arm" pos="-0.11257 -0.028 0" quat="0.707107 0 0 0.707107">
+            <joint axis="0 0 1" name="arm_1_elbow_flex" type="hinge" range="-1.69 1.69" class="sts3215"/>
+            <inertial pos="-0.0980701 0.00324376 0.0182831" mass="0.104" fullinertia="2.87438e-05 0.000159844 0.00014529 7.41152e-06 1.26409e-06 -4.90188e-08"/>
+            <geom type="mesh" class="visual" pos="-0.0648499 -0.032 0.0182" quat="0 1 0 0" mesh="under_arm_so101_v1" rgba="0.98 0.52 0.12 1.0"/>
+            <geom type="mesh" class="visual" pos="-0.0648499 -0.032 0.018" quat="0 -1 0 0" mesh="motor_holder_so101_wrist_v1" rgba="0.98 0.52 0.12 1.0"/>
+            <geom type="mesh" class="visual" pos="-0.1224 0.0052 0.0187" quat="0 0 1 0" mesh="sts3215_03a_v1" material="servo_black"/>
+
+            <body name="arm_1_wrist" pos="-0.1349 0.0052 0" quat="0.707107 0 0 -0.707107">
+              <joint axis="0 0 1" name="arm_1_wrist_flex" type="hinge" range="-1.65806285 1.65806273" class="sts3215"/>
+              <inertial pos="-0.000103312 -0.0386143 0.0281156" mass="0.079" fullinertia="3.68263e-05 2.5391e-05 2.1e-05 1.7893e-08 -5.28128e-08 3.6412e-06"/>
+              <geom type="mesh" class="visual" pos="0 -0.0424 0.0306" quat="0.5 0.5 0.5 -0.5" mesh="sts3215_03a_no_horn_v1" material="servo_black"/>
+              <geom type="mesh" class="visual" pos="0 -0.028 0.0181" quat="0.5 -0.5 -0.5 -0.5" mesh="wrist_roll_pitch_so101_v2" rgba="0.98 0.52 0.12 1.0"/>
+
+              <body name="arm_1_gripper" pos="0 -0.0611 0.0181" quat="0.0172091 -0.0172091 0.706897 0.706897">
+                <joint axis="0 0 1" name="arm_1_wrist_roll" type="hinge" range="-2.7438473 2.84120631" class="sts3215"/>
+                <inertial pos="0.000213627 0.000245138 -0.025187" mass="0.087" fullinertia="2.75087e-05 4.33657e-05 3.45059e-05 -3.35241e-07 -5.7352e-06 -5.17847e-08"/>
+                <geom type="mesh" class="visual" pos="0.0077 0.0001 -0.0234" quat="0.707107 -0.707107 0 0" mesh="sts3215_03a_v1" material="servo_black"/>
+                <geom type="mesh" class="visual" pos="0 -0.000218214 0.000949706" quat="0 1 0 0" mesh="wrist_roll_follower_so101_v1" rgba="0.98 0.52 0.12 1.0"/>
+                <!-- Bottom Fixed Jaw Elastomeric Rubber Tape Pad -->
+                <geom name="arm_1_fixed_rubber" type="box" pos="-0.0110 0.0 -0.0750" size="0.0058 0.0140 0.0220" rgba="0.10 0.11 0.13 1.0" friction="3.2 0.10 0.01" condim="4" priority="2" solref="0.006 1.0" solimp="0.90 0.98 0.001" contype="2" conaffinity="2"/>
+                <geom name="arm_1_fixed_rubber_rib" type="capsule" fromto="-0.0044 -0.015 -0.088 -0.0044 0.015 -0.088" size="0.0025" rgba="0.06 0.06 0.08 1.0" friction="3.2 0.10 0.01" condim="4" priority="2" solref="0.005 1.0" solimp="0.92 0.99 0.001" contype="2" conaffinity="2"/>
+                <geom name="arm_1_fixed_rubber_back_rib" type="capsule" fromto="-0.0044 -0.015 -0.061 -0.0044 0.015 -0.061" size="0.0025" rgba="0.06 0.06 0.08 1.0" friction="3.2 0.10 0.01" condim="4" priority="2" solref="0.005 1.0" solimp="0.92 0.99 0.001" contype="2" conaffinity="2"/>
+                <geom name="arm_1_fixed_rubber_cheek_l" type="box" pos="-0.0020 -0.0165 -0.0750" size="0.0055 0.0020 0.0180" rgba="0.08 0.09 0.11 1.0" friction="3.2 0.10 0.01" condim="4" priority="2" contype="2" conaffinity="2"/>
+                <geom name="arm_1_fixed_rubber_cheek_r" type="box" pos="-0.0020 0.0165 -0.0750" size="0.0055 0.0020 0.0180" rgba="0.08 0.09 0.11 1.0" friction="3.2 0.10 0.01" condim="4" priority="2" contype="2" conaffinity="2"/>
+                <geom name="arm_1_fixed_rubber_stripe" type="box" pos="-0.0110 0.0 -0.0750" size="0.0046 0.0155 0.0210" rgba="0.95 0.55 0.10 0.95" contype="0" conaffinity="0" group="2"/>
+                <site group="3" name="arm_1_gripperframe" pos="-0.004 0.0 -0.075" quat="0.707107 0 0.707107 0"/>
+
+                <body name="arm_1_wrist_camera_mount" pos="-0.0150 0.0240 -0.0315" quat="0.499798 -0.500200 0.499802 -0.500200">
+                  <inertial pos="0 0 0" mass="0.02" diaginertia="1e-5 1e-5 1e-5"/>
+                  <geom type="mesh" class="visual" mesh="wrist_camera_mount_so101_v1" rgba="0.98 0.52 0.12 1.0"/>
+                  <body name="arm_1_wrist_camera" pos="-0.04941 -0.03813 0.0175" quat="0.379787 -0.596458 -0.379788 -0.596456">
+                    <inertial pos="0 0 0" mass="0.015" diaginertia="1e-5 1e-5 1e-5"/>
+                    <geom type="mesh" class="visual" mesh="wrist_camera_so101_v1" material="servo_black"/>
+                    <camera name="arm_1_wrist" pos="0 0 0.024" quat="0.091069 0.715304 0.692136 -0.031529" fovy="70"/>
+                  </body>
+                </body>
+
+                <body name="arm_1_moving_jaw" pos="0.0202 0.0188 -0.0234" quat="0.707107 0.707107 0 0">
+                  <joint axis="0 0 1" name="arm_1_gripper" type="hinge" range="-0.17453298 1.7453292" class="sts3215"/>
+                  <inertial pos="-0.00157495 -0.0300244 0.0192755" mass="0.012" fullinertia="6.61427e-06 1.89032e-06 5.28738e-06 -3.19807e-07 -5.90717e-09 -1.09945e-07"/>
+                  <geom type="mesh" class="visual" pos="0 0 0.0189" quat="1 0 0 0" mesh="moving_jaw_so101_v1" rgba="0.98 0.52 0.12 1.0"/>
+                  <!-- Top Moving Jaw Elastomeric Rubber Tape Pad -->
+                  <geom name="arm_1_moving_rubber" type="box" pos="-0.0080 -0.0525 0.0188" size="0.0058 0.0220 0.0140" rgba="0.10 0.11 0.13 1.0" friction="3.2 0.10 0.01" condim="4" priority="2" solref="0.006 1.0" solimp="0.90 0.98 0.001" contype="2" conaffinity="2"/>
+                  <geom name="arm_1_moving_rubber_rib" type="capsule" fromto="-0.0130 -0.065 0.0038 -0.0130 -0.065 0.0338" size="0.0025" rgba="0.06 0.06 0.08 1.0" friction="3.2 0.10 0.01" condim="4" priority="2" solref="0.005 1.0" solimp="0.92 0.99 0.001" contype="2" conaffinity="2"/>
+                  <geom name="arm_1_moving_rubber_stripe" type="box" pos="-0.0080 -0.0525 0.0188" size="0.0046 0.0210 0.0155" rgba="0.95 0.55 0.10 0.95" contype="0" conaffinity="0" group="2"/>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+
+
+    <!-- ==================== ARM_2_ SO-101 ARM ==================== -->
+    <body name="arm_2_base" pos="0.22249 0.68476 0.08000" quat="-0.587785 0 0 0.809017" childclass="so101_arm">
+      <inertial pos="0.0137179 -5.19711e-05 0.0334843" mass="0.147" fullinertia="0.000114686 0.000136117 0.000130364 -4.59787e-07 4.97151e-06 9.75275e-08"/>
+      <geom type="mesh" class="visual" pos="-0.00636471 -9.94414e-05 -0.0024" quat="0.5 0.5 0.5 0.5" mesh="base_motor_holder_so101_v1" rgba="0.98 0.86 0.14 1.0"/>
+      <geom type="mesh" class="visual" pos="-0.00636471 -8.97657e-09 -0.0024" quat="0.5 0.5 0.5 0.5" mesh="base_so101_v2" rgba="0.98 0.86 0.14 1.0"/>
+      <geom type="mesh" class="visual" pos="0.0263353 -8.97657e-09 0.0437" quat="1 0 0 0" mesh="sts3215_03a_v1" material="servo_black"/>
+      <geom type="mesh" class="visual" pos="-0.0309827 -0.000199441 0.0474" quat="0.5 0.5 0.5 0.5" mesh="waveshare_mounting_plate_so101_v2" rgba="0.98 0.86 0.14 1.0"/>
+      <site group="3" name="arm_2_baseframe" pos="0 0 0" quat="1 0 0 0"/>
+
+      <body name="arm_2_shoulder" pos="0.0388353 -8.97657e-09 0.0624" quat="3.56167e-16 1.22818e-15 -1 -4.14635e-16">
+        <joint axis="0 0 1" name="arm_2_shoulder_pan" type="hinge" range="-1.91986218 1.91986218" class="sts3215"/>
+        <inertial pos="-0.0307604 -1.66727e-05 -0.0252713" mass="0.100006" fullinertia="8.3759e-05 8.10403e-05 2.39783e-05 7.55525e-08 -1.16342e-06 1.54663e-07"/>
+        <geom type="mesh" class="visual" pos="-0.0303992 0.000422241 -0.0417" quat="0.5 0.5 0.5 -0.5" mesh="sts3215_03a_v1" material="servo_black"/>
+        <geom type="mesh" class="visual" pos="-0.0675992 -0.000177759 0.0158499" quat="0.5 0.5 -0.5 0.5" mesh="motor_holder_so101_base_v1" rgba="0.98 0.86 0.14 1.0"/>
+        <geom type="mesh" class="visual" pos="0.0122008 2.22413e-05 0.0464" quat="0.707107 -0.707107 0 0" mesh="rotation_pitch_so101_v1" rgba="0.98 0.86 0.14 1.0"/>
+
+        <body name="arm_2_upper_arm" pos="-0.0303992 -0.0182778 -0.0542" quat="0.5 -0.5 -0.5 -0.5">
+          <joint axis="0 0 1" name="arm_2_shoulder_lift" type="hinge" range="-1.74532925 1.74532925" class="sts3215"/>
+          <inertial pos="-0.0898471 -0.00838224 0.0184089" mass="0.103" fullinertia="4.08002e-05 0.000147318 0.000142487 -1.97819e-05 -4.03016e-08 8.97326e-09"/>
+          <geom type="mesh" class="visual" pos="-0.11257 -0.0155 0.0187" quat="0 -0.707107 0.707107 0" mesh="sts3215_03a_v1" material="servo_black"/>
+          <geom type="mesh" class="visual" pos="-0.065085 0.012 0.0182" quat="0 1 0 0" mesh="upper_arm_so101_v1" rgba="0.98 0.86 0.14 1.0"/>
+
+          <body name="arm_2_lower_arm" pos="-0.11257 -0.028 0" quat="0.707107 0 0 0.707107">
+            <joint axis="0 0 1" name="arm_2_elbow_flex" type="hinge" range="-1.69 1.69" class="sts3215"/>
+            <inertial pos="-0.0980701 0.00324376 0.0182831" mass="0.104" fullinertia="2.87438e-05 0.000159844 0.00014529 7.41152e-06 1.26409e-06 -4.90188e-08"/>
+            <geom type="mesh" class="visual" pos="-0.0648499 -0.032 0.0182" quat="0 1 0 0" mesh="under_arm_so101_v1" rgba="0.98 0.86 0.14 1.0"/>
+            <geom type="mesh" class="visual" pos="-0.0648499 -0.032 0.018" quat="0 -1 0 0" mesh="motor_holder_so101_wrist_v1" rgba="0.98 0.86 0.14 1.0"/>
+            <geom type="mesh" class="visual" pos="-0.1224 0.0052 0.0187" quat="0 0 1 0" mesh="sts3215_03a_v1" material="servo_black"/>
+
+            <body name="arm_2_wrist" pos="-0.1349 0.0052 0" quat="0.707107 0 0 -0.707107">
+              <joint axis="0 0 1" name="arm_2_wrist_flex" type="hinge" range="-1.65806285 1.65806273" class="sts3215"/>
+              <inertial pos="-0.000103312 -0.0386143 0.0281156" mass="0.079" fullinertia="3.68263e-05 2.5391e-05 2.1e-05 1.7893e-08 -5.28128e-08 3.6412e-06"/>
+              <geom type="mesh" class="visual" pos="0 -0.0424 0.0306" quat="0.5 0.5 0.5 -0.5" mesh="sts3215_03a_no_horn_v1" material="servo_black"/>
+              <geom type="mesh" class="visual" pos="0 -0.028 0.0181" quat="0.5 -0.5 -0.5 -0.5" mesh="wrist_roll_pitch_so101_v2" rgba="0.98 0.86 0.14 1.0"/>
+
+              <body name="arm_2_gripper" pos="0 -0.0611 0.0181" quat="0.0172091 -0.0172091 0.706897 0.706897">
+                <joint axis="0 0 1" name="arm_2_wrist_roll" type="hinge" range="-2.7438473 2.84120631" class="sts3215"/>
+                <inertial pos="0.000213627 0.000245138 -0.025187" mass="0.087" fullinertia="2.75087e-05 4.33657e-05 3.45059e-05 -3.35241e-07 -5.7352e-06 -5.17847e-08"/>
+                <geom type="mesh" class="visual" pos="0.0077 0.0001 -0.0234" quat="0.707107 -0.707107 0 0" mesh="sts3215_03a_v1" material="servo_black"/>
+                <geom type="mesh" class="visual" pos="0 -0.000218214 0.000949706" quat="0 1 0 0" mesh="wrist_roll_follower_so101_v1" rgba="0.98 0.86 0.14 1.0"/>
+                <!-- Bottom Fixed Jaw Elastomeric Rubber Tape Pad -->
+                <geom name="arm_2_fixed_rubber" type="box" pos="-0.0110 0.0 -0.0750" size="0.0058 0.0140 0.0220" rgba="0.10 0.11 0.13 1.0" friction="3.2 0.10 0.01" condim="4" priority="2" solref="0.006 1.0" solimp="0.90 0.98 0.001" contype="2" conaffinity="2"/>
+                <geom name="arm_2_fixed_rubber_rib" type="capsule" fromto="-0.0044 -0.015 -0.088 -0.0044 0.015 -0.088" size="0.0025" rgba="0.06 0.06 0.08 1.0" friction="3.2 0.10 0.01" condim="4" priority="2" solref="0.005 1.0" solimp="0.92 0.99 0.001" contype="2" conaffinity="2"/>
+                <geom name="arm_2_fixed_rubber_back_rib" type="capsule" fromto="-0.0044 -0.015 -0.061 -0.0044 0.015 -0.061" size="0.0025" rgba="0.06 0.06 0.08 1.0" friction="3.2 0.10 0.01" condim="4" priority="2" solref="0.005 1.0" solimp="0.92 0.99 0.001" contype="2" conaffinity="2"/>
+                <geom name="arm_2_fixed_rubber_cheek_l" type="box" pos="-0.0020 -0.0165 -0.0750" size="0.0055 0.0020 0.0180" rgba="0.08 0.09 0.11 1.0" friction="3.2 0.10 0.01" condim="4" priority="2" contype="2" conaffinity="2"/>
+                <geom name="arm_2_fixed_rubber_cheek_r" type="box" pos="-0.0020 0.0165 -0.0750" size="0.0055 0.0020 0.0180" rgba="0.08 0.09 0.11 1.0" friction="3.2 0.10 0.01" condim="4" priority="2" contype="2" conaffinity="2"/>
+                <geom name="arm_2_fixed_rubber_stripe" type="box" pos="-0.0110 0.0 -0.0750" size="0.0046 0.0155 0.0210" rgba="0.95 0.55 0.10 0.95" contype="0" conaffinity="0" group="2"/>
+                <site group="3" name="arm_2_gripperframe" pos="-0.004 0.0 -0.075" quat="0.707107 0 0.707107 0"/>
+
+                <body name="arm_2_wrist_camera_mount" pos="-0.0150 0.0240 -0.0315" quat="0.499798 -0.500200 0.499802 -0.500200">
+                  <inertial pos="0 0 0" mass="0.02" diaginertia="1e-5 1e-5 1e-5"/>
+                  <geom type="mesh" class="visual" mesh="wrist_camera_mount_so101_v1" rgba="0.98 0.86 0.14 1.0"/>
+                  <body name="arm_2_wrist_camera" pos="-0.04941 -0.03813 0.0175" quat="0.379787 -0.596458 -0.379788 -0.596456">
+                    <inertial pos="0 0 0" mass="0.015" diaginertia="1e-5 1e-5 1e-5"/>
+                    <geom type="mesh" class="visual" mesh="wrist_camera_so101_v1" material="servo_black"/>
+                    <camera name="arm_2_wrist" pos="0 0 0.024" quat="0.091069 0.715304 0.692136 -0.031529" fovy="70"/>
+                  </body>
+                </body>
+
+                <body name="arm_2_moving_jaw" pos="0.0202 0.0188 -0.0234" quat="0.707107 0.707107 0 0">
+                  <joint axis="0 0 1" name="arm_2_gripper" type="hinge" range="-0.17453298 1.7453292" class="sts3215"/>
+                  <inertial pos="-0.00157495 -0.0300244 0.0192755" mass="0.012" fullinertia="6.61427e-06 1.89032e-06 5.28738e-06 -3.19807e-07 -5.90717e-09 -1.09945e-07"/>
+                  <geom type="mesh" class="visual" pos="0 0 0.0189" quat="1 0 0 0" mesh="moving_jaw_so101_v1" rgba="0.98 0.86 0.14 1.0"/>
+                  <!-- Top Moving Jaw Elastomeric Rubber Tape Pad -->
+                  <geom name="arm_2_moving_rubber" type="box" pos="-0.0080 -0.0525 0.0188" size="0.0058 0.0220 0.0140" rgba="0.10 0.11 0.13 1.0" friction="3.2 0.10 0.01" condim="4" priority="2" solref="0.006 1.0" solimp="0.90 0.98 0.001" contype="2" conaffinity="2"/>
+                  <geom name="arm_2_moving_rubber_rib" type="capsule" fromto="-0.0130 -0.065 0.0038 -0.0130 -0.065 0.0338" size="0.0025" rgba="0.06 0.06 0.08 1.0" friction="3.2 0.10 0.01" condim="4" priority="2" solref="0.005 1.0" solimp="0.92 0.99 0.001" contype="2" conaffinity="2"/>
+                  <geom name="arm_2_moving_rubber_stripe" type="box" pos="-0.0080 -0.0525 0.0188" size="0.0046 0.0210 0.0155" rgba="0.95 0.55 0.10 0.95" contype="0" conaffinity="0" group="2"/>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+
+
+    <!-- ==================== ARM_3_ SO-101 ARM ==================== -->
+    <body name="arm_3_base" pos="-0.22249 0.68476 0.08000" quat="-0.809017 0 0 0.587785" childclass="so101_arm">
+      <inertial pos="0.0137179 -5.19711e-05 0.0334843" mass="0.147" fullinertia="0.000114686 0.000136117 0.000130364 -4.59787e-07 4.97151e-06 9.75275e-08"/>
+      <geom type="mesh" class="visual" pos="-0.00636471 -9.94414e-05 -0.0024" quat="0.5 0.5 0.5 0.5" mesh="base_motor_holder_so101_v1" rgba="0.56 0.88 0.18 1.0"/>
+      <geom type="mesh" class="visual" pos="-0.00636471 -8.97657e-09 -0.0024" quat="0.5 0.5 0.5 0.5" mesh="base_so101_v2" rgba="0.56 0.88 0.18 1.0"/>
+      <geom type="mesh" class="visual" pos="0.0263353 -8.97657e-09 0.0437" quat="1 0 0 0" mesh="sts3215_03a_v1" material="servo_black"/>
+      <geom type="mesh" class="visual" pos="-0.0309827 -0.000199441 0.0474" quat="0.5 0.5 0.5 0.5" mesh="waveshare_mounting_plate_so101_v2" rgba="0.56 0.88 0.18 1.0"/>
+      <site group="3" name="arm_3_baseframe" pos="0 0 0" quat="1 0 0 0"/>
+
+      <body name="arm_3_shoulder" pos="0.0388353 -8.97657e-09 0.0624" quat="3.56167e-16 1.22818e-15 -1 -4.14635e-16">
+        <joint axis="0 0 1" name="arm_3_shoulder_pan" type="hinge" range="-1.91986218 1.91986218" class="sts3215"/>
+        <inertial pos="-0.0307604 -1.66727e-05 -0.0252713" mass="0.100006" fullinertia="8.3759e-05 8.10403e-05 2.39783e-05 7.55525e-08 -1.16342e-06 1.54663e-07"/>
+        <geom type="mesh" class="visual" pos="-0.0303992 0.000422241 -0.0417" quat="0.5 0.5 0.5 -0.5" mesh="sts3215_03a_v1" material="servo_black"/>
+        <geom type="mesh" class="visual" pos="-0.0675992 -0.000177759 0.0158499" quat="0.5 0.5 -0.5 0.5" mesh="motor_holder_so101_base_v1" rgba="0.56 0.88 0.18 1.0"/>
+        <geom type="mesh" class="visual" pos="0.0122008 2.22413e-05 0.0464" quat="0.707107 -0.707107 0 0" mesh="rotation_pitch_so101_v1" rgba="0.56 0.88 0.18 1.0"/>
+
+        <body name="arm_3_upper_arm" pos="-0.0303992 -0.0182778 -0.0542" quat="0.5 -0.5 -0.5 -0.5">
+          <joint axis="0 0 1" name="arm_3_shoulder_lift" type="hinge" range="-1.74532925 1.74532925" class="sts3215"/>
+          <inertial pos="-0.0898471 -0.00838224 0.0184089" mass="0.103" fullinertia="4.08002e-05 0.000147318 0.000142487 -1.97819e-05 -4.03016e-08 8.97326e-09"/>
+          <geom type="mesh" class="visual" pos="-0.11257 -0.0155 0.0187" quat="0 -0.707107 0.707107 0" mesh="sts3215_03a_v1" material="servo_black"/>
+          <geom type="mesh" class="visual" pos="-0.065085 0.012 0.0182" quat="0 1 0 0" mesh="upper_arm_so101_v1" rgba="0.56 0.88 0.18 1.0"/>
+
+          <body name="arm_3_lower_arm" pos="-0.11257 -0.028 0" quat="0.707107 0 0 0.707107">
+            <joint axis="0 0 1" name="arm_3_elbow_flex" type="hinge" range="-1.69 1.69" class="sts3215"/>
+            <inertial pos="-0.0980701 0.00324376 0.0182831" mass="0.104" fullinertia="2.87438e-05 0.000159844 0.00014529 7.41152e-06 1.26409e-06 -4.90188e-08"/>
+            <geom type="mesh" class="visual" pos="-0.0648499 -0.032 0.0182" quat="0 1 0 0" mesh="under_arm_so101_v1" rgba="0.56 0.88 0.18 1.0"/>
+            <geom type="mesh" class="visual" pos="-0.0648499 -0.032 0.018" quat="0 -1 0 0" mesh="motor_holder_so101_wrist_v1" rgba="0.56 0.88 0.18 1.0"/>
+            <geom type="mesh" class="visual" pos="-0.1224 0.0052 0.0187" quat="0 0 1 0" mesh="sts3215_03a_v1" material="servo_black"/>
+
+            <body name="arm_3_wrist" pos="-0.1349 0.0052 0" quat="0.707107 0 0 -0.707107">
+              <joint axis="0 0 1" name="arm_3_wrist_flex" type="hinge" range="-1.65806285 1.65806273" class="sts3215"/>
+              <inertial pos="-0.000103312 -0.0386143 0.0281156" mass="0.079" fullinertia="3.68263e-05 2.5391e-05 2.1e-05 1.7893e-08 -5.28128e-08 3.6412e-06"/>
+              <geom type="mesh" class="visual" pos="0 -0.0424 0.0306" quat="0.5 0.5 0.5 -0.5" mesh="sts3215_03a_no_horn_v1" material="servo_black"/>
+              <geom type="mesh" class="visual" pos="0 -0.028 0.0181" quat="0.5 -0.5 -0.5 -0.5" mesh="wrist_roll_pitch_so101_v2" rgba="0.56 0.88 0.18 1.0"/>
+
+              <body name="arm_3_gripper" pos="0 -0.0611 0.0181" quat="0.0172091 -0.0172091 0.706897 0.706897">
+                <joint axis="0 0 1" name="arm_3_wrist_roll" type="hinge" range="-2.7438473 2.84120631" class="sts3215"/>
+                <inertial pos="0.000213627 0.000245138 -0.025187" mass="0.087" fullinertia="2.75087e-05 4.33657e-05 3.45059e-05 -3.35241e-07 -5.7352e-06 -5.17847e-08"/>
+                <geom type="mesh" class="visual" pos="0.0077 0.0001 -0.0234" quat="0.707107 -0.707107 0 0" mesh="sts3215_03a_v1" material="servo_black"/>
+                <geom type="mesh" class="visual" pos="0 -0.000218214 0.000949706" quat="0 1 0 0" mesh="wrist_roll_follower_so101_v1" rgba="0.56 0.88 0.18 1.0"/>
+                <!-- Bottom Fixed Jaw Elastomeric Rubber Tape Pad -->
+                <geom name="arm_3_fixed_rubber" type="box" pos="-0.0110 0.0 -0.0750" size="0.0058 0.0140 0.0220" rgba="0.10 0.11 0.13 1.0" friction="3.2 0.10 0.01" condim="4" priority="2" solref="0.006 1.0" solimp="0.90 0.98 0.001" contype="2" conaffinity="2"/>
+                <geom name="arm_3_fixed_rubber_rib" type="capsule" fromto="-0.0044 -0.015 -0.088 -0.0044 0.015 -0.088" size="0.0025" rgba="0.06 0.06 0.08 1.0" friction="3.2 0.10 0.01" condim="4" priority="2" solref="0.005 1.0" solimp="0.92 0.99 0.001" contype="2" conaffinity="2"/>
+                <geom name="arm_3_fixed_rubber_back_rib" type="capsule" fromto="-0.0044 -0.015 -0.061 -0.0044 0.015 -0.061" size="0.0025" rgba="0.06 0.06 0.08 1.0" friction="3.2 0.10 0.01" condim="4" priority="2" solref="0.005 1.0" solimp="0.92 0.99 0.001" contype="2" conaffinity="2"/>
+                <geom name="arm_3_fixed_rubber_cheek_l" type="box" pos="-0.0020 -0.0165 -0.0750" size="0.0055 0.0020 0.0180" rgba="0.08 0.09 0.11 1.0" friction="3.2 0.10 0.01" condim="4" priority="2" contype="2" conaffinity="2"/>
+                <geom name="arm_3_fixed_rubber_cheek_r" type="box" pos="-0.0020 0.0165 -0.0750" size="0.0055 0.0020 0.0180" rgba="0.08 0.09 0.11 1.0" friction="3.2 0.10 0.01" condim="4" priority="2" contype="2" conaffinity="2"/>
+                <geom name="arm_3_fixed_rubber_stripe" type="box" pos="-0.0110 0.0 -0.0750" size="0.0046 0.0155 0.0210" rgba="0.95 0.55 0.10 0.95" contype="0" conaffinity="0" group="2"/>
+                <site group="3" name="arm_3_gripperframe" pos="-0.004 0.0 -0.075" quat="0.707107 0 0.707107 0"/>
+
+                <body name="arm_3_wrist_camera_mount" pos="-0.0150 0.0240 -0.0315" quat="0.499798 -0.500200 0.499802 -0.500200">
+                  <inertial pos="0 0 0" mass="0.02" diaginertia="1e-5 1e-5 1e-5"/>
+                  <geom type="mesh" class="visual" mesh="wrist_camera_mount_so101_v1" rgba="0.56 0.88 0.18 1.0"/>
+                  <body name="arm_3_wrist_camera" pos="-0.04941 -0.03813 0.0175" quat="0.379787 -0.596458 -0.379788 -0.596456">
+                    <inertial pos="0 0 0" mass="0.015" diaginertia="1e-5 1e-5 1e-5"/>
+                    <geom type="mesh" class="visual" mesh="wrist_camera_so101_v1" material="servo_black"/>
+                    <camera name="arm_3_wrist" pos="0 0 0.024" quat="0.091069 0.715304 0.692136 -0.031529" fovy="70"/>
+                  </body>
+                </body>
+
+                <body name="arm_3_moving_jaw" pos="0.0202 0.0188 -0.0234" quat="0.707107 0.707107 0 0">
+                  <joint axis="0 0 1" name="arm_3_gripper" type="hinge" range="-0.17453298 1.7453292" class="sts3215"/>
+                  <inertial pos="-0.00157495 -0.0300244 0.0192755" mass="0.012" fullinertia="6.61427e-06 1.89032e-06 5.28738e-06 -3.19807e-07 -5.90717e-09 -1.09945e-07"/>
+                  <geom type="mesh" class="visual" pos="0 0 0.0189" quat="1 0 0 0" mesh="moving_jaw_so101_v1" rgba="0.56 0.88 0.18 1.0"/>
+                  <!-- Top Moving Jaw Elastomeric Rubber Tape Pad -->
+                  <geom name="arm_3_moving_rubber" type="box" pos="-0.0080 -0.0525 0.0188" size="0.0058 0.0220 0.0140" rgba="0.10 0.11 0.13 1.0" friction="3.2 0.10 0.01" condim="4" priority="2" solref="0.006 1.0" solimp="0.90 0.98 0.001" contype="2" conaffinity="2"/>
+                  <geom name="arm_3_moving_rubber_rib" type="capsule" fromto="-0.0130 -0.065 0.0038 -0.0130 -0.065 0.0338" size="0.0025" rgba="0.06 0.06 0.08 1.0" friction="3.2 0.10 0.01" condim="4" priority="2" solref="0.005 1.0" solimp="0.92 0.99 0.001" contype="2" conaffinity="2"/>
+                  <geom name="arm_3_moving_rubber_stripe" type="box" pos="-0.0080 -0.0525 0.0188" size="0.0046 0.0210 0.0155" rgba="0.95 0.55 0.10 0.95" contype="0" conaffinity="0" group="2"/>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+
+
+    <!-- ==================== ARM_4_ SO-101 ARM ==================== -->
+    <body name="arm_4_base" pos="-0.58249 0.42321 0.08000" quat="-0.951057 0 0 0.309017" childclass="so101_arm">
+      <inertial pos="0.0137179 -5.19711e-05 0.0334843" mass="0.147" fullinertia="0.000114686 0.000136117 0.000130364 -4.59787e-07 4.97151e-06 9.75275e-08"/>
+      <geom type="mesh" class="visual" pos="-0.00636471 -9.94414e-05 -0.0024" quat="0.5 0.5 0.5 0.5" mesh="base_motor_holder_so101_v1" rgba="0.15 0.78 0.36 1.0"/>
+      <geom type="mesh" class="visual" pos="-0.00636471 -8.97657e-09 -0.0024" quat="0.5 0.5 0.5 0.5" mesh="base_so101_v2" rgba="0.15 0.78 0.36 1.0"/>
+      <geom type="mesh" class="visual" pos="0.0263353 -8.97657e-09 0.0437" quat="1 0 0 0" mesh="sts3215_03a_v1" material="servo_black"/>
+      <geom type="mesh" class="visual" pos="-0.0309827 -0.000199441 0.0474" quat="0.5 0.5 0.5 0.5" mesh="waveshare_mounting_plate_so101_v2" rgba="0.15 0.78 0.36 1.0"/>
+      <site group="3" name="arm_4_baseframe" pos="0 0 0" quat="1 0 0 0"/>
+
+      <body name="arm_4_shoulder" pos="0.0388353 -8.97657e-09 0.0624" quat="3.56167e-16 1.22818e-15 -1 -4.14635e-16">
+        <joint axis="0 0 1" name="arm_4_shoulder_pan" type="hinge" range="-1.91986218 1.91986218" class="sts3215"/>
+        <inertial pos="-0.0307604 -1.66727e-05 -0.0252713" mass="0.100006" fullinertia="8.3759e-05 8.10403e-05 2.39783e-05 7.55525e-08 -1.16342e-06 1.54663e-07"/>
+        <geom type="mesh" class="visual" pos="-0.0303992 0.000422241 -0.0417" quat="0.5 0.5 0.5 -0.5" mesh="sts3215_03a_v1" material="servo_black"/>
+        <geom type="mesh" class="visual" pos="-0.0675992 -0.000177759 0.0158499" quat="0.5 0.5 -0.5 0.5" mesh="motor_holder_so101_base_v1" rgba="0.15 0.78 0.36 1.0"/>
+        <geom type="mesh" class="visual" pos="0.0122008 2.22413e-05 0.0464" quat="0.707107 -0.707107 0 0" mesh="rotation_pitch_so101_v1" rgba="0.15 0.78 0.36 1.0"/>
+
+        <body name="arm_4_upper_arm" pos="-0.0303992 -0.0182778 -0.0542" quat="0.5 -0.5 -0.5 -0.5">
+          <joint axis="0 0 1" name="arm_4_shoulder_lift" type="hinge" range="-1.74532925 1.74532925" class="sts3215"/>
+          <inertial pos="-0.0898471 -0.00838224 0.0184089" mass="0.103" fullinertia="4.08002e-05 0.000147318 0.000142487 -1.97819e-05 -4.03016e-08 8.97326e-09"/>
+          <geom type="mesh" class="visual" pos="-0.11257 -0.0155 0.0187" quat="0 -0.707107 0.707107 0" mesh="sts3215_03a_v1" material="servo_black"/>
+          <geom type="mesh" class="visual" pos="-0.065085 0.012 0.0182" quat="0 1 0 0" mesh="upper_arm_so101_v1" rgba="0.15 0.78 0.36 1.0"/>
+
+          <body name="arm_4_lower_arm" pos="-0.11257 -0.028 0" quat="0.707107 0 0 0.707107">
+            <joint axis="0 0 1" name="arm_4_elbow_flex" type="hinge" range="-1.69 1.69" class="sts3215"/>
+            <inertial pos="-0.0980701 0.00324376 0.0182831" mass="0.104" fullinertia="2.87438e-05 0.000159844 0.00014529 7.41152e-06 1.26409e-06 -4.90188e-08"/>
+            <geom type="mesh" class="visual" pos="-0.0648499 -0.032 0.0182" quat="0 1 0 0" mesh="under_arm_so101_v1" rgba="0.15 0.78 0.36 1.0"/>
+            <geom type="mesh" class="visual" pos="-0.0648499 -0.032 0.018" quat="0 -1 0 0" mesh="motor_holder_so101_wrist_v1" rgba="0.15 0.78 0.36 1.0"/>
+            <geom type="mesh" class="visual" pos="-0.1224 0.0052 0.0187" quat="0 0 1 0" mesh="sts3215_03a_v1" material="servo_black"/>
+
+            <body name="arm_4_wrist" pos="-0.1349 0.0052 0" quat="0.707107 0 0 -0.707107">
+              <joint axis="0 0 1" name="arm_4_wrist_flex" type="hinge" range="-1.65806285 1.65806273" class="sts3215"/>
+              <inertial pos="-0.000103312 -0.0386143 0.0281156" mass="0.079" fullinertia="3.68263e-05 2.5391e-05 2.1e-05 1.7893e-08 -5.28128e-08 3.6412e-06"/>
+              <geom type="mesh" class="visual" pos="0 -0.0424 0.0306" quat="0.5 0.5 0.5 -0.5" mesh="sts3215_03a_no_horn_v1" material="servo_black"/>
+              <geom type="mesh" class="visual" pos="0 -0.028 0.0181" quat="0.5 -0.5 -0.5 -0.5" mesh="wrist_roll_pitch_so101_v2" rgba="0.15 0.78 0.36 1.0"/>
+
+              <body name="arm_4_gripper" pos="0 -0.0611 0.0181" quat="0.0172091 -0.0172091 0.706897 0.706897">
+                <joint axis="0 0 1" name="arm_4_wrist_roll" type="hinge" range="-2.7438473 2.84120631" class="sts3215"/>
+                <inertial pos="0.000213627 0.000245138 -0.025187" mass="0.087" fullinertia="2.75087e-05 4.33657e-05 3.45059e-05 -3.35241e-07 -5.7352e-06 -5.17847e-08"/>
+                <geom type="mesh" class="visual" pos="0.0077 0.0001 -0.0234" quat="0.707107 -0.707107 0 0" mesh="sts3215_03a_v1" material="servo_black"/>
+                <geom type="mesh" class="visual" pos="0 -0.000218214 0.000949706" quat="0 1 0 0" mesh="wrist_roll_follower_so101_v1" rgba="0.15 0.78 0.36 1.0"/>
+                <!-- Bottom Fixed Jaw Elastomeric Rubber Tape Pad -->
+                <geom name="arm_4_fixed_rubber" type="box" pos="-0.0110 0.0 -0.0750" size="0.0058 0.0140 0.0220" rgba="0.10 0.11 0.13 1.0" friction="3.2 0.10 0.01" condim="4" priority="2" solref="0.006 1.0" solimp="0.90 0.98 0.001" contype="2" conaffinity="2"/>
+                <geom name="arm_4_fixed_rubber_rib" type="capsule" fromto="-0.0044 -0.015 -0.088 -0.0044 0.015 -0.088" size="0.0025" rgba="0.06 0.06 0.08 1.0" friction="3.2 0.10 0.01" condim="4" priority="2" solref="0.005 1.0" solimp="0.92 0.99 0.001" contype="2" conaffinity="2"/>
+                <geom name="arm_4_fixed_rubber_back_rib" type="capsule" fromto="-0.0044 -0.015 -0.061 -0.0044 0.015 -0.061" size="0.0025" rgba="0.06 0.06 0.08 1.0" friction="3.2 0.10 0.01" condim="4" priority="2" solref="0.005 1.0" solimp="0.92 0.99 0.001" contype="2" conaffinity="2"/>
+                <geom name="arm_4_fixed_rubber_cheek_l" type="box" pos="-0.0020 -0.0165 -0.0750" size="0.0055 0.0020 0.0180" rgba="0.08 0.09 0.11 1.0" friction="3.2 0.10 0.01" condim="4" priority="2" contype="2" conaffinity="2"/>
+                <geom name="arm_4_fixed_rubber_cheek_r" type="box" pos="-0.0020 0.0165 -0.0750" size="0.0055 0.0020 0.0180" rgba="0.08 0.09 0.11 1.0" friction="3.2 0.10 0.01" condim="4" priority="2" contype="2" conaffinity="2"/>
+                <geom name="arm_4_fixed_rubber_stripe" type="box" pos="-0.0110 0.0 -0.0750" size="0.0046 0.0155 0.0210" rgba="0.95 0.55 0.10 0.95" contype="0" conaffinity="0" group="2"/>
+                <site group="3" name="arm_4_gripperframe" pos="-0.004 0.0 -0.075" quat="0.707107 0 0.707107 0"/>
+
+                <body name="arm_4_wrist_camera_mount" pos="-0.0150 0.0240 -0.0315" quat="0.499798 -0.500200 0.499802 -0.500200">
+                  <inertial pos="0 0 0" mass="0.02" diaginertia="1e-5 1e-5 1e-5"/>
+                  <geom type="mesh" class="visual" mesh="wrist_camera_mount_so101_v1" rgba="0.15 0.78 0.36 1.0"/>
+                  <body name="arm_4_wrist_camera" pos="-0.04941 -0.03813 0.0175" quat="0.379787 -0.596458 -0.379788 -0.596456">
+                    <inertial pos="0 0 0" mass="0.015" diaginertia="1e-5 1e-5 1e-5"/>
+                    <geom type="mesh" class="visual" mesh="wrist_camera_so101_v1" material="servo_black"/>
+                    <camera name="arm_4_wrist" pos="0 0 0.024" quat="0.091069 0.715304 0.692136 -0.031529" fovy="70"/>
+                  </body>
+                </body>
+
+                <body name="arm_4_moving_jaw" pos="0.0202 0.0188 -0.0234" quat="0.707107 0.707107 0 0">
+                  <joint axis="0 0 1" name="arm_4_gripper" type="hinge" range="-0.17453298 1.7453292" class="sts3215"/>
+                  <inertial pos="-0.00157495 -0.0300244 0.0192755" mass="0.012" fullinertia="6.61427e-06 1.89032e-06 5.28738e-06 -3.19807e-07 -5.90717e-09 -1.09945e-07"/>
+                  <geom type="mesh" class="visual" pos="0 0 0.0189" quat="1 0 0 0" mesh="moving_jaw_so101_v1" rgba="0.15 0.78 0.36 1.0"/>
+                  <!-- Top Moving Jaw Elastomeric Rubber Tape Pad -->
+                  <geom name="arm_4_moving_rubber" type="box" pos="-0.0080 -0.0525 0.0188" size="0.0058 0.0220 0.0140" rgba="0.10 0.11 0.13 1.0" friction="3.2 0.10 0.01" condim="4" priority="2" solref="0.006 1.0" solimp="0.90 0.98 0.001" contype="2" conaffinity="2"/>
+                  <geom name="arm_4_moving_rubber_rib" type="capsule" fromto="-0.0130 -0.065 0.0038 -0.0130 -0.065 0.0338" size="0.0025" rgba="0.06 0.06 0.08 1.0" friction="3.2 0.10 0.01" condim="4" priority="2" solref="0.005 1.0" solimp="0.92 0.99 0.001" contype="2" conaffinity="2"/>
+                  <geom name="arm_4_moving_rubber_stripe" type="box" pos="-0.0080 -0.0525 0.0188" size="0.0046 0.0210 0.0155" rgba="0.95 0.55 0.10 0.95" contype="0" conaffinity="0" group="2"/>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+
+
+    <!-- ==================== ARM_5_ SO-101 ARM ==================== -->
+    <body name="arm_5_base" pos="-0.72000 0.00000 0.08000" quat="-1.000000 0 0 0.000000" childclass="so101_arm">
+      <inertial pos="0.0137179 -5.19711e-05 0.0334843" mass="0.147" fullinertia="0.000114686 0.000136117 0.000130364 -4.59787e-07 4.97151e-06 9.75275e-08"/>
+      <geom type="mesh" class="visual" pos="-0.00636471 -9.94414e-05 -0.0024" quat="0.5 0.5 0.5 0.5" mesh="base_motor_holder_so101_v1" rgba="0.12 0.82 0.76 1.0"/>
+      <geom type="mesh" class="visual" pos="-0.00636471 -8.97657e-09 -0.0024" quat="0.5 0.5 0.5 0.5" mesh="base_so101_v2" rgba="0.12 0.82 0.76 1.0"/>
+      <geom type="mesh" class="visual" pos="0.0263353 -8.97657e-09 0.0437" quat="1 0 0 0" mesh="sts3215_03a_v1" material="servo_black"/>
+      <geom type="mesh" class="visual" pos="-0.0309827 -0.000199441 0.0474" quat="0.5 0.5 0.5 0.5" mesh="waveshare_mounting_plate_so101_v2" rgba="0.12 0.82 0.76 1.0"/>
+      <site group="3" name="arm_5_baseframe" pos="0 0 0" quat="1 0 0 0"/>
+
+      <body name="arm_5_shoulder" pos="0.0388353 -8.97657e-09 0.0624" quat="3.56167e-16 1.22818e-15 -1 -4.14635e-16">
+        <joint axis="0 0 1" name="arm_5_shoulder_pan" type="hinge" range="-1.91986218 1.91986218" class="sts3215"/>
+        <inertial pos="-0.0307604 -1.66727e-05 -0.0252713" mass="0.100006" fullinertia="8.3759e-05 8.10403e-05 2.39783e-05 7.55525e-08 -1.16342e-06 1.54663e-07"/>
+        <geom type="mesh" class="visual" pos="-0.0303992 0.000422241 -0.0417" quat="0.5 0.5 0.5 -0.5" mesh="sts3215_03a_v1" material="servo_black"/>
+        <geom type="mesh" class="visual" pos="-0.0675992 -0.000177759 0.0158499" quat="0.5 0.5 -0.5 0.5" mesh="motor_holder_so101_base_v1" rgba="0.12 0.82 0.76 1.0"/>
+        <geom type="mesh" class="visual" pos="0.0122008 2.22413e-05 0.0464" quat="0.707107 -0.707107 0 0" mesh="rotation_pitch_so101_v1" rgba="0.12 0.82 0.76 1.0"/>
+
+        <body name="arm_5_upper_arm" pos="-0.0303992 -0.0182778 -0.0542" quat="0.5 -0.5 -0.5 -0.5">
+          <joint axis="0 0 1" name="arm_5_shoulder_lift" type="hinge" range="-1.74532925 1.74532925" class="sts3215"/>
+          <inertial pos="-0.0898471 -0.00838224 0.0184089" mass="0.103" fullinertia="4.08002e-05 0.000147318 0.000142487 -1.97819e-05 -4.03016e-08 8.97326e-09"/>
+          <geom type="mesh" class="visual" pos="-0.11257 -0.0155 0.0187" quat="0 -0.707107 0.707107 0" mesh="sts3215_03a_v1" material="servo_black"/>
+          <geom type="mesh" class="visual" pos="-0.065085 0.012 0.0182" quat="0 1 0 0" mesh="upper_arm_so101_v1" rgba="0.12 0.82 0.76 1.0"/>
+
+          <body name="arm_5_lower_arm" pos="-0.11257 -0.028 0" quat="0.707107 0 0 0.707107">
+            <joint axis="0 0 1" name="arm_5_elbow_flex" type="hinge" range="-1.69 1.69" class="sts3215"/>
+            <inertial pos="-0.0980701 0.00324376 0.0182831" mass="0.104" fullinertia="2.87438e-05 0.000159844 0.00014529 7.41152e-06 1.26409e-06 -4.90188e-08"/>
+            <geom type="mesh" class="visual" pos="-0.0648499 -0.032 0.0182" quat="0 1 0 0" mesh="under_arm_so101_v1" rgba="0.12 0.82 0.76 1.0"/>
+            <geom type="mesh" class="visual" pos="-0.0648499 -0.032 0.018" quat="0 -1 0 0" mesh="motor_holder_so101_wrist_v1" rgba="0.12 0.82 0.76 1.0"/>
+            <geom type="mesh" class="visual" pos="-0.1224 0.0052 0.0187" quat="0 0 1 0" mesh="sts3215_03a_v1" material="servo_black"/>
+
+            <body name="arm_5_wrist" pos="-0.1349 0.0052 0" quat="0.707107 0 0 -0.707107">
+              <joint axis="0 0 1" name="arm_5_wrist_flex" type="hinge" range="-1.65806285 1.65806273" class="sts3215"/>
+              <inertial pos="-0.000103312 -0.0386143 0.0281156" mass="0.079" fullinertia="3.68263e-05 2.5391e-05 2.1e-05 1.7893e-08 -5.28128e-08 3.6412e-06"/>
+              <geom type="mesh" class="visual" pos="0 -0.0424 0.0306" quat="0.5 0.5 0.5 -0.5" mesh="sts3215_03a_no_horn_v1" material="servo_black"/>
+              <geom type="mesh" class="visual" pos="0 -0.028 0.0181" quat="0.5 -0.5 -0.5 -0.5" mesh="wrist_roll_pitch_so101_v2" rgba="0.12 0.82 0.76 1.0"/>
+
+              <body name="arm_5_gripper" pos="0 -0.0611 0.0181" quat="0.0172091 -0.0172091 0.706897 0.706897">
+                <joint axis="0 0 1" name="arm_5_wrist_roll" type="hinge" range="-2.7438473 2.84120631" class="sts3215"/>
+                <inertial pos="0.000213627 0.000245138 -0.025187" mass="0.087" fullinertia="2.75087e-05 4.33657e-05 3.45059e-05 -3.35241e-07 -5.7352e-06 -5.17847e-08"/>
+                <geom type="mesh" class="visual" pos="0.0077 0.0001 -0.0234" quat="0.707107 -0.707107 0 0" mesh="sts3215_03a_v1" material="servo_black"/>
+                <geom type="mesh" class="visual" pos="0 -0.000218214 0.000949706" quat="0 1 0 0" mesh="wrist_roll_follower_so101_v1" rgba="0.12 0.82 0.76 1.0"/>
+                <!-- Bottom Fixed Jaw Elastomeric Rubber Tape Pad -->
+                <geom name="arm_5_fixed_rubber" type="box" pos="-0.0110 0.0 -0.0750" size="0.0058 0.0140 0.0220" rgba="0.10 0.11 0.13 1.0" friction="3.2 0.10 0.01" condim="4" priority="2" solref="0.006 1.0" solimp="0.90 0.98 0.001" contype="2" conaffinity="2"/>
+                <geom name="arm_5_fixed_rubber_rib" type="capsule" fromto="-0.0044 -0.015 -0.088 -0.0044 0.015 -0.088" size="0.0025" rgba="0.06 0.06 0.08 1.0" friction="3.2 0.10 0.01" condim="4" priority="2" solref="0.005 1.0" solimp="0.92 0.99 0.001" contype="2" conaffinity="2"/>
+                <geom name="arm_5_fixed_rubber_back_rib" type="capsule" fromto="-0.0044 -0.015 -0.061 -0.0044 0.015 -0.061" size="0.0025" rgba="0.06 0.06 0.08 1.0" friction="3.2 0.10 0.01" condim="4" priority="2" solref="0.005 1.0" solimp="0.92 0.99 0.001" contype="2" conaffinity="2"/>
+                <geom name="arm_5_fixed_rubber_cheek_l" type="box" pos="-0.0020 -0.0165 -0.0750" size="0.0055 0.0020 0.0180" rgba="0.08 0.09 0.11 1.0" friction="3.2 0.10 0.01" condim="4" priority="2" contype="2" conaffinity="2"/>
+                <geom name="arm_5_fixed_rubber_cheek_r" type="box" pos="-0.0020 0.0165 -0.0750" size="0.0055 0.0020 0.0180" rgba="0.08 0.09 0.11 1.0" friction="3.2 0.10 0.01" condim="4" priority="2" contype="2" conaffinity="2"/>
+                <geom name="arm_5_fixed_rubber_stripe" type="box" pos="-0.0110 0.0 -0.0750" size="0.0046 0.0155 0.0210" rgba="0.95 0.55 0.10 0.95" contype="0" conaffinity="0" group="2"/>
+                <site group="3" name="arm_5_gripperframe" pos="-0.004 0.0 -0.075" quat="0.707107 0 0.707107 0"/>
+
+                <body name="arm_5_wrist_camera_mount" pos="-0.0150 0.0240 -0.0315" quat="0.499798 -0.500200 0.499802 -0.500200">
+                  <inertial pos="0 0 0" mass="0.02" diaginertia="1e-5 1e-5 1e-5"/>
+                  <geom type="mesh" class="visual" mesh="wrist_camera_mount_so101_v1" rgba="0.12 0.82 0.76 1.0"/>
+                  <body name="arm_5_wrist_camera" pos="-0.04941 -0.03813 0.0175" quat="0.379787 -0.596458 -0.379788 -0.596456">
+                    <inertial pos="0 0 0" mass="0.015" diaginertia="1e-5 1e-5 1e-5"/>
+                    <geom type="mesh" class="visual" mesh="wrist_camera_so101_v1" material="servo_black"/>
+                    <camera name="arm_5_wrist" pos="0 0 0.024" quat="0.091069 0.715304 0.692136 -0.031529" fovy="70"/>
+                  </body>
+                </body>
+
+                <body name="arm_5_moving_jaw" pos="0.0202 0.0188 -0.0234" quat="0.707107 0.707107 0 0">
+                  <joint axis="0 0 1" name="arm_5_gripper" type="hinge" range="-0.17453298 1.7453292" class="sts3215"/>
+                  <inertial pos="-0.00157495 -0.0300244 0.0192755" mass="0.012" fullinertia="6.61427e-06 1.89032e-06 5.28738e-06 -3.19807e-07 -5.90717e-09 -1.09945e-07"/>
+                  <geom type="mesh" class="visual" pos="0 0 0.0189" quat="1 0 0 0" mesh="moving_jaw_so101_v1" rgba="0.12 0.82 0.76 1.0"/>
+                  <!-- Top Moving Jaw Elastomeric Rubber Tape Pad -->
+                  <geom name="arm_5_moving_rubber" type="box" pos="-0.0080 -0.0525 0.0188" size="0.0058 0.0220 0.0140" rgba="0.10 0.11 0.13 1.0" friction="3.2 0.10 0.01" condim="4" priority="2" solref="0.006 1.0" solimp="0.90 0.98 0.001" contype="2" conaffinity="2"/>
+                  <geom name="arm_5_moving_rubber_rib" type="capsule" fromto="-0.0130 -0.065 0.0038 -0.0130 -0.065 0.0338" size="0.0025" rgba="0.06 0.06 0.08 1.0" friction="3.2 0.10 0.01" condim="4" priority="2" solref="0.005 1.0" solimp="0.92 0.99 0.001" contype="2" conaffinity="2"/>
+                  <geom name="arm_5_moving_rubber_stripe" type="box" pos="-0.0080 -0.0525 0.0188" size="0.0046 0.0210 0.0155" rgba="0.95 0.55 0.10 0.95" contype="0" conaffinity="0" group="2"/>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+
+
+    <!-- ==================== ARM_6_ SO-101 ARM ==================== -->
+    <body name="arm_6_base" pos="-0.58249 -0.42321 0.08000" quat="-0.951057 0 0 -0.309017" childclass="so101_arm">
+      <inertial pos="0.0137179 -5.19711e-05 0.0334843" mass="0.147" fullinertia="0.000114686 0.000136117 0.000130364 -4.59787e-07 4.97151e-06 9.75275e-08"/>
+      <geom type="mesh" class="visual" pos="-0.00636471 -9.94414e-05 -0.0024" quat="0.5 0.5 0.5 0.5" mesh="base_motor_holder_so101_v1" rgba="0.18 0.62 0.96 1.0"/>
+      <geom type="mesh" class="visual" pos="-0.00636471 -8.97657e-09 -0.0024" quat="0.5 0.5 0.5 0.5" mesh="base_so101_v2" rgba="0.18 0.62 0.96 1.0"/>
+      <geom type="mesh" class="visual" pos="0.0263353 -8.97657e-09 0.0437" quat="1 0 0 0" mesh="sts3215_03a_v1" material="servo_black"/>
+      <geom type="mesh" class="visual" pos="-0.0309827 -0.000199441 0.0474" quat="0.5 0.5 0.5 0.5" mesh="waveshare_mounting_plate_so101_v2" rgba="0.18 0.62 0.96 1.0"/>
+      <site group="3" name="arm_6_baseframe" pos="0 0 0" quat="1 0 0 0"/>
+
+      <body name="arm_6_shoulder" pos="0.0388353 -8.97657e-09 0.0624" quat="3.56167e-16 1.22818e-15 -1 -4.14635e-16">
+        <joint axis="0 0 1" name="arm_6_shoulder_pan" type="hinge" range="-1.91986218 1.91986218" class="sts3215"/>
+        <inertial pos="-0.0307604 -1.66727e-05 -0.0252713" mass="0.100006" fullinertia="8.3759e-05 8.10403e-05 2.39783e-05 7.55525e-08 -1.16342e-06 1.54663e-07"/>
+        <geom type="mesh" class="visual" pos="-0.0303992 0.000422241 -0.0417" quat="0.5 0.5 0.5 -0.5" mesh="sts3215_03a_v1" material="servo_black"/>
+        <geom type="mesh" class="visual" pos="-0.0675992 -0.000177759 0.0158499" quat="0.5 0.5 -0.5 0.5" mesh="motor_holder_so101_base_v1" rgba="0.18 0.62 0.96 1.0"/>
+        <geom type="mesh" class="visual" pos="0.0122008 2.22413e-05 0.0464" quat="0.707107 -0.707107 0 0" mesh="rotation_pitch_so101_v1" rgba="0.18 0.62 0.96 1.0"/>
+
+        <body name="arm_6_upper_arm" pos="-0.0303992 -0.0182778 -0.0542" quat="0.5 -0.5 -0.5 -0.5">
+          <joint axis="0 0 1" name="arm_6_shoulder_lift" type="hinge" range="-1.74532925 1.74532925" class="sts3215"/>
+          <inertial pos="-0.0898471 -0.00838224 0.0184089" mass="0.103" fullinertia="4.08002e-05 0.000147318 0.000142487 -1.97819e-05 -4.03016e-08 8.97326e-09"/>
+          <geom type="mesh" class="visual" pos="-0.11257 -0.0155 0.0187" quat="0 -0.707107 0.707107 0" mesh="sts3215_03a_v1" material="servo_black"/>
+          <geom type="mesh" class="visual" pos="-0.065085 0.012 0.0182" quat="0 1 0 0" mesh="upper_arm_so101_v1" rgba="0.18 0.62 0.96 1.0"/>
+
+          <body name="arm_6_lower_arm" pos="-0.11257 -0.028 0" quat="0.707107 0 0 0.707107">
+            <joint axis="0 0 1" name="arm_6_elbow_flex" type="hinge" range="-1.69 1.69" class="sts3215"/>
+            <inertial pos="-0.0980701 0.00324376 0.0182831" mass="0.104" fullinertia="2.87438e-05 0.000159844 0.00014529 7.41152e-06 1.26409e-06 -4.90188e-08"/>
+            <geom type="mesh" class="visual" pos="-0.0648499 -0.032 0.0182" quat="0 1 0 0" mesh="under_arm_so101_v1" rgba="0.18 0.62 0.96 1.0"/>
+            <geom type="mesh" class="visual" pos="-0.0648499 -0.032 0.018" quat="0 -1 0 0" mesh="motor_holder_so101_wrist_v1" rgba="0.18 0.62 0.96 1.0"/>
+            <geom type="mesh" class="visual" pos="-0.1224 0.0052 0.0187" quat="0 0 1 0" mesh="sts3215_03a_v1" material="servo_black"/>
+
+            <body name="arm_6_wrist" pos="-0.1349 0.0052 0" quat="0.707107 0 0 -0.707107">
+              <joint axis="0 0 1" name="arm_6_wrist_flex" type="hinge" range="-1.65806285 1.65806273" class="sts3215"/>
+              <inertial pos="-0.000103312 -0.0386143 0.0281156" mass="0.079" fullinertia="3.68263e-05 2.5391e-05 2.1e-05 1.7893e-08 -5.28128e-08 3.6412e-06"/>
+              <geom type="mesh" class="visual" pos="0 -0.0424 0.0306" quat="0.5 0.5 0.5 -0.5" mesh="sts3215_03a_no_horn_v1" material="servo_black"/>
+              <geom type="mesh" class="visual" pos="0 -0.028 0.0181" quat="0.5 -0.5 -0.5 -0.5" mesh="wrist_roll_pitch_so101_v2" rgba="0.18 0.62 0.96 1.0"/>
+
+              <body name="arm_6_gripper" pos="0 -0.0611 0.0181" quat="0.0172091 -0.0172091 0.706897 0.706897">
+                <joint axis="0 0 1" name="arm_6_wrist_roll" type="hinge" range="-2.7438473 2.84120631" class="sts3215"/>
+                <inertial pos="0.000213627 0.000245138 -0.025187" mass="0.087" fullinertia="2.75087e-05 4.33657e-05 3.45059e-05 -3.35241e-07 -5.7352e-06 -5.17847e-08"/>
+                <geom type="mesh" class="visual" pos="0.0077 0.0001 -0.0234" quat="0.707107 -0.707107 0 0" mesh="sts3215_03a_v1" material="servo_black"/>
+                <geom type="mesh" class="visual" pos="0 -0.000218214 0.000949706" quat="0 1 0 0" mesh="wrist_roll_follower_so101_v1" rgba="0.18 0.62 0.96 1.0"/>
+                <!-- Bottom Fixed Jaw Elastomeric Rubber Tape Pad -->
+                <geom name="arm_6_fixed_rubber" type="box" pos="-0.0110 0.0 -0.0750" size="0.0058 0.0140 0.0220" rgba="0.10 0.11 0.13 1.0" friction="3.2 0.10 0.01" condim="4" priority="2" solref="0.006 1.0" solimp="0.90 0.98 0.001" contype="2" conaffinity="2"/>
+                <geom name="arm_6_fixed_rubber_rib" type="capsule" fromto="-0.0044 -0.015 -0.088 -0.0044 0.015 -0.088" size="0.0025" rgba="0.06 0.06 0.08 1.0" friction="3.2 0.10 0.01" condim="4" priority="2" solref="0.005 1.0" solimp="0.92 0.99 0.001" contype="2" conaffinity="2"/>
+                <geom name="arm_6_fixed_rubber_back_rib" type="capsule" fromto="-0.0044 -0.015 -0.061 -0.0044 0.015 -0.061" size="0.0025" rgba="0.06 0.06 0.08 1.0" friction="3.2 0.10 0.01" condim="4" priority="2" solref="0.005 1.0" solimp="0.92 0.99 0.001" contype="2" conaffinity="2"/>
+                <geom name="arm_6_fixed_rubber_cheek_l" type="box" pos="-0.0020 -0.0165 -0.0750" size="0.0055 0.0020 0.0180" rgba="0.08 0.09 0.11 1.0" friction="3.2 0.10 0.01" condim="4" priority="2" contype="2" conaffinity="2"/>
+                <geom name="arm_6_fixed_rubber_cheek_r" type="box" pos="-0.0020 0.0165 -0.0750" size="0.0055 0.0020 0.0180" rgba="0.08 0.09 0.11 1.0" friction="3.2 0.10 0.01" condim="4" priority="2" contype="2" conaffinity="2"/>
+                <geom name="arm_6_fixed_rubber_stripe" type="box" pos="-0.0110 0.0 -0.0750" size="0.0046 0.0155 0.0210" rgba="0.95 0.55 0.10 0.95" contype="0" conaffinity="0" group="2"/>
+                <site group="3" name="arm_6_gripperframe" pos="-0.004 0.0 -0.075" quat="0.707107 0 0.707107 0"/>
+
+                <body name="arm_6_wrist_camera_mount" pos="-0.0150 0.0240 -0.0315" quat="0.499798 -0.500200 0.499802 -0.500200">
+                  <inertial pos="0 0 0" mass="0.02" diaginertia="1e-5 1e-5 1e-5"/>
+                  <geom type="mesh" class="visual" mesh="wrist_camera_mount_so101_v1" rgba="0.18 0.62 0.96 1.0"/>
+                  <body name="arm_6_wrist_camera" pos="-0.04941 -0.03813 0.0175" quat="0.379787 -0.596458 -0.379788 -0.596456">
+                    <inertial pos="0 0 0" mass="0.015" diaginertia="1e-5 1e-5 1e-5"/>
+                    <geom type="mesh" class="visual" mesh="wrist_camera_so101_v1" material="servo_black"/>
+                    <camera name="arm_6_wrist" pos="0 0 0.024" quat="0.091069 0.715304 0.692136 -0.031529" fovy="70"/>
+                  </body>
+                </body>
+
+                <body name="arm_6_moving_jaw" pos="0.0202 0.0188 -0.0234" quat="0.707107 0.707107 0 0">
+                  <joint axis="0 0 1" name="arm_6_gripper" type="hinge" range="-0.17453298 1.7453292" class="sts3215"/>
+                  <inertial pos="-0.00157495 -0.0300244 0.0192755" mass="0.012" fullinertia="6.61427e-06 1.89032e-06 5.28738e-06 -3.19807e-07 -5.90717e-09 -1.09945e-07"/>
+                  <geom type="mesh" class="visual" pos="0 0 0.0189" quat="1 0 0 0" mesh="moving_jaw_so101_v1" rgba="0.18 0.62 0.96 1.0"/>
+                  <!-- Top Moving Jaw Elastomeric Rubber Tape Pad -->
+                  <geom name="arm_6_moving_rubber" type="box" pos="-0.0080 -0.0525 0.0188" size="0.0058 0.0220 0.0140" rgba="0.10 0.11 0.13 1.0" friction="3.2 0.10 0.01" condim="4" priority="2" solref="0.006 1.0" solimp="0.90 0.98 0.001" contype="2" conaffinity="2"/>
+                  <geom name="arm_6_moving_rubber_rib" type="capsule" fromto="-0.0130 -0.065 0.0038 -0.0130 -0.065 0.0338" size="0.0025" rgba="0.06 0.06 0.08 1.0" friction="3.2 0.10 0.01" condim="4" priority="2" solref="0.005 1.0" solimp="0.92 0.99 0.001" contype="2" conaffinity="2"/>
+                  <geom name="arm_6_moving_rubber_stripe" type="box" pos="-0.0080 -0.0525 0.0188" size="0.0046 0.0210 0.0155" rgba="0.95 0.55 0.10 0.95" contype="0" conaffinity="0" group="2"/>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+
+
+    <!-- ==================== ARM_7_ SO-101 ARM ==================== -->
+    <body name="arm_7_base" pos="-0.22249 -0.68476 0.08000" quat="-0.809017 0 0 -0.587785" childclass="so101_arm">
+      <inertial pos="0.0137179 -5.19711e-05 0.0334843" mass="0.147" fullinertia="0.000114686 0.000136117 0.000130364 -4.59787e-07 4.97151e-06 9.75275e-08"/>
+      <geom type="mesh" class="visual" pos="-0.00636471 -9.94414e-05 -0.0024" quat="0.5 0.5 0.5 0.5" mesh="base_motor_holder_so101_v1" rgba="0.26 0.36 0.96 1.0"/>
+      <geom type="mesh" class="visual" pos="-0.00636471 -8.97657e-09 -0.0024" quat="0.5 0.5 0.5 0.5" mesh="base_so101_v2" rgba="0.26 0.36 0.96 1.0"/>
+      <geom type="mesh" class="visual" pos="0.0263353 -8.97657e-09 0.0437" quat="1 0 0 0" mesh="sts3215_03a_v1" material="servo_black"/>
+      <geom type="mesh" class="visual" pos="-0.0309827 -0.000199441 0.0474" quat="0.5 0.5 0.5 0.5" mesh="waveshare_mounting_plate_so101_v2" rgba="0.26 0.36 0.96 1.0"/>
+      <site group="3" name="arm_7_baseframe" pos="0 0 0" quat="1 0 0 0"/>
+
+      <body name="arm_7_shoulder" pos="0.0388353 -8.97657e-09 0.0624" quat="3.56167e-16 1.22818e-15 -1 -4.14635e-16">
+        <joint axis="0 0 1" name="arm_7_shoulder_pan" type="hinge" range="-1.91986218 1.91986218" class="sts3215"/>
+        <inertial pos="-0.0307604 -1.66727e-05 -0.0252713" mass="0.100006" fullinertia="8.3759e-05 8.10403e-05 2.39783e-05 7.55525e-08 -1.16342e-06 1.54663e-07"/>
+        <geom type="mesh" class="visual" pos="-0.0303992 0.000422241 -0.0417" quat="0.5 0.5 0.5 -0.5" mesh="sts3215_03a_v1" material="servo_black"/>
+        <geom type="mesh" class="visual" pos="-0.0675992 -0.000177759 0.0158499" quat="0.5 0.5 -0.5 0.5" mesh="motor_holder_so101_base_v1" rgba="0.26 0.36 0.96 1.0"/>
+        <geom type="mesh" class="visual" pos="0.0122008 2.22413e-05 0.0464" quat="0.707107 -0.707107 0 0" mesh="rotation_pitch_so101_v1" rgba="0.26 0.36 0.96 1.0"/>
+
+        <body name="arm_7_upper_arm" pos="-0.0303992 -0.0182778 -0.0542" quat="0.5 -0.5 -0.5 -0.5">
+          <joint axis="0 0 1" name="arm_7_shoulder_lift" type="hinge" range="-1.74532925 1.74532925" class="sts3215"/>
+          <inertial pos="-0.0898471 -0.00838224 0.0184089" mass="0.103" fullinertia="4.08002e-05 0.000147318 0.000142487 -1.97819e-05 -4.03016e-08 8.97326e-09"/>
+          <geom type="mesh" class="visual" pos="-0.11257 -0.0155 0.0187" quat="0 -0.707107 0.707107 0" mesh="sts3215_03a_v1" material="servo_black"/>
+          <geom type="mesh" class="visual" pos="-0.065085 0.012 0.0182" quat="0 1 0 0" mesh="upper_arm_so101_v1" rgba="0.26 0.36 0.96 1.0"/>
+
+          <body name="arm_7_lower_arm" pos="-0.11257 -0.028 0" quat="0.707107 0 0 0.707107">
+            <joint axis="0 0 1" name="arm_7_elbow_flex" type="hinge" range="-1.69 1.69" class="sts3215"/>
+            <inertial pos="-0.0980701 0.00324376 0.0182831" mass="0.104" fullinertia="2.87438e-05 0.000159844 0.00014529 7.41152e-06 1.26409e-06 -4.90188e-08"/>
+            <geom type="mesh" class="visual" pos="-0.0648499 -0.032 0.0182" quat="0 1 0 0" mesh="under_arm_so101_v1" rgba="0.26 0.36 0.96 1.0"/>
+            <geom type="mesh" class="visual" pos="-0.0648499 -0.032 0.018" quat="0 -1 0 0" mesh="motor_holder_so101_wrist_v1" rgba="0.26 0.36 0.96 1.0"/>
+            <geom type="mesh" class="visual" pos="-0.1224 0.0052 0.0187" quat="0 0 1 0" mesh="sts3215_03a_v1" material="servo_black"/>
+
+            <body name="arm_7_wrist" pos="-0.1349 0.0052 0" quat="0.707107 0 0 -0.707107">
+              <joint axis="0 0 1" name="arm_7_wrist_flex" type="hinge" range="-1.65806285 1.65806273" class="sts3215"/>
+              <inertial pos="-0.000103312 -0.0386143 0.0281156" mass="0.079" fullinertia="3.68263e-05 2.5391e-05 2.1e-05 1.7893e-08 -5.28128e-08 3.6412e-06"/>
+              <geom type="mesh" class="visual" pos="0 -0.0424 0.0306" quat="0.5 0.5 0.5 -0.5" mesh="sts3215_03a_no_horn_v1" material="servo_black"/>
+              <geom type="mesh" class="visual" pos="0 -0.028 0.0181" quat="0.5 -0.5 -0.5 -0.5" mesh="wrist_roll_pitch_so101_v2" rgba="0.26 0.36 0.96 1.0"/>
+
+              <body name="arm_7_gripper" pos="0 -0.0611 0.0181" quat="0.0172091 -0.0172091 0.706897 0.706897">
+                <joint axis="0 0 1" name="arm_7_wrist_roll" type="hinge" range="-2.7438473 2.84120631" class="sts3215"/>
+                <inertial pos="0.000213627 0.000245138 -0.025187" mass="0.087" fullinertia="2.75087e-05 4.33657e-05 3.45059e-05 -3.35241e-07 -5.7352e-06 -5.17847e-08"/>
+                <geom type="mesh" class="visual" pos="0.0077 0.0001 -0.0234" quat="0.707107 -0.707107 0 0" mesh="sts3215_03a_v1" material="servo_black"/>
+                <geom type="mesh" class="visual" pos="0 -0.000218214 0.000949706" quat="0 1 0 0" mesh="wrist_roll_follower_so101_v1" rgba="0.26 0.36 0.96 1.0"/>
+                <!-- Bottom Fixed Jaw Elastomeric Rubber Tape Pad -->
+                <geom name="arm_7_fixed_rubber" type="box" pos="-0.0110 0.0 -0.0750" size="0.0058 0.0140 0.0220" rgba="0.10 0.11 0.13 1.0" friction="3.2 0.10 0.01" condim="4" priority="2" solref="0.006 1.0" solimp="0.90 0.98 0.001" contype="2" conaffinity="2"/>
+                <geom name="arm_7_fixed_rubber_rib" type="capsule" fromto="-0.0044 -0.015 -0.088 -0.0044 0.015 -0.088" size="0.0025" rgba="0.06 0.06 0.08 1.0" friction="3.2 0.10 0.01" condim="4" priority="2" solref="0.005 1.0" solimp="0.92 0.99 0.001" contype="2" conaffinity="2"/>
+                <geom name="arm_7_fixed_rubber_back_rib" type="capsule" fromto="-0.0044 -0.015 -0.061 -0.0044 0.015 -0.061" size="0.0025" rgba="0.06 0.06 0.08 1.0" friction="3.2 0.10 0.01" condim="4" priority="2" solref="0.005 1.0" solimp="0.92 0.99 0.001" contype="2" conaffinity="2"/>
+                <geom name="arm_7_fixed_rubber_cheek_l" type="box" pos="-0.0020 -0.0165 -0.0750" size="0.0055 0.0020 0.0180" rgba="0.08 0.09 0.11 1.0" friction="3.2 0.10 0.01" condim="4" priority="2" contype="2" conaffinity="2"/>
+                <geom name="arm_7_fixed_rubber_cheek_r" type="box" pos="-0.0020 0.0165 -0.0750" size="0.0055 0.0020 0.0180" rgba="0.08 0.09 0.11 1.0" friction="3.2 0.10 0.01" condim="4" priority="2" contype="2" conaffinity="2"/>
+                <geom name="arm_7_fixed_rubber_stripe" type="box" pos="-0.0110 0.0 -0.0750" size="0.0046 0.0155 0.0210" rgba="0.95 0.55 0.10 0.95" contype="0" conaffinity="0" group="2"/>
+                <site group="3" name="arm_7_gripperframe" pos="-0.004 0.0 -0.075" quat="0.707107 0 0.707107 0"/>
+
+                <body name="arm_7_wrist_camera_mount" pos="-0.0150 0.0240 -0.0315" quat="0.499798 -0.500200 0.499802 -0.500200">
+                  <inertial pos="0 0 0" mass="0.02" diaginertia="1e-5 1e-5 1e-5"/>
+                  <geom type="mesh" class="visual" mesh="wrist_camera_mount_so101_v1" rgba="0.26 0.36 0.96 1.0"/>
+                  <body name="arm_7_wrist_camera" pos="-0.04941 -0.03813 0.0175" quat="0.379787 -0.596458 -0.379788 -0.596456">
+                    <inertial pos="0 0 0" mass="0.015" diaginertia="1e-5 1e-5 1e-5"/>
+                    <geom type="mesh" class="visual" mesh="wrist_camera_so101_v1" material="servo_black"/>
+                    <camera name="arm_7_wrist" pos="0 0 0.024" quat="0.091069 0.715304 0.692136 -0.031529" fovy="70"/>
+                  </body>
+                </body>
+
+                <body name="arm_7_moving_jaw" pos="0.0202 0.0188 -0.0234" quat="0.707107 0.707107 0 0">
+                  <joint axis="0 0 1" name="arm_7_gripper" type="hinge" range="-0.17453298 1.7453292" class="sts3215"/>
+                  <inertial pos="-0.00157495 -0.0300244 0.0192755" mass="0.012" fullinertia="6.61427e-06 1.89032e-06 5.28738e-06 -3.19807e-07 -5.90717e-09 -1.09945e-07"/>
+                  <geom type="mesh" class="visual" pos="0 0 0.0189" quat="1 0 0 0" mesh="moving_jaw_so101_v1" rgba="0.26 0.36 0.96 1.0"/>
+                  <!-- Top Moving Jaw Elastomeric Rubber Tape Pad -->
+                  <geom name="arm_7_moving_rubber" type="box" pos="-0.0080 -0.0525 0.0188" size="0.0058 0.0220 0.0140" rgba="0.10 0.11 0.13 1.0" friction="3.2 0.10 0.01" condim="4" priority="2" solref="0.006 1.0" solimp="0.90 0.98 0.001" contype="2" conaffinity="2"/>
+                  <geom name="arm_7_moving_rubber_rib" type="capsule" fromto="-0.0130 -0.065 0.0038 -0.0130 -0.065 0.0338" size="0.0025" rgba="0.06 0.06 0.08 1.0" friction="3.2 0.10 0.01" condim="4" priority="2" solref="0.005 1.0" solimp="0.92 0.99 0.001" contype="2" conaffinity="2"/>
+                  <geom name="arm_7_moving_rubber_stripe" type="box" pos="-0.0080 -0.0525 0.0188" size="0.0046 0.0210 0.0155" rgba="0.95 0.55 0.10 0.95" contype="0" conaffinity="0" group="2"/>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+
+
+    <!-- ==================== ARM_8_ SO-101 ARM ==================== -->
+    <body name="arm_8_base" pos="0.22249 -0.68476 0.08000" quat="-0.587785 0 0 -0.809017" childclass="so101_arm">
+      <inertial pos="0.0137179 -5.19711e-05 0.0334843" mass="0.147" fullinertia="0.000114686 0.000136117 0.000130364 -4.59787e-07 4.97151e-06 9.75275e-08"/>
+      <geom type="mesh" class="visual" pos="-0.00636471 -9.94414e-05 -0.0024" quat="0.5 0.5 0.5 0.5" mesh="base_motor_holder_so101_v1" rgba="0.62 0.26 0.94 1.0"/>
+      <geom type="mesh" class="visual" pos="-0.00636471 -8.97657e-09 -0.0024" quat="0.5 0.5 0.5 0.5" mesh="base_so101_v2" rgba="0.62 0.26 0.94 1.0"/>
+      <geom type="mesh" class="visual" pos="0.0263353 -8.97657e-09 0.0437" quat="1 0 0 0" mesh="sts3215_03a_v1" material="servo_black"/>
+      <geom type="mesh" class="visual" pos="-0.0309827 -0.000199441 0.0474" quat="0.5 0.5 0.5 0.5" mesh="waveshare_mounting_plate_so101_v2" rgba="0.62 0.26 0.94 1.0"/>
+      <site group="3" name="arm_8_baseframe" pos="0 0 0" quat="1 0 0 0"/>
+
+      <body name="arm_8_shoulder" pos="0.0388353 -8.97657e-09 0.0624" quat="3.56167e-16 1.22818e-15 -1 -4.14635e-16">
+        <joint axis="0 0 1" name="arm_8_shoulder_pan" type="hinge" range="-1.91986218 1.91986218" class="sts3215"/>
+        <inertial pos="-0.0307604 -1.66727e-05 -0.0252713" mass="0.100006" fullinertia="8.3759e-05 8.10403e-05 2.39783e-05 7.55525e-08 -1.16342e-06 1.54663e-07"/>
+        <geom type="mesh" class="visual" pos="-0.0303992 0.000422241 -0.0417" quat="0.5 0.5 0.5 -0.5" mesh="sts3215_03a_v1" material="servo_black"/>
+        <geom type="mesh" class="visual" pos="-0.0675992 -0.000177759 0.0158499" quat="0.5 0.5 -0.5 0.5" mesh="motor_holder_so101_base_v1" rgba="0.62 0.26 0.94 1.0"/>
+        <geom type="mesh" class="visual" pos="0.0122008 2.22413e-05 0.0464" quat="0.707107 -0.707107 0 0" mesh="rotation_pitch_so101_v1" rgba="0.62 0.26 0.94 1.0"/>
+
+        <body name="arm_8_upper_arm" pos="-0.0303992 -0.0182778 -0.0542" quat="0.5 -0.5 -0.5 -0.5">
+          <joint axis="0 0 1" name="arm_8_shoulder_lift" type="hinge" range="-1.74532925 1.74532925" class="sts3215"/>
+          <inertial pos="-0.0898471 -0.00838224 0.0184089" mass="0.103" fullinertia="4.08002e-05 0.000147318 0.000142487 -1.97819e-05 -4.03016e-08 8.97326e-09"/>
+          <geom type="mesh" class="visual" pos="-0.11257 -0.0155 0.0187" quat="0 -0.707107 0.707107 0" mesh="sts3215_03a_v1" material="servo_black"/>
+          <geom type="mesh" class="visual" pos="-0.065085 0.012 0.0182" quat="0 1 0 0" mesh="upper_arm_so101_v1" rgba="0.62 0.26 0.94 1.0"/>
+
+          <body name="arm_8_lower_arm" pos="-0.11257 -0.028 0" quat="0.707107 0 0 0.707107">
+            <joint axis="0 0 1" name="arm_8_elbow_flex" type="hinge" range="-1.69 1.69" class="sts3215"/>
+            <inertial pos="-0.0980701 0.00324376 0.0182831" mass="0.104" fullinertia="2.87438e-05 0.000159844 0.00014529 7.41152e-06 1.26409e-06 -4.90188e-08"/>
+            <geom type="mesh" class="visual" pos="-0.0648499 -0.032 0.0182" quat="0 1 0 0" mesh="under_arm_so101_v1" rgba="0.62 0.26 0.94 1.0"/>
+            <geom type="mesh" class="visual" pos="-0.0648499 -0.032 0.018" quat="0 -1 0 0" mesh="motor_holder_so101_wrist_v1" rgba="0.62 0.26 0.94 1.0"/>
+            <geom type="mesh" class="visual" pos="-0.1224 0.0052 0.0187" quat="0 0 1 0" mesh="sts3215_03a_v1" material="servo_black"/>
+
+            <body name="arm_8_wrist" pos="-0.1349 0.0052 0" quat="0.707107 0 0 -0.707107">
+              <joint axis="0 0 1" name="arm_8_wrist_flex" type="hinge" range="-1.65806285 1.65806273" class="sts3215"/>
+              <inertial pos="-0.000103312 -0.0386143 0.0281156" mass="0.079" fullinertia="3.68263e-05 2.5391e-05 2.1e-05 1.7893e-08 -5.28128e-08 3.6412e-06"/>
+              <geom type="mesh" class="visual" pos="0 -0.0424 0.0306" quat="0.5 0.5 0.5 -0.5" mesh="sts3215_03a_no_horn_v1" material="servo_black"/>
+              <geom type="mesh" class="visual" pos="0 -0.028 0.0181" quat="0.5 -0.5 -0.5 -0.5" mesh="wrist_roll_pitch_so101_v2" rgba="0.62 0.26 0.94 1.0"/>
+
+              <body name="arm_8_gripper" pos="0 -0.0611 0.0181" quat="0.0172091 -0.0172091 0.706897 0.706897">
+                <joint axis="0 0 1" name="arm_8_wrist_roll" type="hinge" range="-2.7438473 2.84120631" class="sts3215"/>
+                <inertial pos="0.000213627 0.000245138 -0.025187" mass="0.087" fullinertia="2.75087e-05 4.33657e-05 3.45059e-05 -3.35241e-07 -5.7352e-06 -5.17847e-08"/>
+                <geom type="mesh" class="visual" pos="0.0077 0.0001 -0.0234" quat="0.707107 -0.707107 0 0" mesh="sts3215_03a_v1" material="servo_black"/>
+                <geom type="mesh" class="visual" pos="0 -0.000218214 0.000949706" quat="0 1 0 0" mesh="wrist_roll_follower_so101_v1" rgba="0.62 0.26 0.94 1.0"/>
+                <!-- Bottom Fixed Jaw Elastomeric Rubber Tape Pad -->
+                <geom name="arm_8_fixed_rubber" type="box" pos="-0.0110 0.0 -0.0750" size="0.0058 0.0140 0.0220" rgba="0.10 0.11 0.13 1.0" friction="3.2 0.10 0.01" condim="4" priority="2" solref="0.006 1.0" solimp="0.90 0.98 0.001" contype="2" conaffinity="2"/>
+                <geom name="arm_8_fixed_rubber_rib" type="capsule" fromto="-0.0044 -0.015 -0.088 -0.0044 0.015 -0.088" size="0.0025" rgba="0.06 0.06 0.08 1.0" friction="3.2 0.10 0.01" condim="4" priority="2" solref="0.005 1.0" solimp="0.92 0.99 0.001" contype="2" conaffinity="2"/>
+                <geom name="arm_8_fixed_rubber_back_rib" type="capsule" fromto="-0.0044 -0.015 -0.061 -0.0044 0.015 -0.061" size="0.0025" rgba="0.06 0.06 0.08 1.0" friction="3.2 0.10 0.01" condim="4" priority="2" solref="0.005 1.0" solimp="0.92 0.99 0.001" contype="2" conaffinity="2"/>
+                <geom name="arm_8_fixed_rubber_cheek_l" type="box" pos="-0.0020 -0.0165 -0.0750" size="0.0055 0.0020 0.0180" rgba="0.08 0.09 0.11 1.0" friction="3.2 0.10 0.01" condim="4" priority="2" contype="2" conaffinity="2"/>
+                <geom name="arm_8_fixed_rubber_cheek_r" type="box" pos="-0.0020 0.0165 -0.0750" size="0.0055 0.0020 0.0180" rgba="0.08 0.09 0.11 1.0" friction="3.2 0.10 0.01" condim="4" priority="2" contype="2" conaffinity="2"/>
+                <geom name="arm_8_fixed_rubber_stripe" type="box" pos="-0.0110 0.0 -0.0750" size="0.0046 0.0155 0.0210" rgba="0.95 0.55 0.10 0.95" contype="0" conaffinity="0" group="2"/>
+                <site group="3" name="arm_8_gripperframe" pos="-0.004 0.0 -0.075" quat="0.707107 0 0.707107 0"/>
+
+                <body name="arm_8_wrist_camera_mount" pos="-0.0150 0.0240 -0.0315" quat="0.499798 -0.500200 0.499802 -0.500200">
+                  <inertial pos="0 0 0" mass="0.02" diaginertia="1e-5 1e-5 1e-5"/>
+                  <geom type="mesh" class="visual" mesh="wrist_camera_mount_so101_v1" rgba="0.62 0.26 0.94 1.0"/>
+                  <body name="arm_8_wrist_camera" pos="-0.04941 -0.03813 0.0175" quat="0.379787 -0.596458 -0.379788 -0.596456">
+                    <inertial pos="0 0 0" mass="0.015" diaginertia="1e-5 1e-5 1e-5"/>
+                    <geom type="mesh" class="visual" mesh="wrist_camera_so101_v1" material="servo_black"/>
+                    <camera name="arm_8_wrist" pos="0 0 0.024" quat="0.091069 0.715304 0.692136 -0.031529" fovy="70"/>
+                  </body>
+                </body>
+
+                <body name="arm_8_moving_jaw" pos="0.0202 0.0188 -0.0234" quat="0.707107 0.707107 0 0">
+                  <joint axis="0 0 1" name="arm_8_gripper" type="hinge" range="-0.17453298 1.7453292" class="sts3215"/>
+                  <inertial pos="-0.00157495 -0.0300244 0.0192755" mass="0.012" fullinertia="6.61427e-06 1.89032e-06 5.28738e-06 -3.19807e-07 -5.90717e-09 -1.09945e-07"/>
+                  <geom type="mesh" class="visual" pos="0 0 0.0189" quat="1 0 0 0" mesh="moving_jaw_so101_v1" rgba="0.62 0.26 0.94 1.0"/>
+                  <!-- Top Moving Jaw Elastomeric Rubber Tape Pad -->
+                  <geom name="arm_8_moving_rubber" type="box" pos="-0.0080 -0.0525 0.0188" size="0.0058 0.0220 0.0140" rgba="0.10 0.11 0.13 1.0" friction="3.2 0.10 0.01" condim="4" priority="2" solref="0.006 1.0" solimp="0.90 0.98 0.001" contype="2" conaffinity="2"/>
+                  <geom name="arm_8_moving_rubber_rib" type="capsule" fromto="-0.0130 -0.065 0.0038 -0.0130 -0.065 0.0338" size="0.0025" rgba="0.06 0.06 0.08 1.0" friction="3.2 0.10 0.01" condim="4" priority="2" solref="0.005 1.0" solimp="0.92 0.99 0.001" contype="2" conaffinity="2"/>
+                  <geom name="arm_8_moving_rubber_stripe" type="box" pos="-0.0080 -0.0525 0.0188" size="0.0046 0.0210 0.0155" rgba="0.95 0.55 0.10 0.95" contype="0" conaffinity="0" group="2"/>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+
+
+    <!-- ==================== ARM_9_ SO-101 ARM ==================== -->
+    <body name="arm_9_base" pos="0.58249 -0.42321 0.08000" quat="-0.309017 0 0 -0.951057" childclass="so101_arm">
+      <inertial pos="0.0137179 -5.19711e-05 0.0334843" mass="0.147" fullinertia="0.000114686 0.000136117 0.000130364 -4.59787e-07 4.97151e-06 9.75275e-08"/>
+      <geom type="mesh" class="visual" pos="-0.00636471 -9.94414e-05 -0.0024" quat="0.5 0.5 0.5 0.5" mesh="base_motor_holder_so101_v1" rgba="0.94 0.24 0.68 1.0"/>
+      <geom type="mesh" class="visual" pos="-0.00636471 -8.97657e-09 -0.0024" quat="0.5 0.5 0.5 0.5" mesh="base_so101_v2" rgba="0.94 0.24 0.68 1.0"/>
+      <geom type="mesh" class="visual" pos="0.0263353 -8.97657e-09 0.0437" quat="1 0 0 0" mesh="sts3215_03a_v1" material="servo_black"/>
+      <geom type="mesh" class="visual" pos="-0.0309827 -0.000199441 0.0474" quat="0.5 0.5 0.5 0.5" mesh="waveshare_mounting_plate_so101_v2" rgba="0.94 0.24 0.68 1.0"/>
+      <site group="3" name="arm_9_baseframe" pos="0 0 0" quat="1 0 0 0"/>
+
+      <body name="arm_9_shoulder" pos="0.0388353 -8.97657e-09 0.0624" quat="3.56167e-16 1.22818e-15 -1 -4.14635e-16">
+        <joint axis="0 0 1" name="arm_9_shoulder_pan" type="hinge" range="-1.91986218 1.91986218" class="sts3215"/>
+        <inertial pos="-0.0307604 -1.66727e-05 -0.0252713" mass="0.100006" fullinertia="8.3759e-05 8.10403e-05 2.39783e-05 7.55525e-08 -1.16342e-06 1.54663e-07"/>
+        <geom type="mesh" class="visual" pos="-0.0303992 0.000422241 -0.0417" quat="0.5 0.5 0.5 -0.5" mesh="sts3215_03a_v1" material="servo_black"/>
+        <geom type="mesh" class="visual" pos="-0.0675992 -0.000177759 0.0158499" quat="0.5 0.5 -0.5 0.5" mesh="motor_holder_so101_base_v1" rgba="0.94 0.24 0.68 1.0"/>
+        <geom type="mesh" class="visual" pos="0.0122008 2.22413e-05 0.0464" quat="0.707107 -0.707107 0 0" mesh="rotation_pitch_so101_v1" rgba="0.94 0.24 0.68 1.0"/>
+
+        <body name="arm_9_upper_arm" pos="-0.0303992 -0.0182778 -0.0542" quat="0.5 -0.5 -0.5 -0.5">
+          <joint axis="0 0 1" name="arm_9_shoulder_lift" type="hinge" range="-1.74532925 1.74532925" class="sts3215"/>
+          <inertial pos="-0.0898471 -0.00838224 0.0184089" mass="0.103" fullinertia="4.08002e-05 0.000147318 0.000142487 -1.97819e-05 -4.03016e-08 8.97326e-09"/>
+          <geom type="mesh" class="visual" pos="-0.11257 -0.0155 0.0187" quat="0 -0.707107 0.707107 0" mesh="sts3215_03a_v1" material="servo_black"/>
+          <geom type="mesh" class="visual" pos="-0.065085 0.012 0.0182" quat="0 1 0 0" mesh="upper_arm_so101_v1" rgba="0.94 0.24 0.68 1.0"/>
+
+          <body name="arm_9_lower_arm" pos="-0.11257 -0.028 0" quat="0.707107 0 0 0.707107">
+            <joint axis="0 0 1" name="arm_9_elbow_flex" type="hinge" range="-1.69 1.69" class="sts3215"/>
+            <inertial pos="-0.0980701 0.00324376 0.0182831" mass="0.104" fullinertia="2.87438e-05 0.000159844 0.00014529 7.41152e-06 1.26409e-06 -4.90188e-08"/>
+            <geom type="mesh" class="visual" pos="-0.0648499 -0.032 0.0182" quat="0 1 0 0" mesh="under_arm_so101_v1" rgba="0.94 0.24 0.68 1.0"/>
+            <geom type="mesh" class="visual" pos="-0.0648499 -0.032 0.018" quat="0 -1 0 0" mesh="motor_holder_so101_wrist_v1" rgba="0.94 0.24 0.68 1.0"/>
+            <geom type="mesh" class="visual" pos="-0.1224 0.0052 0.0187" quat="0 0 1 0" mesh="sts3215_03a_v1" material="servo_black"/>
+
+            <body name="arm_9_wrist" pos="-0.1349 0.0052 0" quat="0.707107 0 0 -0.707107">
+              <joint axis="0 0 1" name="arm_9_wrist_flex" type="hinge" range="-1.65806285 1.65806273" class="sts3215"/>
+              <inertial pos="-0.000103312 -0.0386143 0.0281156" mass="0.079" fullinertia="3.68263e-05 2.5391e-05 2.1e-05 1.7893e-08 -5.28128e-08 3.6412e-06"/>
+              <geom type="mesh" class="visual" pos="0 -0.0424 0.0306" quat="0.5 0.5 0.5 -0.5" mesh="sts3215_03a_no_horn_v1" material="servo_black"/>
+              <geom type="mesh" class="visual" pos="0 -0.028 0.0181" quat="0.5 -0.5 -0.5 -0.5" mesh="wrist_roll_pitch_so101_v2" rgba="0.94 0.24 0.68 1.0"/>
+
+              <body name="arm_9_gripper" pos="0 -0.0611 0.0181" quat="0.0172091 -0.0172091 0.706897 0.706897">
+                <joint axis="0 0 1" name="arm_9_wrist_roll" type="hinge" range="-2.7438473 2.84120631" class="sts3215"/>
+                <inertial pos="0.000213627 0.000245138 -0.025187" mass="0.087" fullinertia="2.75087e-05 4.33657e-05 3.45059e-05 -3.35241e-07 -5.7352e-06 -5.17847e-08"/>
+                <geom type="mesh" class="visual" pos="0.0077 0.0001 -0.0234" quat="0.707107 -0.707107 0 0" mesh="sts3215_03a_v1" material="servo_black"/>
+                <geom type="mesh" class="visual" pos="0 -0.000218214 0.000949706" quat="0 1 0 0" mesh="wrist_roll_follower_so101_v1" rgba="0.94 0.24 0.68 1.0"/>
+                <!-- Bottom Fixed Jaw Elastomeric Rubber Tape Pad -->
+                <geom name="arm_9_fixed_rubber" type="box" pos="-0.0110 0.0 -0.0750" size="0.0058 0.0140 0.0220" rgba="0.10 0.11 0.13 1.0" friction="3.2 0.10 0.01" condim="4" priority="2" solref="0.006 1.0" solimp="0.90 0.98 0.001" contype="2" conaffinity="2"/>
+                <geom name="arm_9_fixed_rubber_rib" type="capsule" fromto="-0.0044 -0.015 -0.088 -0.0044 0.015 -0.088" size="0.0025" rgba="0.06 0.06 0.08 1.0" friction="3.2 0.10 0.01" condim="4" priority="2" solref="0.005 1.0" solimp="0.92 0.99 0.001" contype="2" conaffinity="2"/>
+                <geom name="arm_9_fixed_rubber_back_rib" type="capsule" fromto="-0.0044 -0.015 -0.061 -0.0044 0.015 -0.061" size="0.0025" rgba="0.06 0.06 0.08 1.0" friction="3.2 0.10 0.01" condim="4" priority="2" solref="0.005 1.0" solimp="0.92 0.99 0.001" contype="2" conaffinity="2"/>
+                <geom name="arm_9_fixed_rubber_cheek_l" type="box" pos="-0.0020 -0.0165 -0.0750" size="0.0055 0.0020 0.0180" rgba="0.08 0.09 0.11 1.0" friction="3.2 0.10 0.01" condim="4" priority="2" contype="2" conaffinity="2"/>
+                <geom name="arm_9_fixed_rubber_cheek_r" type="box" pos="-0.0020 0.0165 -0.0750" size="0.0055 0.0020 0.0180" rgba="0.08 0.09 0.11 1.0" friction="3.2 0.10 0.01" condim="4" priority="2" contype="2" conaffinity="2"/>
+                <geom name="arm_9_fixed_rubber_stripe" type="box" pos="-0.0110 0.0 -0.0750" size="0.0046 0.0155 0.0210" rgba="0.95 0.55 0.10 0.95" contype="0" conaffinity="0" group="2"/>
+                <site group="3" name="arm_9_gripperframe" pos="-0.004 0.0 -0.075" quat="0.707107 0 0.707107 0"/>
+
+                <body name="arm_9_wrist_camera_mount" pos="-0.0150 0.0240 -0.0315" quat="0.499798 -0.500200 0.499802 -0.500200">
+                  <inertial pos="0 0 0" mass="0.02" diaginertia="1e-5 1e-5 1e-5"/>
+                  <geom type="mesh" class="visual" mesh="wrist_camera_mount_so101_v1" rgba="0.94 0.24 0.68 1.0"/>
+                  <body name="arm_9_wrist_camera" pos="-0.04941 -0.03813 0.0175" quat="0.379787 -0.596458 -0.379788 -0.596456">
+                    <inertial pos="0 0 0" mass="0.015" diaginertia="1e-5 1e-5 1e-5"/>
+                    <geom type="mesh" class="visual" mesh="wrist_camera_so101_v1" material="servo_black"/>
+                    <camera name="arm_9_wrist" pos="0 0 0.024" quat="0.091069 0.715304 0.692136 -0.031529" fovy="70"/>
+                  </body>
+                </body>
+
+                <body name="arm_9_moving_jaw" pos="0.0202 0.0188 -0.0234" quat="0.707107 0.707107 0 0">
+                  <joint axis="0 0 1" name="arm_9_gripper" type="hinge" range="-0.17453298 1.7453292" class="sts3215"/>
+                  <inertial pos="-0.00157495 -0.0300244 0.0192755" mass="0.012" fullinertia="6.61427e-06 1.89032e-06 5.28738e-06 -3.19807e-07 -5.90717e-09 -1.09945e-07"/>
+                  <geom type="mesh" class="visual" pos="0 0 0.0189" quat="1 0 0 0" mesh="moving_jaw_so101_v1" rgba="0.94 0.24 0.68 1.0"/>
+                  <!-- Top Moving Jaw Elastomeric Rubber Tape Pad -->
+                  <geom name="arm_9_moving_rubber" type="box" pos="-0.0080 -0.0525 0.0188" size="0.0058 0.0220 0.0140" rgba="0.10 0.11 0.13 1.0" friction="3.2 0.10 0.01" condim="4" priority="2" solref="0.006 1.0" solimp="0.90 0.98 0.001" contype="2" conaffinity="2"/>
+                  <geom name="arm_9_moving_rubber_rib" type="capsule" fromto="-0.0130 -0.065 0.0038 -0.0130 -0.065 0.0338" size="0.0025" rgba="0.06 0.06 0.08 1.0" friction="3.2 0.10 0.01" condim="4" priority="2" solref="0.005 1.0" solimp="0.92 0.99 0.001" contype="2" conaffinity="2"/>
+                  <geom name="arm_9_moving_rubber_stripe" type="box" pos="-0.0080 -0.0525 0.0188" size="0.0046 0.0210 0.0155" rgba="0.95 0.55 0.10 0.95" contype="0" conaffinity="0" group="2"/>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+
+    <body name="pb_c" pos="0.0 0.0 0.2740">
+      <inertial pos="0 0 0" mass="0.006" diaginertia="2e-6 2e-6 2e-6"/>
+      <joint name="pb_c_jx" type="slide" axis="1 0 0" damping="0.22"/>
+      <joint name="pb_c_jy" type="slide" axis="0 1 0" damping="0.22"/>
+      <joint name="pb_c_jz" type="slide" axis="0 0 1" damping="0.16"/>
+      <geom name="pb_c_cap" type="cylinder" size="0.036 0.003" rgba="0.98 0.98 0.99 1.0" contype="1" conaffinity="4"/>
+    </body>
+    <body name="pb_r1_0" pos="0.07000 0.00000 0.2731">
+      <inertial pos="0 0 0" mass="0.004" diaginertia="1.5e-6 1.5e-6 1.5e-6"/>
+      <joint name="pb_r1_0_jx" type="slide" axis="1 0 0" damping="0.16"/>
+      <joint name="pb_r1_0_jy" type="slide" axis="0 1 0" damping="0.16"/>
+      <joint name="pb_r1_0_jz" type="slide" axis="0 0 1" damping="0.12"/>
+      <geom name="pb_r1_0_col" type="sphere" size="0.018" group="3" contype="1" conaffinity="4" friction="0.3 0.01 0.001" solref="0.008 0.5"/>
+    </body>
+    <body name="pb_r1_1" pos="0.06657 0.02163 0.2731">
+      <inertial pos="0 0 0" mass="0.004" diaginertia="1.5e-6 1.5e-6 1.5e-6"/>
+      <joint name="pb_r1_1_jx" type="slide" axis="1 0 0" damping="0.16"/>
+      <joint name="pb_r1_1_jy" type="slide" axis="0 1 0" damping="0.16"/>
+      <joint name="pb_r1_1_jz" type="slide" axis="0 0 1" damping="0.12"/>
+      <geom name="pb_r1_1_col" type="sphere" size="0.018" group="3" contype="1" conaffinity="4" friction="0.3 0.01 0.001" solref="0.008 0.5"/>
+    </body>
+    <body name="pb_r1_2" pos="0.05663 0.04114 0.2731">
+      <inertial pos="0 0 0" mass="0.004" diaginertia="1.5e-6 1.5e-6 1.5e-6"/>
+      <joint name="pb_r1_2_jx" type="slide" axis="1 0 0" damping="0.16"/>
+      <joint name="pb_r1_2_jy" type="slide" axis="0 1 0" damping="0.16"/>
+      <joint name="pb_r1_2_jz" type="slide" axis="0 0 1" damping="0.12"/>
+      <geom name="pb_r1_2_col" type="sphere" size="0.018" group="3" contype="1" conaffinity="4" friction="0.3 0.01 0.001" solref="0.008 0.5"/>
+    </body>
+    <body name="pb_r1_3" pos="0.04114 0.05663 0.2731">
+      <inertial pos="0 0 0" mass="0.004" diaginertia="1.5e-6 1.5e-6 1.5e-6"/>
+      <joint name="pb_r1_3_jx" type="slide" axis="1 0 0" damping="0.16"/>
+      <joint name="pb_r1_3_jy" type="slide" axis="0 1 0" damping="0.16"/>
+      <joint name="pb_r1_3_jz" type="slide" axis="0 0 1" damping="0.12"/>
+      <geom name="pb_r1_3_col" type="sphere" size="0.018" group="3" contype="1" conaffinity="4" friction="0.3 0.01 0.001" solref="0.008 0.5"/>
+    </body>
+    <body name="pb_r1_4" pos="0.02163 0.06657 0.2731">
+      <inertial pos="0 0 0" mass="0.004" diaginertia="1.5e-6 1.5e-6 1.5e-6"/>
+      <joint name="pb_r1_4_jx" type="slide" axis="1 0 0" damping="0.16"/>
+      <joint name="pb_r1_4_jy" type="slide" axis="0 1 0" damping="0.16"/>
+      <joint name="pb_r1_4_jz" type="slide" axis="0 0 1" damping="0.12"/>
+      <geom name="pb_r1_4_col" type="sphere" size="0.018" group="3" contype="1" conaffinity="4" friction="0.3 0.01 0.001" solref="0.008 0.5"/>
+    </body>
+    <body name="pb_r1_5" pos="0.00000 0.07000 0.2731">
+      <inertial pos="0 0 0" mass="0.004" diaginertia="1.5e-6 1.5e-6 1.5e-6"/>
+      <joint name="pb_r1_5_jx" type="slide" axis="1 0 0" damping="0.16"/>
+      <joint name="pb_r1_5_jy" type="slide" axis="0 1 0" damping="0.16"/>
+      <joint name="pb_r1_5_jz" type="slide" axis="0 0 1" damping="0.12"/>
+      <geom name="pb_r1_5_col" type="sphere" size="0.018" group="3" contype="1" conaffinity="4" friction="0.3 0.01 0.001" solref="0.008 0.5"/>
+    </body>
+    <body name="pb_r1_6" pos="-0.02163 0.06657 0.2731">
+      <inertial pos="0 0 0" mass="0.004" diaginertia="1.5e-6 1.5e-6 1.5e-6"/>
+      <joint name="pb_r1_6_jx" type="slide" axis="1 0 0" damping="0.16"/>
+      <joint name="pb_r1_6_jy" type="slide" axis="0 1 0" damping="0.16"/>
+      <joint name="pb_r1_6_jz" type="slide" axis="0 0 1" damping="0.12"/>
+      <geom name="pb_r1_6_col" type="sphere" size="0.018" group="3" contype="1" conaffinity="4" friction="0.3 0.01 0.001" solref="0.008 0.5"/>
+    </body>
+    <body name="pb_r1_7" pos="-0.04114 0.05663 0.2731">
+      <inertial pos="0 0 0" mass="0.004" diaginertia="1.5e-6 1.5e-6 1.5e-6"/>
+      <joint name="pb_r1_7_jx" type="slide" axis="1 0 0" damping="0.16"/>
+      <joint name="pb_r1_7_jy" type="slide" axis="0 1 0" damping="0.16"/>
+      <joint name="pb_r1_7_jz" type="slide" axis="0 0 1" damping="0.12"/>
+      <geom name="pb_r1_7_col" type="sphere" size="0.018" group="3" contype="1" conaffinity="4" friction="0.3 0.01 0.001" solref="0.008 0.5"/>
+    </body>
+    <body name="pb_r1_8" pos="-0.05663 0.04114 0.2731">
+      <inertial pos="0 0 0" mass="0.004" diaginertia="1.5e-6 1.5e-6 1.5e-6"/>
+      <joint name="pb_r1_8_jx" type="slide" axis="1 0 0" damping="0.16"/>
+      <joint name="pb_r1_8_jy" type="slide" axis="0 1 0" damping="0.16"/>
+      <joint name="pb_r1_8_jz" type="slide" axis="0 0 1" damping="0.12"/>
+      <geom name="pb_r1_8_col" type="sphere" size="0.018" group="3" contype="1" conaffinity="4" friction="0.3 0.01 0.001" solref="0.008 0.5"/>
+    </body>
+    <body name="pb_r1_9" pos="-0.06657 0.02163 0.2731">
+      <inertial pos="0 0 0" mass="0.004" diaginertia="1.5e-6 1.5e-6 1.5e-6"/>
+      <joint name="pb_r1_9_jx" type="slide" axis="1 0 0" damping="0.16"/>
+      <joint name="pb_r1_9_jy" type="slide" axis="0 1 0" damping="0.16"/>
+      <joint name="pb_r1_9_jz" type="slide" axis="0 0 1" damping="0.12"/>
+      <geom name="pb_r1_9_col" type="sphere" size="0.018" group="3" contype="1" conaffinity="4" friction="0.3 0.01 0.001" solref="0.008 0.5"/>
+    </body>
+    <body name="pb_r1_10" pos="-0.07000 0.00000 0.2731">
+      <inertial pos="0 0 0" mass="0.004" diaginertia="1.5e-6 1.5e-6 1.5e-6"/>
+      <joint name="pb_r1_10_jx" type="slide" axis="1 0 0" damping="0.16"/>
+      <joint name="pb_r1_10_jy" type="slide" axis="0 1 0" damping="0.16"/>
+      <joint name="pb_r1_10_jz" type="slide" axis="0 0 1" damping="0.12"/>
+      <geom name="pb_r1_10_col" type="sphere" size="0.018" group="3" contype="1" conaffinity="4" friction="0.3 0.01 0.001" solref="0.008 0.5"/>
+    </body>
+    <body name="pb_r1_11" pos="-0.06657 -0.02163 0.2731">
+      <inertial pos="0 0 0" mass="0.004" diaginertia="1.5e-6 1.5e-6 1.5e-6"/>
+      <joint name="pb_r1_11_jx" type="slide" axis="1 0 0" damping="0.16"/>
+      <joint name="pb_r1_11_jy" type="slide" axis="0 1 0" damping="0.16"/>
+      <joint name="pb_r1_11_jz" type="slide" axis="0 0 1" damping="0.12"/>
+      <geom name="pb_r1_11_col" type="sphere" size="0.018" group="3" contype="1" conaffinity="4" friction="0.3 0.01 0.001" solref="0.008 0.5"/>
+    </body>
+    <body name="pb_r1_12" pos="-0.05663 -0.04114 0.2731">
+      <inertial pos="0 0 0" mass="0.004" diaginertia="1.5e-6 1.5e-6 1.5e-6"/>
+      <joint name="pb_r1_12_jx" type="slide" axis="1 0 0" damping="0.16"/>
+      <joint name="pb_r1_12_jy" type="slide" axis="0 1 0" damping="0.16"/>
+      <joint name="pb_r1_12_jz" type="slide" axis="0 0 1" damping="0.12"/>
+      <geom name="pb_r1_12_col" type="sphere" size="0.018" group="3" contype="1" conaffinity="4" friction="0.3 0.01 0.001" solref="0.008 0.5"/>
+    </body>
+    <body name="pb_r1_13" pos="-0.04114 -0.05663 0.2731">
+      <inertial pos="0 0 0" mass="0.004" diaginertia="1.5e-6 1.5e-6 1.5e-6"/>
+      <joint name="pb_r1_13_jx" type="slide" axis="1 0 0" damping="0.16"/>
+      <joint name="pb_r1_13_jy" type="slide" axis="0 1 0" damping="0.16"/>
+      <joint name="pb_r1_13_jz" type="slide" axis="0 0 1" damping="0.12"/>
+      <geom name="pb_r1_13_col" type="sphere" size="0.018" group="3" contype="1" conaffinity="4" friction="0.3 0.01 0.001" solref="0.008 0.5"/>
+    </body>
+    <body name="pb_r1_14" pos="-0.02163 -0.06657 0.2731">
+      <inertial pos="0 0 0" mass="0.004" diaginertia="1.5e-6 1.5e-6 1.5e-6"/>
+      <joint name="pb_r1_14_jx" type="slide" axis="1 0 0" damping="0.16"/>
+      <joint name="pb_r1_14_jy" type="slide" axis="0 1 0" damping="0.16"/>
+      <joint name="pb_r1_14_jz" type="slide" axis="0 0 1" damping="0.12"/>
+      <geom name="pb_r1_14_col" type="sphere" size="0.018" group="3" contype="1" conaffinity="4" friction="0.3 0.01 0.001" solref="0.008 0.5"/>
+    </body>
+    <body name="pb_r1_15" pos="-0.00000 -0.07000 0.2731">
+      <inertial pos="0 0 0" mass="0.004" diaginertia="1.5e-6 1.5e-6 1.5e-6"/>
+      <joint name="pb_r1_15_jx" type="slide" axis="1 0 0" damping="0.16"/>
+      <joint name="pb_r1_15_jy" type="slide" axis="0 1 0" damping="0.16"/>
+      <joint name="pb_r1_15_jz" type="slide" axis="0 0 1" damping="0.12"/>
+      <geom name="pb_r1_15_col" type="sphere" size="0.018" group="3" contype="1" conaffinity="4" friction="0.3 0.01 0.001" solref="0.008 0.5"/>
+    </body>
+    <body name="pb_r1_16" pos="0.02163 -0.06657 0.2731">
+      <inertial pos="0 0 0" mass="0.004" diaginertia="1.5e-6 1.5e-6 1.5e-6"/>
+      <joint name="pb_r1_16_jx" type="slide" axis="1 0 0" damping="0.16"/>
+      <joint name="pb_r1_16_jy" type="slide" axis="0 1 0" damping="0.16"/>
+      <joint name="pb_r1_16_jz" type="slide" axis="0 0 1" damping="0.12"/>
+      <geom name="pb_r1_16_col" type="sphere" size="0.018" group="3" contype="1" conaffinity="4" friction="0.3 0.01 0.001" solref="0.008 0.5"/>
+    </body>
+    <body name="pb_r1_17" pos="0.04114 -0.05663 0.2731">
+      <inertial pos="0 0 0" mass="0.004" diaginertia="1.5e-6 1.5e-6 1.5e-6"/>
+      <joint name="pb_r1_17_jx" type="slide" axis="1 0 0" damping="0.16"/>
+      <joint name="pb_r1_17_jy" type="slide" axis="0 1 0" damping="0.16"/>
+      <joint name="pb_r1_17_jz" type="slide" axis="0 0 1" damping="0.12"/>
+      <geom name="pb_r1_17_col" type="sphere" size="0.018" group="3" contype="1" conaffinity="4" friction="0.3 0.01 0.001" solref="0.008 0.5"/>
+    </body>
+    <body name="pb_r1_18" pos="0.05663 -0.04114 0.2731">
+      <inertial pos="0 0 0" mass="0.004" diaginertia="1.5e-6 1.5e-6 1.5e-6"/>
+      <joint name="pb_r1_18_jx" type="slide" axis="1 0 0" damping="0.16"/>
+      <joint name="pb_r1_18_jy" type="slide" axis="0 1 0" damping="0.16"/>
+      <joint name="pb_r1_18_jz" type="slide" axis="0 0 1" damping="0.12"/>
+      <geom name="pb_r1_18_col" type="sphere" size="0.018" group="3" contype="1" conaffinity="4" friction="0.3 0.01 0.001" solref="0.008 0.5"/>
+    </body>
+    <body name="pb_r1_19" pos="0.06657 -0.02163 0.2731">
+      <inertial pos="0 0 0" mass="0.004" diaginertia="1.5e-6 1.5e-6 1.5e-6"/>
+      <joint name="pb_r1_19_jx" type="slide" axis="1 0 0" damping="0.16"/>
+      <joint name="pb_r1_19_jy" type="slide" axis="0 1 0" damping="0.16"/>
+      <joint name="pb_r1_19_jz" type="slide" axis="0 0 1" damping="0.12"/>
+      <geom name="pb_r1_19_col" type="sphere" size="0.018" group="3" contype="1" conaffinity="4" friction="0.3 0.01 0.001" solref="0.008 0.5"/>
+    </body>
+    <body name="pb_r2_0" pos="0.14000 0.00000 0.2706">
+      <inertial pos="0 0 0" mass="0.004" diaginertia="1.5e-6 1.5e-6 1.5e-6"/>
+      <joint name="pb_r2_0_jx" type="slide" axis="1 0 0" damping="0.16"/>
+      <joint name="pb_r2_0_jy" type="slide" axis="0 1 0" damping="0.16"/>
+      <joint name="pb_r2_0_jz" type="slide" axis="0 0 1" damping="0.12"/>
+      <geom name="pb_r2_0_col" type="sphere" size="0.022" group="3" contype="1" conaffinity="4" friction="0.3 0.01 0.001" solref="0.008 0.5"/>
+    </body>
+    <body name="pb_r2_1" pos="0.13315 0.04326 0.2706">
+      <inertial pos="0 0 0" mass="0.004" diaginertia="1.5e-6 1.5e-6 1.5e-6"/>
+      <joint name="pb_r2_1_jx" type="slide" axis="1 0 0" damping="0.16"/>
+      <joint name="pb_r2_1_jy" type="slide" axis="0 1 0" damping="0.16"/>
+      <joint name="pb_r2_1_jz" type="slide" axis="0 0 1" damping="0.12"/>
+      <geom name="pb_r2_1_col" type="sphere" size="0.022" group="3" contype="1" conaffinity="4" friction="0.3 0.01 0.001" solref="0.008 0.5"/>
+    </body>
+    <body name="pb_r2_2" pos="0.11326 0.08229 0.2706">
+      <inertial pos="0 0 0" mass="0.004" diaginertia="1.5e-6 1.5e-6 1.5e-6"/>
+      <joint name="pb_r2_2_jx" type="slide" axis="1 0 0" damping="0.16"/>
+      <joint name="pb_r2_2_jy" type="slide" axis="0 1 0" damping="0.16"/>
+      <joint name="pb_r2_2_jz" type="slide" axis="0 0 1" damping="0.12"/>
+      <geom name="pb_r2_2_col" type="sphere" size="0.022" group="3" contype="1" conaffinity="4" friction="0.3 0.01 0.001" solref="0.008 0.5"/>
+    </body>
+    <body name="pb_r2_3" pos="0.08229 0.11326 0.2706">
+      <inertial pos="0 0 0" mass="0.004" diaginertia="1.5e-6 1.5e-6 1.5e-6"/>
+      <joint name="pb_r2_3_jx" type="slide" axis="1 0 0" damping="0.16"/>
+      <joint name="pb_r2_3_jy" type="slide" axis="0 1 0" damping="0.16"/>
+      <joint name="pb_r2_3_jz" type="slide" axis="0 0 1" damping="0.12"/>
+      <geom name="pb_r2_3_col" type="sphere" size="0.022" group="3" contype="1" conaffinity="4" friction="0.3 0.01 0.001" solref="0.008 0.5"/>
+    </body>
+    <body name="pb_r2_4" pos="0.04326 0.13315 0.2706">
+      <inertial pos="0 0 0" mass="0.004" diaginertia="1.5e-6 1.5e-6 1.5e-6"/>
+      <joint name="pb_r2_4_jx" type="slide" axis="1 0 0" damping="0.16"/>
+      <joint name="pb_r2_4_jy" type="slide" axis="0 1 0" damping="0.16"/>
+      <joint name="pb_r2_4_jz" type="slide" axis="0 0 1" damping="0.12"/>
+      <geom name="pb_r2_4_col" type="sphere" size="0.022" group="3" contype="1" conaffinity="4" friction="0.3 0.01 0.001" solref="0.008 0.5"/>
+    </body>
+    <body name="pb_r2_5" pos="0.00000 0.14000 0.2706">
+      <inertial pos="0 0 0" mass="0.004" diaginertia="1.5e-6 1.5e-6 1.5e-6"/>
+      <joint name="pb_r2_5_jx" type="slide" axis="1 0 0" damping="0.16"/>
+      <joint name="pb_r2_5_jy" type="slide" axis="0 1 0" damping="0.16"/>
+      <joint name="pb_r2_5_jz" type="slide" axis="0 0 1" damping="0.12"/>
+      <geom name="pb_r2_5_col" type="sphere" size="0.022" group="3" contype="1" conaffinity="4" friction="0.3 0.01 0.001" solref="0.008 0.5"/>
+    </body>
+    <body name="pb_r2_6" pos="-0.04326 0.13315 0.2706">
+      <inertial pos="0 0 0" mass="0.004" diaginertia="1.5e-6 1.5e-6 1.5e-6"/>
+      <joint name="pb_r2_6_jx" type="slide" axis="1 0 0" damping="0.16"/>
+      <joint name="pb_r2_6_jy" type="slide" axis="0 1 0" damping="0.16"/>
+      <joint name="pb_r2_6_jz" type="slide" axis="0 0 1" damping="0.12"/>
+      <geom name="pb_r2_6_col" type="sphere" size="0.022" group="3" contype="1" conaffinity="4" friction="0.3 0.01 0.001" solref="0.008 0.5"/>
+    </body>
+    <body name="pb_r2_7" pos="-0.08229 0.11326 0.2706">
+      <inertial pos="0 0 0" mass="0.004" diaginertia="1.5e-6 1.5e-6 1.5e-6"/>
+      <joint name="pb_r2_7_jx" type="slide" axis="1 0 0" damping="0.16"/>
+      <joint name="pb_r2_7_jy" type="slide" axis="0 1 0" damping="0.16"/>
+      <joint name="pb_r2_7_jz" type="slide" axis="0 0 1" damping="0.12"/>
+      <geom name="pb_r2_7_col" type="sphere" size="0.022" group="3" contype="1" conaffinity="4" friction="0.3 0.01 0.001" solref="0.008 0.5"/>
+    </body>
+    <body name="pb_r2_8" pos="-0.11326 0.08229 0.2706">
+      <inertial pos="0 0 0" mass="0.004" diaginertia="1.5e-6 1.5e-6 1.5e-6"/>
+      <joint name="pb_r2_8_jx" type="slide" axis="1 0 0" damping="0.16"/>
+      <joint name="pb_r2_8_jy" type="slide" axis="0 1 0" damping="0.16"/>
+      <joint name="pb_r2_8_jz" type="slide" axis="0 0 1" damping="0.12"/>
+      <geom name="pb_r2_8_col" type="sphere" size="0.022" group="3" contype="1" conaffinity="4" friction="0.3 0.01 0.001" solref="0.008 0.5"/>
+    </body>
+    <body name="pb_r2_9" pos="-0.13315 0.04326 0.2706">
+      <inertial pos="0 0 0" mass="0.004" diaginertia="1.5e-6 1.5e-6 1.5e-6"/>
+      <joint name="pb_r2_9_jx" type="slide" axis="1 0 0" damping="0.16"/>
+      <joint name="pb_r2_9_jy" type="slide" axis="0 1 0" damping="0.16"/>
+      <joint name="pb_r2_9_jz" type="slide" axis="0 0 1" damping="0.12"/>
+      <geom name="pb_r2_9_col" type="sphere" size="0.022" group="3" contype="1" conaffinity="4" friction="0.3 0.01 0.001" solref="0.008 0.5"/>
+    </body>
+    <body name="pb_r2_10" pos="-0.14000 0.00000 0.2706">
+      <inertial pos="0 0 0" mass="0.004" diaginertia="1.5e-6 1.5e-6 1.5e-6"/>
+      <joint name="pb_r2_10_jx" type="slide" axis="1 0 0" damping="0.16"/>
+      <joint name="pb_r2_10_jy" type="slide" axis="0 1 0" damping="0.16"/>
+      <joint name="pb_r2_10_jz" type="slide" axis="0 0 1" damping="0.12"/>
+      <geom name="pb_r2_10_col" type="sphere" size="0.022" group="3" contype="1" conaffinity="4" friction="0.3 0.01 0.001" solref="0.008 0.5"/>
+    </body>
+    <body name="pb_r2_11" pos="-0.13315 -0.04326 0.2706">
+      <inertial pos="0 0 0" mass="0.004" diaginertia="1.5e-6 1.5e-6 1.5e-6"/>
+      <joint name="pb_r2_11_jx" type="slide" axis="1 0 0" damping="0.16"/>
+      <joint name="pb_r2_11_jy" type="slide" axis="0 1 0" damping="0.16"/>
+      <joint name="pb_r2_11_jz" type="slide" axis="0 0 1" damping="0.12"/>
+      <geom name="pb_r2_11_col" type="sphere" size="0.022" group="3" contype="1" conaffinity="4" friction="0.3 0.01 0.001" solref="0.008 0.5"/>
+    </body>
+    <body name="pb_r2_12" pos="-0.11326 -0.08229 0.2706">
+      <inertial pos="0 0 0" mass="0.004" diaginertia="1.5e-6 1.5e-6 1.5e-6"/>
+      <joint name="pb_r2_12_jx" type="slide" axis="1 0 0" damping="0.16"/>
+      <joint name="pb_r2_12_jy" type="slide" axis="0 1 0" damping="0.16"/>
+      <joint name="pb_r2_12_jz" type="slide" axis="0 0 1" damping="0.12"/>
+      <geom name="pb_r2_12_col" type="sphere" size="0.022" group="3" contype="1" conaffinity="4" friction="0.3 0.01 0.001" solref="0.008 0.5"/>
+    </body>
+    <body name="pb_r2_13" pos="-0.08229 -0.11326 0.2706">
+      <inertial pos="0 0 0" mass="0.004" diaginertia="1.5e-6 1.5e-6 1.5e-6"/>
+      <joint name="pb_r2_13_jx" type="slide" axis="1 0 0" damping="0.16"/>
+      <joint name="pb_r2_13_jy" type="slide" axis="0 1 0" damping="0.16"/>
+      <joint name="pb_r2_13_jz" type="slide" axis="0 0 1" damping="0.12"/>
+      <geom name="pb_r2_13_col" type="sphere" size="0.022" group="3" contype="1" conaffinity="4" friction="0.3 0.01 0.001" solref="0.008 0.5"/>
+    </body>
+    <body name="pb_r2_14" pos="-0.04326 -0.13315 0.2706">
+      <inertial pos="0 0 0" mass="0.004" diaginertia="1.5e-6 1.5e-6 1.5e-6"/>
+      <joint name="pb_r2_14_jx" type="slide" axis="1 0 0" damping="0.16"/>
+      <joint name="pb_r2_14_jy" type="slide" axis="0 1 0" damping="0.16"/>
+      <joint name="pb_r2_14_jz" type="slide" axis="0 0 1" damping="0.12"/>
+      <geom name="pb_r2_14_col" type="sphere" size="0.022" group="3" contype="1" conaffinity="4" friction="0.3 0.01 0.001" solref="0.008 0.5"/>
+    </body>
+    <body name="pb_r2_15" pos="-0.00000 -0.14000 0.2706">
+      <inertial pos="0 0 0" mass="0.004" diaginertia="1.5e-6 1.5e-6 1.5e-6"/>
+      <joint name="pb_r2_15_jx" type="slide" axis="1 0 0" damping="0.16"/>
+      <joint name="pb_r2_15_jy" type="slide" axis="0 1 0" damping="0.16"/>
+      <joint name="pb_r2_15_jz" type="slide" axis="0 0 1" damping="0.12"/>
+      <geom name="pb_r2_15_col" type="sphere" size="0.022" group="3" contype="1" conaffinity="4" friction="0.3 0.01 0.001" solref="0.008 0.5"/>
+    </body>
+    <body name="pb_r2_16" pos="0.04326 -0.13315 0.2706">
+      <inertial pos="0 0 0" mass="0.004" diaginertia="1.5e-6 1.5e-6 1.5e-6"/>
+      <joint name="pb_r2_16_jx" type="slide" axis="1 0 0" damping="0.16"/>
+      <joint name="pb_r2_16_jy" type="slide" axis="0 1 0" damping="0.16"/>
+      <joint name="pb_r2_16_jz" type="slide" axis="0 0 1" damping="0.12"/>
+      <geom name="pb_r2_16_col" type="sphere" size="0.022" group="3" contype="1" conaffinity="4" friction="0.3 0.01 0.001" solref="0.008 0.5"/>
+    </body>
+    <body name="pb_r2_17" pos="0.08229 -0.11326 0.2706">
+      <inertial pos="0 0 0" mass="0.004" diaginertia="1.5e-6 1.5e-6 1.5e-6"/>
+      <joint name="pb_r2_17_jx" type="slide" axis="1 0 0" damping="0.16"/>
+      <joint name="pb_r2_17_jy" type="slide" axis="0 1 0" damping="0.16"/>
+      <joint name="pb_r2_17_jz" type="slide" axis="0 0 1" damping="0.12"/>
+      <geom name="pb_r2_17_col" type="sphere" size="0.022" group="3" contype="1" conaffinity="4" friction="0.3 0.01 0.001" solref="0.008 0.5"/>
+    </body>
+    <body name="pb_r2_18" pos="0.11326 -0.08229 0.2706">
+      <inertial pos="0 0 0" mass="0.004" diaginertia="1.5e-6 1.5e-6 1.5e-6"/>
+      <joint name="pb_r2_18_jx" type="slide" axis="1 0 0" damping="0.16"/>
+      <joint name="pb_r2_18_jy" type="slide" axis="0 1 0" damping="0.16"/>
+      <joint name="pb_r2_18_jz" type="slide" axis="0 0 1" damping="0.12"/>
+      <geom name="pb_r2_18_col" type="sphere" size="0.022" group="3" contype="1" conaffinity="4" friction="0.3 0.01 0.001" solref="0.008 0.5"/>
+    </body>
+    <body name="pb_r2_19" pos="0.13315 -0.04326 0.2706">
+      <inertial pos="0 0 0" mass="0.004" diaginertia="1.5e-6 1.5e-6 1.5e-6"/>
+      <joint name="pb_r2_19_jx" type="slide" axis="1 0 0" damping="0.16"/>
+      <joint name="pb_r2_19_jy" type="slide" axis="0 1 0" damping="0.16"/>
+      <joint name="pb_r2_19_jz" type="slide" axis="0 0 1" damping="0.12"/>
+      <geom name="pb_r2_19_col" type="sphere" size="0.022" group="3" contype="1" conaffinity="4" friction="0.3 0.01 0.001" solref="0.008 0.5"/>
+    </body>
+    <body name="pb_r3_0" pos="0.21000 0.00000 0.2666">
+      <inertial pos="0 0 0" mass="0.004" diaginertia="1.5e-6 1.5e-6 1.5e-6"/>
+      <joint name="pb_r3_0_jx" type="slide" axis="1 0 0" damping="0.16"/>
+      <joint name="pb_r3_0_jy" type="slide" axis="0 1 0" damping="0.16"/>
+      <joint name="pb_r3_0_jz" type="slide" axis="0 0 1" damping="0.12"/>
+      <geom name="pb_r3_0_col" type="sphere" size="0.022" group="3" contype="1" conaffinity="4" friction="0.3 0.01 0.001" solref="0.008 0.5"/>
+    </body>
+    <body name="pb_r3_1" pos="0.19972 0.06489 0.2666">
+      <inertial pos="0 0 0" mass="0.004" diaginertia="1.5e-6 1.5e-6 1.5e-6"/>
+      <joint name="pb_r3_1_jx" type="slide" axis="1 0 0" damping="0.16"/>
+      <joint name="pb_r3_1_jy" type="slide" axis="0 1 0" damping="0.16"/>
+      <joint name="pb_r3_1_jz" type="slide" axis="0 0 1" damping="0.12"/>
+      <geom name="pb_r3_1_col" type="sphere" size="0.022" group="3" contype="1" conaffinity="4" friction="0.3 0.01 0.001" solref="0.008 0.5"/>
+    </body>
+    <body name="pb_r3_2" pos="0.16989 0.12343 0.2666">
+      <inertial pos="0 0 0" mass="0.004" diaginertia="1.5e-6 1.5e-6 1.5e-6"/>
+      <joint name="pb_r3_2_jx" type="slide" axis="1 0 0" damping="0.16"/>
+      <joint name="pb_r3_2_jy" type="slide" axis="0 1 0" damping="0.16"/>
+      <joint name="pb_r3_2_jz" type="slide" axis="0 0 1" damping="0.12"/>
+      <geom name="pb_r3_2_col" type="sphere" size="0.022" group="3" contype="1" conaffinity="4" friction="0.3 0.01 0.001" solref="0.008 0.5"/>
+    </body>
+    <body name="pb_r3_3" pos="0.12343 0.16989 0.2666">
+      <inertial pos="0 0 0" mass="0.004" diaginertia="1.5e-6 1.5e-6 1.5e-6"/>
+      <joint name="pb_r3_3_jx" type="slide" axis="1 0 0" damping="0.16"/>
+      <joint name="pb_r3_3_jy" type="slide" axis="0 1 0" damping="0.16"/>
+      <joint name="pb_r3_3_jz" type="slide" axis="0 0 1" damping="0.12"/>
+      <geom name="pb_r3_3_col" type="sphere" size="0.022" group="3" contype="1" conaffinity="4" friction="0.3 0.01 0.001" solref="0.008 0.5"/>
+    </body>
+    <body name="pb_r3_4" pos="0.06489 0.19972 0.2666">
+      <inertial pos="0 0 0" mass="0.004" diaginertia="1.5e-6 1.5e-6 1.5e-6"/>
+      <joint name="pb_r3_4_jx" type="slide" axis="1 0 0" damping="0.16"/>
+      <joint name="pb_r3_4_jy" type="slide" axis="0 1 0" damping="0.16"/>
+      <joint name="pb_r3_4_jz" type="slide" axis="0 0 1" damping="0.12"/>
+      <geom name="pb_r3_4_col" type="sphere" size="0.022" group="3" contype="1" conaffinity="4" friction="0.3 0.01 0.001" solref="0.008 0.5"/>
+    </body>
+    <body name="pb_r3_5" pos="0.00000 0.21000 0.2666">
+      <inertial pos="0 0 0" mass="0.004" diaginertia="1.5e-6 1.5e-6 1.5e-6"/>
+      <joint name="pb_r3_5_jx" type="slide" axis="1 0 0" damping="0.16"/>
+      <joint name="pb_r3_5_jy" type="slide" axis="0 1 0" damping="0.16"/>
+      <joint name="pb_r3_5_jz" type="slide" axis="0 0 1" damping="0.12"/>
+      <geom name="pb_r3_5_col" type="sphere" size="0.022" group="3" contype="1" conaffinity="4" friction="0.3 0.01 0.001" solref="0.008 0.5"/>
+    </body>
+    <body name="pb_r3_6" pos="-0.06489 0.19972 0.2666">
+      <inertial pos="0 0 0" mass="0.004" diaginertia="1.5e-6 1.5e-6 1.5e-6"/>
+      <joint name="pb_r3_6_jx" type="slide" axis="1 0 0" damping="0.16"/>
+      <joint name="pb_r3_6_jy" type="slide" axis="0 1 0" damping="0.16"/>
+      <joint name="pb_r3_6_jz" type="slide" axis="0 0 1" damping="0.12"/>
+      <geom name="pb_r3_6_col" type="sphere" size="0.022" group="3" contype="1" conaffinity="4" friction="0.3 0.01 0.001" solref="0.008 0.5"/>
+    </body>
+    <body name="pb_r3_7" pos="-0.12343 0.16989 0.2666">
+      <inertial pos="0 0 0" mass="0.004" diaginertia="1.5e-6 1.5e-6 1.5e-6"/>
+      <joint name="pb_r3_7_jx" type="slide" axis="1 0 0" damping="0.16"/>
+      <joint name="pb_r3_7_jy" type="slide" axis="0 1 0" damping="0.16"/>
+      <joint name="pb_r3_7_jz" type="slide" axis="0 0 1" damping="0.12"/>
+      <geom name="pb_r3_7_col" type="sphere" size="0.022" group="3" contype="1" conaffinity="4" friction="0.3 0.01 0.001" solref="0.008 0.5"/>
+    </body>
+    <body name="pb_r3_8" pos="-0.16989 0.12343 0.2666">
+      <inertial pos="0 0 0" mass="0.004" diaginertia="1.5e-6 1.5e-6 1.5e-6"/>
+      <joint name="pb_r3_8_jx" type="slide" axis="1 0 0" damping="0.16"/>
+      <joint name="pb_r3_8_jy" type="slide" axis="0 1 0" damping="0.16"/>
+      <joint name="pb_r3_8_jz" type="slide" axis="0 0 1" damping="0.12"/>
+      <geom name="pb_r3_8_col" type="sphere" size="0.022" group="3" contype="1" conaffinity="4" friction="0.3 0.01 0.001" solref="0.008 0.5"/>
+    </body>
+    <body name="pb_r3_9" pos="-0.19972 0.06489 0.2666">
+      <inertial pos="0 0 0" mass="0.004" diaginertia="1.5e-6 1.5e-6 1.5e-6"/>
+      <joint name="pb_r3_9_jx" type="slide" axis="1 0 0" damping="0.16"/>
+      <joint name="pb_r3_9_jy" type="slide" axis="0 1 0" damping="0.16"/>
+      <joint name="pb_r3_9_jz" type="slide" axis="0 0 1" damping="0.12"/>
+      <geom name="pb_r3_9_col" type="sphere" size="0.022" group="3" contype="1" conaffinity="4" friction="0.3 0.01 0.001" solref="0.008 0.5"/>
+    </body>
+    <body name="pb_r3_10" pos="-0.21000 0.00000 0.2666">
+      <inertial pos="0 0 0" mass="0.004" diaginertia="1.5e-6 1.5e-6 1.5e-6"/>
+      <joint name="pb_r3_10_jx" type="slide" axis="1 0 0" damping="0.16"/>
+      <joint name="pb_r3_10_jy" type="slide" axis="0 1 0" damping="0.16"/>
+      <joint name="pb_r3_10_jz" type="slide" axis="0 0 1" damping="0.12"/>
+      <geom name="pb_r3_10_col" type="sphere" size="0.022" group="3" contype="1" conaffinity="4" friction="0.3 0.01 0.001" solref="0.008 0.5"/>
+    </body>
+    <body name="pb_r3_11" pos="-0.19972 -0.06489 0.2666">
+      <inertial pos="0 0 0" mass="0.004" diaginertia="1.5e-6 1.5e-6 1.5e-6"/>
+      <joint name="pb_r3_11_jx" type="slide" axis="1 0 0" damping="0.16"/>
+      <joint name="pb_r3_11_jy" type="slide" axis="0 1 0" damping="0.16"/>
+      <joint name="pb_r3_11_jz" type="slide" axis="0 0 1" damping="0.12"/>
+      <geom name="pb_r3_11_col" type="sphere" size="0.022" group="3" contype="1" conaffinity="4" friction="0.3 0.01 0.001" solref="0.008 0.5"/>
+    </body>
+    <body name="pb_r3_12" pos="-0.16989 -0.12343 0.2666">
+      <inertial pos="0 0 0" mass="0.004" diaginertia="1.5e-6 1.5e-6 1.5e-6"/>
+      <joint name="pb_r3_12_jx" type="slide" axis="1 0 0" damping="0.16"/>
+      <joint name="pb_r3_12_jy" type="slide" axis="0 1 0" damping="0.16"/>
+      <joint name="pb_r3_12_jz" type="slide" axis="0 0 1" damping="0.12"/>
+      <geom name="pb_r3_12_col" type="sphere" size="0.022" group="3" contype="1" conaffinity="4" friction="0.3 0.01 0.001" solref="0.008 0.5"/>
+    </body>
+    <body name="pb_r3_13" pos="-0.12343 -0.16989 0.2666">
+      <inertial pos="0 0 0" mass="0.004" diaginertia="1.5e-6 1.5e-6 1.5e-6"/>
+      <joint name="pb_r3_13_jx" type="slide" axis="1 0 0" damping="0.16"/>
+      <joint name="pb_r3_13_jy" type="slide" axis="0 1 0" damping="0.16"/>
+      <joint name="pb_r3_13_jz" type="slide" axis="0 0 1" damping="0.12"/>
+      <geom name="pb_r3_13_col" type="sphere" size="0.022" group="3" contype="1" conaffinity="4" friction="0.3 0.01 0.001" solref="0.008 0.5"/>
+    </body>
+    <body name="pb_r3_14" pos="-0.06489 -0.19972 0.2666">
+      <inertial pos="0 0 0" mass="0.004" diaginertia="1.5e-6 1.5e-6 1.5e-6"/>
+      <joint name="pb_r3_14_jx" type="slide" axis="1 0 0" damping="0.16"/>
+      <joint name="pb_r3_14_jy" type="slide" axis="0 1 0" damping="0.16"/>
+      <joint name="pb_r3_14_jz" type="slide" axis="0 0 1" damping="0.12"/>
+      <geom name="pb_r3_14_col" type="sphere" size="0.022" group="3" contype="1" conaffinity="4" friction="0.3 0.01 0.001" solref="0.008 0.5"/>
+    </body>
+    <body name="pb_r3_15" pos="-0.00000 -0.21000 0.2666">
+      <inertial pos="0 0 0" mass="0.004" diaginertia="1.5e-6 1.5e-6 1.5e-6"/>
+      <joint name="pb_r3_15_jx" type="slide" axis="1 0 0" damping="0.16"/>
+      <joint name="pb_r3_15_jy" type="slide" axis="0 1 0" damping="0.16"/>
+      <joint name="pb_r3_15_jz" type="slide" axis="0 0 1" damping="0.12"/>
+      <geom name="pb_r3_15_col" type="sphere" size="0.022" group="3" contype="1" conaffinity="4" friction="0.3 0.01 0.001" solref="0.008 0.5"/>
+    </body>
+    <body name="pb_r3_16" pos="0.06489 -0.19972 0.2666">
+      <inertial pos="0 0 0" mass="0.004" diaginertia="1.5e-6 1.5e-6 1.5e-6"/>
+      <joint name="pb_r3_16_jx" type="slide" axis="1 0 0" damping="0.16"/>
+      <joint name="pb_r3_16_jy" type="slide" axis="0 1 0" damping="0.16"/>
+      <joint name="pb_r3_16_jz" type="slide" axis="0 0 1" damping="0.12"/>
+      <geom name="pb_r3_16_col" type="sphere" size="0.022" group="3" contype="1" conaffinity="4" friction="0.3 0.01 0.001" solref="0.008 0.5"/>
+    </body>
+    <body name="pb_r3_17" pos="0.12343 -0.16989 0.2666">
+      <inertial pos="0 0 0" mass="0.004" diaginertia="1.5e-6 1.5e-6 1.5e-6"/>
+      <joint name="pb_r3_17_jx" type="slide" axis="1 0 0" damping="0.16"/>
+      <joint name="pb_r3_17_jy" type="slide" axis="0 1 0" damping="0.16"/>
+      <joint name="pb_r3_17_jz" type="slide" axis="0 0 1" damping="0.12"/>
+      <geom name="pb_r3_17_col" type="sphere" size="0.022" group="3" contype="1" conaffinity="4" friction="0.3 0.01 0.001" solref="0.008 0.5"/>
+    </body>
+    <body name="pb_r3_18" pos="0.16989 -0.12343 0.2666">
+      <inertial pos="0 0 0" mass="0.004" diaginertia="1.5e-6 1.5e-6 1.5e-6"/>
+      <joint name="pb_r3_18_jx" type="slide" axis="1 0 0" damping="0.16"/>
+      <joint name="pb_r3_18_jy" type="slide" axis="0 1 0" damping="0.16"/>
+      <joint name="pb_r3_18_jz" type="slide" axis="0 0 1" damping="0.12"/>
+      <geom name="pb_r3_18_col" type="sphere" size="0.022" group="3" contype="1" conaffinity="4" friction="0.3 0.01 0.001" solref="0.008 0.5"/>
+    </body>
+    <body name="pb_r3_19" pos="0.19972 -0.06489 0.2666">
+      <inertial pos="0 0 0" mass="0.004" diaginertia="1.5e-6 1.5e-6 1.5e-6"/>
+      <joint name="pb_r3_19_jx" type="slide" axis="1 0 0" damping="0.16"/>
+      <joint name="pb_r3_19_jy" type="slide" axis="0 1 0" damping="0.16"/>
+      <joint name="pb_r3_19_jz" type="slide" axis="0 0 1" damping="0.12"/>
+      <geom name="pb_r3_19_col" type="sphere" size="0.022" group="3" contype="1" conaffinity="4" friction="0.3 0.01 0.001" solref="0.008 0.5"/>
+    </body>
+    <body name="pb_r4_0" pos="0.28000 0.00000 0.2616">
+      <inertial pos="0 0 0" mass="0.004" diaginertia="1.5e-6 1.5e-6 1.5e-6"/>
+      <joint name="pb_r4_0_jx" type="slide" axis="1 0 0" damping="0.16"/>
+      <joint name="pb_r4_0_jy" type="slide" axis="0 1 0" damping="0.16"/>
+      <joint name="pb_r4_0_jz" type="slide" axis="0 0 1" damping="0.12"/>
+      <geom name="pb_r4_0_col" type="sphere" size="0.022" group="3" contype="1" conaffinity="4" friction="0.3 0.01 0.001" solref="0.008 0.5"/>
+    </body>
+    <body name="pb_r4_1" pos="0.26630 0.08652 0.2616">
+      <inertial pos="0 0 0" mass="0.004" diaginertia="1.5e-6 1.5e-6 1.5e-6"/>
+      <joint name="pb_r4_1_jx" type="slide" axis="1 0 0" damping="0.16"/>
+      <joint name="pb_r4_1_jy" type="slide" axis="0 1 0" damping="0.16"/>
+      <joint name="pb_r4_1_jz" type="slide" axis="0 0 1" damping="0.12"/>
+      <geom name="pb_r4_1_col" type="sphere" size="0.022" group="3" contype="1" conaffinity="4" friction="0.3 0.01 0.001" solref="0.008 0.5"/>
+    </body>
+    <body name="pb_r4_2" pos="0.22652 0.16458 0.2616">
+      <inertial pos="0 0 0" mass="0.004" diaginertia="1.5e-6 1.5e-6 1.5e-6"/>
+      <joint name="pb_r4_2_jx" type="slide" axis="1 0 0" damping="0.16"/>
+      <joint name="pb_r4_2_jy" type="slide" axis="0 1 0" damping="0.16"/>
+      <joint name="pb_r4_2_jz" type="slide" axis="0 0 1" damping="0.12"/>
+      <geom name="pb_r4_2_col" type="sphere" size="0.022" group="3" contype="1" conaffinity="4" friction="0.3 0.01 0.001" solref="0.008 0.5"/>
+    </body>
+    <body name="pb_r4_3" pos="0.16458 0.22652 0.2616">
+      <inertial pos="0 0 0" mass="0.004" diaginertia="1.5e-6 1.5e-6 1.5e-6"/>
+      <joint name="pb_r4_3_jx" type="slide" axis="1 0 0" damping="0.16"/>
+      <joint name="pb_r4_3_jy" type="slide" axis="0 1 0" damping="0.16"/>
+      <joint name="pb_r4_3_jz" type="slide" axis="0 0 1" damping="0.12"/>
+      <geom name="pb_r4_3_col" type="sphere" size="0.022" group="3" contype="1" conaffinity="4" friction="0.3 0.01 0.001" solref="0.008 0.5"/>
+    </body>
+    <body name="pb_r4_4" pos="0.08652 0.26630 0.2616">
+      <inertial pos="0 0 0" mass="0.004" diaginertia="1.5e-6 1.5e-6 1.5e-6"/>
+      <joint name="pb_r4_4_jx" type="slide" axis="1 0 0" damping="0.16"/>
+      <joint name="pb_r4_4_jy" type="slide" axis="0 1 0" damping="0.16"/>
+      <joint name="pb_r4_4_jz" type="slide" axis="0 0 1" damping="0.12"/>
+      <geom name="pb_r4_4_col" type="sphere" size="0.022" group="3" contype="1" conaffinity="4" friction="0.3 0.01 0.001" solref="0.008 0.5"/>
+    </body>
+    <body name="pb_r4_5" pos="0.00000 0.28000 0.2616">
+      <inertial pos="0 0 0" mass="0.004" diaginertia="1.5e-6 1.5e-6 1.5e-6"/>
+      <joint name="pb_r4_5_jx" type="slide" axis="1 0 0" damping="0.16"/>
+      <joint name="pb_r4_5_jy" type="slide" axis="0 1 0" damping="0.16"/>
+      <joint name="pb_r4_5_jz" type="slide" axis="0 0 1" damping="0.12"/>
+      <geom name="pb_r4_5_col" type="sphere" size="0.022" group="3" contype="1" conaffinity="4" friction="0.3 0.01 0.001" solref="0.008 0.5"/>
+    </body>
+    <body name="pb_r4_6" pos="-0.08652 0.26630 0.2616">
+      <inertial pos="0 0 0" mass="0.004" diaginertia="1.5e-6 1.5e-6 1.5e-6"/>
+      <joint name="pb_r4_6_jx" type="slide" axis="1 0 0" damping="0.16"/>
+      <joint name="pb_r4_6_jy" type="slide" axis="0 1 0" damping="0.16"/>
+      <joint name="pb_r4_6_jz" type="slide" axis="0 0 1" damping="0.12"/>
+      <geom name="pb_r4_6_col" type="sphere" size="0.022" group="3" contype="1" conaffinity="4" friction="0.3 0.01 0.001" solref="0.008 0.5"/>
+    </body>
+    <body name="pb_r4_7" pos="-0.16458 0.22652 0.2616">
+      <inertial pos="0 0 0" mass="0.004" diaginertia="1.5e-6 1.5e-6 1.5e-6"/>
+      <joint name="pb_r4_7_jx" type="slide" axis="1 0 0" damping="0.16"/>
+      <joint name="pb_r4_7_jy" type="slide" axis="0 1 0" damping="0.16"/>
+      <joint name="pb_r4_7_jz" type="slide" axis="0 0 1" damping="0.12"/>
+      <geom name="pb_r4_7_col" type="sphere" size="0.022" group="3" contype="1" conaffinity="4" friction="0.3 0.01 0.001" solref="0.008 0.5"/>
+    </body>
+    <body name="pb_r4_8" pos="-0.22652 0.16458 0.2616">
+      <inertial pos="0 0 0" mass="0.004" diaginertia="1.5e-6 1.5e-6 1.5e-6"/>
+      <joint name="pb_r4_8_jx" type="slide" axis="1 0 0" damping="0.16"/>
+      <joint name="pb_r4_8_jy" type="slide" axis="0 1 0" damping="0.16"/>
+      <joint name="pb_r4_8_jz" type="slide" axis="0 0 1" damping="0.12"/>
+      <geom name="pb_r4_8_col" type="sphere" size="0.022" group="3" contype="1" conaffinity="4" friction="0.3 0.01 0.001" solref="0.008 0.5"/>
+    </body>
+    <body name="pb_r4_9" pos="-0.26630 0.08652 0.2616">
+      <inertial pos="0 0 0" mass="0.004" diaginertia="1.5e-6 1.5e-6 1.5e-6"/>
+      <joint name="pb_r4_9_jx" type="slide" axis="1 0 0" damping="0.16"/>
+      <joint name="pb_r4_9_jy" type="slide" axis="0 1 0" damping="0.16"/>
+      <joint name="pb_r4_9_jz" type="slide" axis="0 0 1" damping="0.12"/>
+      <geom name="pb_r4_9_col" type="sphere" size="0.022" group="3" contype="1" conaffinity="4" friction="0.3 0.01 0.001" solref="0.008 0.5"/>
+    </body>
+    <body name="pb_r4_10" pos="-0.28000 0.00000 0.2616">
+      <inertial pos="0 0 0" mass="0.004" diaginertia="1.5e-6 1.5e-6 1.5e-6"/>
+      <joint name="pb_r4_10_jx" type="slide" axis="1 0 0" damping="0.16"/>
+      <joint name="pb_r4_10_jy" type="slide" axis="0 1 0" damping="0.16"/>
+      <joint name="pb_r4_10_jz" type="slide" axis="0 0 1" damping="0.12"/>
+      <geom name="pb_r4_10_col" type="sphere" size="0.022" group="3" contype="1" conaffinity="4" friction="0.3 0.01 0.001" solref="0.008 0.5"/>
+    </body>
+    <body name="pb_r4_11" pos="-0.26630 -0.08652 0.2616">
+      <inertial pos="0 0 0" mass="0.004" diaginertia="1.5e-6 1.5e-6 1.5e-6"/>
+      <joint name="pb_r4_11_jx" type="slide" axis="1 0 0" damping="0.16"/>
+      <joint name="pb_r4_11_jy" type="slide" axis="0 1 0" damping="0.16"/>
+      <joint name="pb_r4_11_jz" type="slide" axis="0 0 1" damping="0.12"/>
+      <geom name="pb_r4_11_col" type="sphere" size="0.022" group="3" contype="1" conaffinity="4" friction="0.3 0.01 0.001" solref="0.008 0.5"/>
+    </body>
+    <body name="pb_r4_12" pos="-0.22652 -0.16458 0.2616">
+      <inertial pos="0 0 0" mass="0.004" diaginertia="1.5e-6 1.5e-6 1.5e-6"/>
+      <joint name="pb_r4_12_jx" type="slide" axis="1 0 0" damping="0.16"/>
+      <joint name="pb_r4_12_jy" type="slide" axis="0 1 0" damping="0.16"/>
+      <joint name="pb_r4_12_jz" type="slide" axis="0 0 1" damping="0.12"/>
+      <geom name="pb_r4_12_col" type="sphere" size="0.022" group="3" contype="1" conaffinity="4" friction="0.3 0.01 0.001" solref="0.008 0.5"/>
+    </body>
+    <body name="pb_r4_13" pos="-0.16458 -0.22652 0.2616">
+      <inertial pos="0 0 0" mass="0.004" diaginertia="1.5e-6 1.5e-6 1.5e-6"/>
+      <joint name="pb_r4_13_jx" type="slide" axis="1 0 0" damping="0.16"/>
+      <joint name="pb_r4_13_jy" type="slide" axis="0 1 0" damping="0.16"/>
+      <joint name="pb_r4_13_jz" type="slide" axis="0 0 1" damping="0.12"/>
+      <geom name="pb_r4_13_col" type="sphere" size="0.022" group="3" contype="1" conaffinity="4" friction="0.3 0.01 0.001" solref="0.008 0.5"/>
+    </body>
+    <body name="pb_r4_14" pos="-0.08652 -0.26630 0.2616">
+      <inertial pos="0 0 0" mass="0.004" diaginertia="1.5e-6 1.5e-6 1.5e-6"/>
+      <joint name="pb_r4_14_jx" type="slide" axis="1 0 0" damping="0.16"/>
+      <joint name="pb_r4_14_jy" type="slide" axis="0 1 0" damping="0.16"/>
+      <joint name="pb_r4_14_jz" type="slide" axis="0 0 1" damping="0.12"/>
+      <geom name="pb_r4_14_col" type="sphere" size="0.022" group="3" contype="1" conaffinity="4" friction="0.3 0.01 0.001" solref="0.008 0.5"/>
+    </body>
+    <body name="pb_r4_15" pos="-0.00000 -0.28000 0.2616">
+      <inertial pos="0 0 0" mass="0.004" diaginertia="1.5e-6 1.5e-6 1.5e-6"/>
+      <joint name="pb_r4_15_jx" type="slide" axis="1 0 0" damping="0.16"/>
+      <joint name="pb_r4_15_jy" type="slide" axis="0 1 0" damping="0.16"/>
+      <joint name="pb_r4_15_jz" type="slide" axis="0 0 1" damping="0.12"/>
+      <geom name="pb_r4_15_col" type="sphere" size="0.022" group="3" contype="1" conaffinity="4" friction="0.3 0.01 0.001" solref="0.008 0.5"/>
+    </body>
+    <body name="pb_r4_16" pos="0.08652 -0.26630 0.2616">
+      <inertial pos="0 0 0" mass="0.004" diaginertia="1.5e-6 1.5e-6 1.5e-6"/>
+      <joint name="pb_r4_16_jx" type="slide" axis="1 0 0" damping="0.16"/>
+      <joint name="pb_r4_16_jy" type="slide" axis="0 1 0" damping="0.16"/>
+      <joint name="pb_r4_16_jz" type="slide" axis="0 0 1" damping="0.12"/>
+      <geom name="pb_r4_16_col" type="sphere" size="0.022" group="3" contype="1" conaffinity="4" friction="0.3 0.01 0.001" solref="0.008 0.5"/>
+    </body>
+    <body name="pb_r4_17" pos="0.16458 -0.22652 0.2616">
+      <inertial pos="0 0 0" mass="0.004" diaginertia="1.5e-6 1.5e-6 1.5e-6"/>
+      <joint name="pb_r4_17_jx" type="slide" axis="1 0 0" damping="0.16"/>
+      <joint name="pb_r4_17_jy" type="slide" axis="0 1 0" damping="0.16"/>
+      <joint name="pb_r4_17_jz" type="slide" axis="0 0 1" damping="0.12"/>
+      <geom name="pb_r4_17_col" type="sphere" size="0.022" group="3" contype="1" conaffinity="4" friction="0.3 0.01 0.001" solref="0.008 0.5"/>
+    </body>
+    <body name="pb_r4_18" pos="0.22652 -0.16458 0.2616">
+      <inertial pos="0 0 0" mass="0.004" diaginertia="1.5e-6 1.5e-6 1.5e-6"/>
+      <joint name="pb_r4_18_jx" type="slide" axis="1 0 0" damping="0.16"/>
+      <joint name="pb_r4_18_jy" type="slide" axis="0 1 0" damping="0.16"/>
+      <joint name="pb_r4_18_jz" type="slide" axis="0 0 1" damping="0.12"/>
+      <geom name="pb_r4_18_col" type="sphere" size="0.022" group="3" contype="1" conaffinity="4" friction="0.3 0.01 0.001" solref="0.008 0.5"/>
+    </body>
+    <body name="pb_r4_19" pos="0.26630 -0.08652 0.2616">
+      <inertial pos="0 0 0" mass="0.004" diaginertia="1.5e-6 1.5e-6 1.5e-6"/>
+      <joint name="pb_r4_19_jx" type="slide" axis="1 0 0" damping="0.16"/>
+      <joint name="pb_r4_19_jy" type="slide" axis="0 1 0" damping="0.16"/>
+      <joint name="pb_r4_19_jz" type="slide" axis="0 0 1" damping="0.12"/>
+      <geom name="pb_r4_19_col" type="sphere" size="0.022" group="3" contype="1" conaffinity="4" friction="0.3 0.01 0.001" solref="0.008 0.5"/>
+    </body>
+    <body name="pb_r5_0" pos="0.35000 0.00000 0.2560">
+      <inertial pos="0 0 0" mass="0.01" diaginertia="1.5e-6 1.5e-6 1.5e-6"/>
+      <joint name="pb_r5_0_jx" type="slide" axis="1 0 0" damping="0.25"/>
+      <joint name="pb_r5_0_jy" type="slide" axis="0 1 0" damping="0.25"/>
+      <joint name="pb_r5_0_jz" type="slide" axis="0 0 1" damping="0.2"/>
+      <geom name="pb_r5_0_col" type="sphere" size="0.014" group="3" contype="1" conaffinity="4" friction="0.3 0.01 0.001" solref="0.008 0.5"/>
+      <geom name="pb_r5_0_hem" type="capsule" fromto="0.00000 -0.01200 0.0 -0.00000 0.01200 0.0" size="0.0024" rgba="0.96 0.96 0.98 1.0" friction="3.2 0.10 0.01" condim="4" priority="2" solref="0.006 1.0" solimp="0.90 0.98 0.001" contype="2" conaffinity="2"/>
+    </body>
+    <body name="pb_r5_1" pos="0.33287 0.10816 0.2560">
+      <inertial pos="0 0 0" mass="0.01" diaginertia="1.5e-6 1.5e-6 1.5e-6"/>
+      <joint name="pb_r5_1_jx" type="slide" axis="1 0 0" damping="0.25"/>
+      <joint name="pb_r5_1_jy" type="slide" axis="0 1 0" damping="0.25"/>
+      <joint name="pb_r5_1_jz" type="slide" axis="0 0 1" damping="0.2"/>
+      <geom name="pb_r5_1_col" type="sphere" size="0.014" group="3" contype="1" conaffinity="4" friction="0.3 0.01 0.001" solref="0.008 0.5"/>
+    </body>
+    <body name="pb_r5_2" pos="0.28316 0.20572 0.2560">
+      <inertial pos="0 0 0" mass="0.01" diaginertia="1.5e-6 1.5e-6 1.5e-6"/>
+      <joint name="pb_r5_2_jx" type="slide" axis="1 0 0" damping="0.25"/>
+      <joint name="pb_r5_2_jy" type="slide" axis="0 1 0" damping="0.25"/>
+      <joint name="pb_r5_2_jz" type="slide" axis="0 0 1" damping="0.2"/>
+      <geom name="pb_r5_2_col" type="sphere" size="0.014" group="3" contype="1" conaffinity="4" friction="0.3 0.01 0.001" solref="0.008 0.5"/>
+      <geom name="pb_r5_2_hem" type="capsule" fromto="0.00705 -0.00971 0.0 -0.00705 0.00971 0.0" size="0.0024" rgba="0.96 0.96 0.98 1.0" friction="3.2 0.10 0.01" condim="4" priority="2" solref="0.006 1.0" solimp="0.90 0.98 0.001" contype="2" conaffinity="2"/>
+    </body>
+    <body name="pb_r5_3" pos="0.20572 0.28316 0.2560">
+      <inertial pos="0 0 0" mass="0.01" diaginertia="1.5e-6 1.5e-6 1.5e-6"/>
+      <joint name="pb_r5_3_jx" type="slide" axis="1 0 0" damping="0.25"/>
+      <joint name="pb_r5_3_jy" type="slide" axis="0 1 0" damping="0.25"/>
+      <joint name="pb_r5_3_jz" type="slide" axis="0 0 1" damping="0.2"/>
+      <geom name="pb_r5_3_col" type="sphere" size="0.014" group="3" contype="1" conaffinity="4" friction="0.3 0.01 0.001" solref="0.008 0.5"/>
+    </body>
+    <body name="pb_r5_4" pos="0.10816 0.33287 0.2560">
+      <inertial pos="0 0 0" mass="0.01" diaginertia="1.5e-6 1.5e-6 1.5e-6"/>
+      <joint name="pb_r5_4_jx" type="slide" axis="1 0 0" damping="0.25"/>
+      <joint name="pb_r5_4_jy" type="slide" axis="0 1 0" damping="0.25"/>
+      <joint name="pb_r5_4_jz" type="slide" axis="0 0 1" damping="0.2"/>
+      <geom name="pb_r5_4_col" type="sphere" size="0.014" group="3" contype="1" conaffinity="4" friction="0.3 0.01 0.001" solref="0.008 0.5"/>
+      <geom name="pb_r5_4_hem" type="capsule" fromto="0.01141 -0.00371 0.0 -0.01141 0.00371 0.0" size="0.0024" rgba="0.96 0.96 0.98 1.0" friction="3.2 0.10 0.01" condim="4" priority="2" solref="0.006 1.0" solimp="0.90 0.98 0.001" contype="2" conaffinity="2"/>
+    </body>
+    <body name="pb_r5_5" pos="0.00000 0.35000 0.2560">
+      <inertial pos="0 0 0" mass="0.01" diaginertia="1.5e-6 1.5e-6 1.5e-6"/>
+      <joint name="pb_r5_5_jx" type="slide" axis="1 0 0" damping="0.25"/>
+      <joint name="pb_r5_5_jy" type="slide" axis="0 1 0" damping="0.25"/>
+      <joint name="pb_r5_5_jz" type="slide" axis="0 0 1" damping="0.2"/>
+      <geom name="pb_r5_5_col" type="sphere" size="0.014" group="3" contype="1" conaffinity="4" friction="0.3 0.01 0.001" solref="0.008 0.5"/>
+    </body>
+    <body name="pb_r5_6" pos="-0.10816 0.33287 0.2560">
+      <inertial pos="0 0 0" mass="0.01" diaginertia="1.5e-6 1.5e-6 1.5e-6"/>
+      <joint name="pb_r5_6_jx" type="slide" axis="1 0 0" damping="0.25"/>
+      <joint name="pb_r5_6_jy" type="slide" axis="0 1 0" damping="0.25"/>
+      <joint name="pb_r5_6_jz" type="slide" axis="0 0 1" damping="0.2"/>
+      <geom name="pb_r5_6_col" type="sphere" size="0.014" group="3" contype="1" conaffinity="4" friction="0.3 0.01 0.001" solref="0.008 0.5"/>
+      <geom name="pb_r5_6_hem" type="capsule" fromto="0.01141 0.00371 0.0 -0.01141 -0.00371 0.0" size="0.0024" rgba="0.96 0.96 0.98 1.0" friction="3.2 0.10 0.01" condim="4" priority="2" solref="0.006 1.0" solimp="0.90 0.98 0.001" contype="2" conaffinity="2"/>
+    </body>
+    <body name="pb_r5_7" pos="-0.20572 0.28316 0.2560">
+      <inertial pos="0 0 0" mass="0.01" diaginertia="1.5e-6 1.5e-6 1.5e-6"/>
+      <joint name="pb_r5_7_jx" type="slide" axis="1 0 0" damping="0.25"/>
+      <joint name="pb_r5_7_jy" type="slide" axis="0 1 0" damping="0.25"/>
+      <joint name="pb_r5_7_jz" type="slide" axis="0 0 1" damping="0.2"/>
+      <geom name="pb_r5_7_col" type="sphere" size="0.014" group="3" contype="1" conaffinity="4" friction="0.3 0.01 0.001" solref="0.008 0.5"/>
+    </body>
+    <body name="pb_r5_8" pos="-0.28316 0.20572 0.2560">
+      <inertial pos="0 0 0" mass="0.01" diaginertia="1.5e-6 1.5e-6 1.5e-6"/>
+      <joint name="pb_r5_8_jx" type="slide" axis="1 0 0" damping="0.25"/>
+      <joint name="pb_r5_8_jy" type="slide" axis="0 1 0" damping="0.25"/>
+      <joint name="pb_r5_8_jz" type="slide" axis="0 0 1" damping="0.2"/>
+      <geom name="pb_r5_8_col" type="sphere" size="0.014" group="3" contype="1" conaffinity="4" friction="0.3 0.01 0.001" solref="0.008 0.5"/>
+      <geom name="pb_r5_8_hem" type="capsule" fromto="0.00705 0.00971 0.0 -0.00705 -0.00971 0.0" size="0.0024" rgba="0.96 0.96 0.98 1.0" friction="3.2 0.10 0.01" condim="4" priority="2" solref="0.006 1.0" solimp="0.90 0.98 0.001" contype="2" conaffinity="2"/>
+    </body>
+    <body name="pb_r5_9" pos="-0.33287 0.10816 0.2560">
+      <inertial pos="0 0 0" mass="0.01" diaginertia="1.5e-6 1.5e-6 1.5e-6"/>
+      <joint name="pb_r5_9_jx" type="slide" axis="1 0 0" damping="0.25"/>
+      <joint name="pb_r5_9_jy" type="slide" axis="0 1 0" damping="0.25"/>
+      <joint name="pb_r5_9_jz" type="slide" axis="0 0 1" damping="0.2"/>
+      <geom name="pb_r5_9_col" type="sphere" size="0.014" group="3" contype="1" conaffinity="4" friction="0.3 0.01 0.001" solref="0.008 0.5"/>
+    </body>
+    <body name="pb_r5_10" pos="-0.35000 0.00000 0.2560">
+      <inertial pos="0 0 0" mass="0.01" diaginertia="1.5e-6 1.5e-6 1.5e-6"/>
+      <joint name="pb_r5_10_jx" type="slide" axis="1 0 0" damping="0.25"/>
+      <joint name="pb_r5_10_jy" type="slide" axis="0 1 0" damping="0.25"/>
+      <joint name="pb_r5_10_jz" type="slide" axis="0 0 1" damping="0.2"/>
+      <geom name="pb_r5_10_col" type="sphere" size="0.014" group="3" contype="1" conaffinity="4" friction="0.3 0.01 0.001" solref="0.008 0.5"/>
+      <geom name="pb_r5_10_hem" type="capsule" fromto="0.00000 0.01200 0.0 -0.00000 -0.01200 0.0" size="0.0024" rgba="0.96 0.96 0.98 1.0" friction="3.2 0.10 0.01" condim="4" priority="2" solref="0.006 1.0" solimp="0.90 0.98 0.001" contype="2" conaffinity="2"/>
+    </body>
+    <body name="pb_r5_11" pos="-0.33287 -0.10816 0.2560">
+      <inertial pos="0 0 0" mass="0.01" diaginertia="1.5e-6 1.5e-6 1.5e-6"/>
+      <joint name="pb_r5_11_jx" type="slide" axis="1 0 0" damping="0.25"/>
+      <joint name="pb_r5_11_jy" type="slide" axis="0 1 0" damping="0.25"/>
+      <joint name="pb_r5_11_jz" type="slide" axis="0 0 1" damping="0.2"/>
+      <geom name="pb_r5_11_col" type="sphere" size="0.014" group="3" contype="1" conaffinity="4" friction="0.3 0.01 0.001" solref="0.008 0.5"/>
+    </body>
+    <body name="pb_r5_12" pos="-0.28316 -0.20572 0.2560">
+      <inertial pos="0 0 0" mass="0.01" diaginertia="1.5e-6 1.5e-6 1.5e-6"/>
+      <joint name="pb_r5_12_jx" type="slide" axis="1 0 0" damping="0.25"/>
+      <joint name="pb_r5_12_jy" type="slide" axis="0 1 0" damping="0.25"/>
+      <joint name="pb_r5_12_jz" type="slide" axis="0 0 1" damping="0.2"/>
+      <geom name="pb_r5_12_col" type="sphere" size="0.014" group="3" contype="1" conaffinity="4" friction="0.3 0.01 0.001" solref="0.008 0.5"/>
+      <geom name="pb_r5_12_hem" type="capsule" fromto="-0.00705 0.00971 0.0 0.00705 -0.00971 0.0" size="0.0024" rgba="0.96 0.96 0.98 1.0" friction="3.2 0.10 0.01" condim="4" priority="2" solref="0.006 1.0" solimp="0.90 0.98 0.001" contype="2" conaffinity="2"/>
+    </body>
+    <body name="pb_r5_13" pos="-0.20572 -0.28316 0.2560">
+      <inertial pos="0 0 0" mass="0.01" diaginertia="1.5e-6 1.5e-6 1.5e-6"/>
+      <joint name="pb_r5_13_jx" type="slide" axis="1 0 0" damping="0.25"/>
+      <joint name="pb_r5_13_jy" type="slide" axis="0 1 0" damping="0.25"/>
+      <joint name="pb_r5_13_jz" type="slide" axis="0 0 1" damping="0.2"/>
+      <geom name="pb_r5_13_col" type="sphere" size="0.014" group="3" contype="1" conaffinity="4" friction="0.3 0.01 0.001" solref="0.008 0.5"/>
+    </body>
+    <body name="pb_r5_14" pos="-0.10816 -0.33287 0.2560">
+      <inertial pos="0 0 0" mass="0.01" diaginertia="1.5e-6 1.5e-6 1.5e-6"/>
+      <joint name="pb_r5_14_jx" type="slide" axis="1 0 0" damping="0.25"/>
+      <joint name="pb_r5_14_jy" type="slide" axis="0 1 0" damping="0.25"/>
+      <joint name="pb_r5_14_jz" type="slide" axis="0 0 1" damping="0.2"/>
+      <geom name="pb_r5_14_col" type="sphere" size="0.014" group="3" contype="1" conaffinity="4" friction="0.3 0.01 0.001" solref="0.008 0.5"/>
+      <geom name="pb_r5_14_hem" type="capsule" fromto="-0.01141 0.00371 0.0 0.01141 -0.00371 0.0" size="0.0024" rgba="0.96 0.96 0.98 1.0" friction="3.2 0.10 0.01" condim="4" priority="2" solref="0.006 1.0" solimp="0.90 0.98 0.001" contype="2" conaffinity="2"/>
+    </body>
+    <body name="pb_r5_15" pos="-0.00000 -0.35000 0.2560">
+      <inertial pos="0 0 0" mass="0.01" diaginertia="1.5e-6 1.5e-6 1.5e-6"/>
+      <joint name="pb_r5_15_jx" type="slide" axis="1 0 0" damping="0.25"/>
+      <joint name="pb_r5_15_jy" type="slide" axis="0 1 0" damping="0.25"/>
+      <joint name="pb_r5_15_jz" type="slide" axis="0 0 1" damping="0.2"/>
+      <geom name="pb_r5_15_col" type="sphere" size="0.014" group="3" contype="1" conaffinity="4" friction="0.3 0.01 0.001" solref="0.008 0.5"/>
+    </body>
+    <body name="pb_r5_16" pos="0.10816 -0.33287 0.2560">
+      <inertial pos="0 0 0" mass="0.01" diaginertia="1.5e-6 1.5e-6 1.5e-6"/>
+      <joint name="pb_r5_16_jx" type="slide" axis="1 0 0" damping="0.25"/>
+      <joint name="pb_r5_16_jy" type="slide" axis="0 1 0" damping="0.25"/>
+      <joint name="pb_r5_16_jz" type="slide" axis="0 0 1" damping="0.2"/>
+      <geom name="pb_r5_16_col" type="sphere" size="0.014" group="3" contype="1" conaffinity="4" friction="0.3 0.01 0.001" solref="0.008 0.5"/>
+      <geom name="pb_r5_16_hem" type="capsule" fromto="-0.01141 -0.00371 0.0 0.01141 0.00371 0.0" size="0.0024" rgba="0.96 0.96 0.98 1.0" friction="3.2 0.10 0.01" condim="4" priority="2" solref="0.006 1.0" solimp="0.90 0.98 0.001" contype="2" conaffinity="2"/>
+    </body>
+    <body name="pb_r5_17" pos="0.20572 -0.28316 0.2560">
+      <inertial pos="0 0 0" mass="0.01" diaginertia="1.5e-6 1.5e-6 1.5e-6"/>
+      <joint name="pb_r5_17_jx" type="slide" axis="1 0 0" damping="0.25"/>
+      <joint name="pb_r5_17_jy" type="slide" axis="0 1 0" damping="0.25"/>
+      <joint name="pb_r5_17_jz" type="slide" axis="0 0 1" damping="0.2"/>
+      <geom name="pb_r5_17_col" type="sphere" size="0.014" group="3" contype="1" conaffinity="4" friction="0.3 0.01 0.001" solref="0.008 0.5"/>
+    </body>
+    <body name="pb_r5_18" pos="0.28316 -0.20572 0.2560">
+      <inertial pos="0 0 0" mass="0.01" diaginertia="1.5e-6 1.5e-6 1.5e-6"/>
+      <joint name="pb_r5_18_jx" type="slide" axis="1 0 0" damping="0.25"/>
+      <joint name="pb_r5_18_jy" type="slide" axis="0 1 0" damping="0.25"/>
+      <joint name="pb_r5_18_jz" type="slide" axis="0 0 1" damping="0.2"/>
+      <geom name="pb_r5_18_col" type="sphere" size="0.014" group="3" contype="1" conaffinity="4" friction="0.3 0.01 0.001" solref="0.008 0.5"/>
+      <geom name="pb_r5_18_hem" type="capsule" fromto="-0.00705 -0.00971 0.0 0.00705 0.00971 0.0" size="0.0024" rgba="0.96 0.96 0.98 1.0" friction="3.2 0.10 0.01" condim="4" priority="2" solref="0.006 1.0" solimp="0.90 0.98 0.001" contype="2" conaffinity="2"/>
+    </body>
+    <body name="pb_r5_19" pos="0.33287 -0.10816 0.2560">
+      <inertial pos="0 0 0" mass="0.01" diaginertia="1.5e-6 1.5e-6 1.5e-6"/>
+      <joint name="pb_r5_19_jx" type="slide" axis="1 0 0" damping="0.25"/>
+      <joint name="pb_r5_19_jy" type="slide" axis="0 1 0" damping="0.25"/>
+      <joint name="pb_r5_19_jz" type="slide" axis="0 0 1" damping="0.2"/>
+      <geom name="pb_r5_19_col" type="sphere" size="0.014" group="3" contype="1" conaffinity="4" friction="0.3 0.01 0.001" solref="0.008 0.5"/>
+    </body>
+    <!-- Colorful Popcorn Balls on the Para-Balloon -->
+    <body name="ball_0" pos="0.090 0.030 0.305">
+      <freejoint name="ball_0_jnt"/>
+      <inertial pos="0 0 0" mass="0.005" diaginertia="1.2e-6 1.2e-6 1.2e-6"/>
+      <geom name="ball_0_geom" type="sphere" size="0.022" rgba="1.00 0.30 0.35 1.0" contype="4" conaffinity="5" friction="0.20 0.005 0.001" solref="0.006 0.45"/>
+    </body>
+    <body name="ball_1" pos="-0.080 0.070 0.305">
+      <freejoint name="ball_1_jnt"/>
+      <inertial pos="0 0 0" mass="0.005" diaginertia="1.2e-6 1.2e-6 1.2e-6"/>
+      <geom name="ball_1_geom" type="sphere" size="0.022" rgba="1.00 0.85 0.15 1.0" contype="4" conaffinity="5" friction="0.20 0.005 0.001" solref="0.006 0.45"/>
+    </body>
+    <body name="ball_2" pos="-0.030 -0.100 0.305">
+      <freejoint name="ball_2_jnt"/>
+      <inertial pos="0 0 0" mass="0.005" diaginertia="1.2e-6 1.2e-6 1.2e-6"/>
+      <geom name="ball_2_geom" type="sphere" size="0.022" rgba="0.20 0.90 0.45 1.0" contype="4" conaffinity="5" friction="0.20 0.005 0.001" solref="0.006 0.45"/>
+    </body>
+    <body name="ball_3" pos="0.070 -0.080 0.305">
+      <freejoint name="ball_3_jnt"/>
+      <inertial pos="0 0 0" mass="0.005" diaginertia="1.2e-6 1.2e-6 1.2e-6"/>
+      <geom name="ball_3_geom" type="sphere" size="0.022" rgba="0.25 0.70 1.00 1.0" contype="4" conaffinity="5" friction="0.20 0.005 0.001" solref="0.006 0.45"/>
+    </body>
+    <body name="ball_4" pos="0.020 0.110 0.305">
+      <freejoint name="ball_4_jnt"/>
+      <inertial pos="0 0 0" mass="0.005" diaginertia="1.2e-6 1.2e-6 1.2e-6"/>
+      <geom name="ball_4_geom" type="sphere" size="0.022" rgba="0.95 0.35 0.90 1.0" contype="4" conaffinity="5" friction="0.20 0.005 0.001" solref="0.006 0.45"/>
+    </body>
+    <body name="ball_5" pos="-0.100 -0.020 0.305">
+      <freejoint name="ball_5_jnt"/>
+      <inertial pos="0 0 0" mass="0.005" diaginertia="1.2e-6 1.2e-6 1.2e-6"/>
+      <geom name="ball_5_geom" type="sphere" size="0.022" rgba="1.00 0.58 0.15 1.0" contype="4" conaffinity="5" friction="0.20 0.005 0.001" solref="0.006 0.45"/>
+    </body>
+  </worldbody>
+
+  <deformable>
+    <flex name="paraballoon_red" dim="2" radius="0.0025" rgba="0.96 0.20 0.22 1.0" body="pb_c pb_r1_0 pb_r1_1 pb_r1_2 pb_r2_0 pb_r2_1 pb_r2_2 pb_r3_0 pb_r3_1 pb_r3_2 pb_r4_0 pb_r4_1 pb_r4_2 pb_r5_0 pb_r5_1 pb_r5_2" element="0 1 2 0 2 3 1 4 5 1 5 2 2 5 6 2 6 3 4 7 8 4 8 5 5 8 9 5 9 6 7 10 11 7 11 8 8 11 12 8 12 9 10 13 14 10 14 11 11 14 15 11 15 12">
+      <elasticity damping="0.015"/>
+    </flex>
+    <flex name="paraballoon_orange" dim="2" radius="0.0025" rgba="0.98 0.52 0.12 1.0" body="pb_c pb_r1_2 pb_r1_3 pb_r1_4 pb_r2_2 pb_r2_3 pb_r2_4 pb_r3_2 pb_r3_3 pb_r3_4 pb_r4_2 pb_r4_3 pb_r4_4 pb_r5_2 pb_r5_3 pb_r5_4" element="0 1 2 0 2 3 1 4 5 1 5 2 2 5 6 2 6 3 4 7 8 4 8 5 5 8 9 5 9 6 7 10 11 7 11 8 8 11 12 8 12 9 10 13 14 10 14 11 11 14 15 11 15 12">
+      <elasticity damping="0.015"/>
+    </flex>
+    <flex name="paraballoon_yellow" dim="2" radius="0.0025" rgba="0.98 0.86 0.14 1.0" body="pb_c pb_r1_4 pb_r1_5 pb_r1_6 pb_r2_4 pb_r2_5 pb_r2_6 pb_r3_4 pb_r3_5 pb_r3_6 pb_r4_4 pb_r4_5 pb_r4_6 pb_r5_4 pb_r5_5 pb_r5_6" element="0 1 2 0 2 3 1 4 5 1 5 2 2 5 6 2 6 3 4 7 8 4 8 5 5 8 9 5 9 6 7 10 11 7 11 8 8 11 12 8 12 9 10 13 14 10 14 11 11 14 15 11 15 12">
+      <elasticity damping="0.015"/>
+    </flex>
+    <flex name="paraballoon_lime" dim="2" radius="0.0025" rgba="0.56 0.88 0.18 1.0" body="pb_c pb_r1_6 pb_r1_7 pb_r1_8 pb_r2_6 pb_r2_7 pb_r2_8 pb_r3_6 pb_r3_7 pb_r3_8 pb_r4_6 pb_r4_7 pb_r4_8 pb_r5_6 pb_r5_7 pb_r5_8" element="0 1 2 0 2 3 1 4 5 1 5 2 2 5 6 2 6 3 4 7 8 4 8 5 5 8 9 5 9 6 7 10 11 7 11 8 8 11 12 8 12 9 10 13 14 10 14 11 11 14 15 11 15 12">
+      <elasticity damping="0.015"/>
+    </flex>
+    <flex name="paraballoon_green" dim="2" radius="0.0025" rgba="0.15 0.78 0.36 1.0" body="pb_c pb_r1_8 pb_r1_9 pb_r1_10 pb_r2_8 pb_r2_9 pb_r2_10 pb_r3_8 pb_r3_9 pb_r3_10 pb_r4_8 pb_r4_9 pb_r4_10 pb_r5_8 pb_r5_9 pb_r5_10" element="0 1 2 0 2 3 1 4 5 1 5 2 2 5 6 2 6 3 4 7 8 4 8 5 5 8 9 5 9 6 7 10 11 7 11 8 8 11 12 8 12 9 10 13 14 10 14 11 11 14 15 11 15 12">
+      <elasticity damping="0.015"/>
+    </flex>
+    <flex name="paraballoon_teal" dim="2" radius="0.0025" rgba="0.12 0.82 0.76 1.0" body="pb_c pb_r1_10 pb_r1_11 pb_r1_12 pb_r2_10 pb_r2_11 pb_r2_12 pb_r3_10 pb_r3_11 pb_r3_12 pb_r4_10 pb_r4_11 pb_r4_12 pb_r5_10 pb_r5_11 pb_r5_12" element="0 1 2 0 2 3 1 4 5 1 5 2 2 5 6 2 6 3 4 7 8 4 8 5 5 8 9 5 9 6 7 10 11 7 11 8 8 11 12 8 12 9 10 13 14 10 14 11 11 14 15 11 15 12">
+      <elasticity damping="0.015"/>
+    </flex>
+    <flex name="paraballoon_sky" dim="2" radius="0.0025" rgba="0.18 0.62 0.96 1.0" body="pb_c pb_r1_12 pb_r1_13 pb_r1_14 pb_r2_12 pb_r2_13 pb_r2_14 pb_r3_12 pb_r3_13 pb_r3_14 pb_r4_12 pb_r4_13 pb_r4_14 pb_r5_12 pb_r5_13 pb_r5_14" element="0 1 2 0 2 3 1 4 5 1 5 2 2 5 6 2 6 3 4 7 8 4 8 5 5 8 9 5 9 6 7 10 11 7 11 8 8 11 12 8 12 9 10 13 14 10 14 11 11 14 15 11 15 12">
+      <elasticity damping="0.015"/>
+    </flex>
+    <flex name="paraballoon_blue" dim="2" radius="0.0025" rgba="0.26 0.36 0.96 1.0" body="pb_c pb_r1_14 pb_r1_15 pb_r1_16 pb_r2_14 pb_r2_15 pb_r2_16 pb_r3_14 pb_r3_15 pb_r3_16 pb_r4_14 pb_r4_15 pb_r4_16 pb_r5_14 pb_r5_15 pb_r5_16" element="0 1 2 0 2 3 1 4 5 1 5 2 2 5 6 2 6 3 4 7 8 4 8 5 5 8 9 5 9 6 7 10 11 7 11 8 8 11 12 8 12 9 10 13 14 10 14 11 11 14 15 11 15 12">
+      <elasticity damping="0.015"/>
+    </flex>
+    <flex name="paraballoon_purple" dim="2" radius="0.0025" rgba="0.62 0.26 0.94 1.0" body="pb_c pb_r1_16 pb_r1_17 pb_r1_18 pb_r2_16 pb_r2_17 pb_r2_18 pb_r3_16 pb_r3_17 pb_r3_18 pb_r4_16 pb_r4_17 pb_r4_18 pb_r5_16 pb_r5_17 pb_r5_18" element="0 1 2 0 2 3 1 4 5 1 5 2 2 5 6 2 6 3 4 7 8 4 8 5 5 8 9 5 9 6 7 10 11 7 11 8 8 11 12 8 12 9 10 13 14 10 14 11 11 14 15 11 15 12">
+      <elasticity damping="0.015"/>
+    </flex>
+    <flex name="paraballoon_magenta" dim="2" radius="0.0025" rgba="0.94 0.24 0.68 1.0" body="pb_c pb_r1_18 pb_r1_19 pb_r1_0 pb_r2_18 pb_r2_19 pb_r2_0 pb_r3_18 pb_r3_19 pb_r3_0 pb_r4_18 pb_r4_19 pb_r4_0 pb_r5_18 pb_r5_19 pb_r5_0" element="0 1 2 0 2 3 1 4 5 1 5 2 2 5 6 2 6 3 4 7 8 4 8 5 5 8 9 5 9 6 7 10 11 7 11 8 8 11 12 8 12 9 10 13 14 10 14 11 11 14 15 11 15 12">
+      <elasticity damping="0.015"/>
+    </flex>
+  </deformable>
+  <equality>
+    <flex flex="paraballoon_red" solref="0.022 0.85" solimp="0.72 0.94 0.008"/>
+    <flex flex="paraballoon_orange" solref="0.022 0.85" solimp="0.72 0.94 0.008"/>
+    <flex flex="paraballoon_yellow" solref="0.022 0.85" solimp="0.72 0.94 0.008"/>
+    <flex flex="paraballoon_lime" solref="0.022 0.85" solimp="0.72 0.94 0.008"/>
+    <flex flex="paraballoon_green" solref="0.022 0.85" solimp="0.72 0.94 0.008"/>
+    <flex flex="paraballoon_teal" solref="0.022 0.85" solimp="0.72 0.94 0.008"/>
+    <flex flex="paraballoon_sky" solref="0.022 0.85" solimp="0.72 0.94 0.008"/>
+    <flex flex="paraballoon_blue" solref="0.022 0.85" solimp="0.72 0.94 0.008"/>
+    <flex flex="paraballoon_purple" solref="0.022 0.85" solimp="0.72 0.94 0.008"/>
+    <flex flex="paraballoon_magenta" solref="0.022 0.85" solimp="0.72 0.94 0.008"/>
+  </equality>
+
+  <actuator>
+    <position class="sts3215" name="arm_0_shoulder_pan" joint="arm_0_shoulder_pan" forcerange="-5.5 5.5" ctrlrange="-1.91986 1.91986"/>
+    <position class="sts3215" name="arm_0_shoulder_lift" joint="arm_0_shoulder_lift" forcerange="-5.5 5.5" ctrlrange="-1.74533 1.74533"/>
+    <position class="sts3215" name="arm_0_elbow_flex" joint="arm_0_elbow_flex" forcerange="-5.5 5.5" ctrlrange="-1.69 1.69"/>
+    <position class="sts3215" name="arm_0_wrist_flex" joint="arm_0_wrist_flex" forcerange="-5.5 5.5" ctrlrange="-1.65806 1.65806"/>
+    <position class="sts3215" name="arm_0_wrist_roll" joint="arm_0_wrist_roll" forcerange="-5.5 5.5" ctrlrange="-2.74385 2.84121"/>
+    <position class="sts3215" name="arm_0_gripper" joint="arm_0_gripper" kp="130" forcerange="-8.5 8.5" ctrlrange="-0.17453 1.74533"/>
+    <position class="sts3215" name="arm_1_shoulder_pan" joint="arm_1_shoulder_pan" forcerange="-5.5 5.5" ctrlrange="-1.91986 1.91986"/>
+    <position class="sts3215" name="arm_1_shoulder_lift" joint="arm_1_shoulder_lift" forcerange="-5.5 5.5" ctrlrange="-1.74533 1.74533"/>
+    <position class="sts3215" name="arm_1_elbow_flex" joint="arm_1_elbow_flex" forcerange="-5.5 5.5" ctrlrange="-1.69 1.69"/>
+    <position class="sts3215" name="arm_1_wrist_flex" joint="arm_1_wrist_flex" forcerange="-5.5 5.5" ctrlrange="-1.65806 1.65806"/>
+    <position class="sts3215" name="arm_1_wrist_roll" joint="arm_1_wrist_roll" forcerange="-5.5 5.5" ctrlrange="-2.74385 2.84121"/>
+    <position class="sts3215" name="arm_1_gripper" joint="arm_1_gripper" kp="130" forcerange="-8.5 8.5" ctrlrange="-0.17453 1.74533"/>
+    <position class="sts3215" name="arm_2_shoulder_pan" joint="arm_2_shoulder_pan" forcerange="-5.5 5.5" ctrlrange="-1.91986 1.91986"/>
+    <position class="sts3215" name="arm_2_shoulder_lift" joint="arm_2_shoulder_lift" forcerange="-5.5 5.5" ctrlrange="-1.74533 1.74533"/>
+    <position class="sts3215" name="arm_2_elbow_flex" joint="arm_2_elbow_flex" forcerange="-5.5 5.5" ctrlrange="-1.69 1.69"/>
+    <position class="sts3215" name="arm_2_wrist_flex" joint="arm_2_wrist_flex" forcerange="-5.5 5.5" ctrlrange="-1.65806 1.65806"/>
+    <position class="sts3215" name="arm_2_wrist_roll" joint="arm_2_wrist_roll" forcerange="-5.5 5.5" ctrlrange="-2.74385 2.84121"/>
+    <position class="sts3215" name="arm_2_gripper" joint="arm_2_gripper" kp="130" forcerange="-8.5 8.5" ctrlrange="-0.17453 1.74533"/>
+    <position class="sts3215" name="arm_3_shoulder_pan" joint="arm_3_shoulder_pan" forcerange="-5.5 5.5" ctrlrange="-1.91986 1.91986"/>
+    <position class="sts3215" name="arm_3_shoulder_lift" joint="arm_3_shoulder_lift" forcerange="-5.5 5.5" ctrlrange="-1.74533 1.74533"/>
+    <position class="sts3215" name="arm_3_elbow_flex" joint="arm_3_elbow_flex" forcerange="-5.5 5.5" ctrlrange="-1.69 1.69"/>
+    <position class="sts3215" name="arm_3_wrist_flex" joint="arm_3_wrist_flex" forcerange="-5.5 5.5" ctrlrange="-1.65806 1.65806"/>
+    <position class="sts3215" name="arm_3_wrist_roll" joint="arm_3_wrist_roll" forcerange="-5.5 5.5" ctrlrange="-2.74385 2.84121"/>
+    <position class="sts3215" name="arm_3_gripper" joint="arm_3_gripper" kp="130" forcerange="-8.5 8.5" ctrlrange="-0.17453 1.74533"/>
+    <position class="sts3215" name="arm_4_shoulder_pan" joint="arm_4_shoulder_pan" forcerange="-5.5 5.5" ctrlrange="-1.91986 1.91986"/>
+    <position class="sts3215" name="arm_4_shoulder_lift" joint="arm_4_shoulder_lift" forcerange="-5.5 5.5" ctrlrange="-1.74533 1.74533"/>
+    <position class="sts3215" name="arm_4_elbow_flex" joint="arm_4_elbow_flex" forcerange="-5.5 5.5" ctrlrange="-1.69 1.69"/>
+    <position class="sts3215" name="arm_4_wrist_flex" joint="arm_4_wrist_flex" forcerange="-5.5 5.5" ctrlrange="-1.65806 1.65806"/>
+    <position class="sts3215" name="arm_4_wrist_roll" joint="arm_4_wrist_roll" forcerange="-5.5 5.5" ctrlrange="-2.74385 2.84121"/>
+    <position class="sts3215" name="arm_4_gripper" joint="arm_4_gripper" kp="130" forcerange="-8.5 8.5" ctrlrange="-0.17453 1.74533"/>
+    <position class="sts3215" name="arm_5_shoulder_pan" joint="arm_5_shoulder_pan" forcerange="-5.5 5.5" ctrlrange="-1.91986 1.91986"/>
+    <position class="sts3215" name="arm_5_shoulder_lift" joint="arm_5_shoulder_lift" forcerange="-5.5 5.5" ctrlrange="-1.74533 1.74533"/>
+    <position class="sts3215" name="arm_5_elbow_flex" joint="arm_5_elbow_flex" forcerange="-5.5 5.5" ctrlrange="-1.69 1.69"/>
+    <position class="sts3215" name="arm_5_wrist_flex" joint="arm_5_wrist_flex" forcerange="-5.5 5.5" ctrlrange="-1.65806 1.65806"/>
+    <position class="sts3215" name="arm_5_wrist_roll" joint="arm_5_wrist_roll" forcerange="-5.5 5.5" ctrlrange="-2.74385 2.84121"/>
+    <position class="sts3215" name="arm_5_gripper" joint="arm_5_gripper" kp="130" forcerange="-8.5 8.5" ctrlrange="-0.17453 1.74533"/>
+    <position class="sts3215" name="arm_6_shoulder_pan" joint="arm_6_shoulder_pan" forcerange="-5.5 5.5" ctrlrange="-1.91986 1.91986"/>
+    <position class="sts3215" name="arm_6_shoulder_lift" joint="arm_6_shoulder_lift" forcerange="-5.5 5.5" ctrlrange="-1.74533 1.74533"/>
+    <position class="sts3215" name="arm_6_elbow_flex" joint="arm_6_elbow_flex" forcerange="-5.5 5.5" ctrlrange="-1.69 1.69"/>
+    <position class="sts3215" name="arm_6_wrist_flex" joint="arm_6_wrist_flex" forcerange="-5.5 5.5" ctrlrange="-1.65806 1.65806"/>
+    <position class="sts3215" name="arm_6_wrist_roll" joint="arm_6_wrist_roll" forcerange="-5.5 5.5" ctrlrange="-2.74385 2.84121"/>
+    <position class="sts3215" name="arm_6_gripper" joint="arm_6_gripper" kp="130" forcerange="-8.5 8.5" ctrlrange="-0.17453 1.74533"/>
+    <position class="sts3215" name="arm_7_shoulder_pan" joint="arm_7_shoulder_pan" forcerange="-5.5 5.5" ctrlrange="-1.91986 1.91986"/>
+    <position class="sts3215" name="arm_7_shoulder_lift" joint="arm_7_shoulder_lift" forcerange="-5.5 5.5" ctrlrange="-1.74533 1.74533"/>
+    <position class="sts3215" name="arm_7_elbow_flex" joint="arm_7_elbow_flex" forcerange="-5.5 5.5" ctrlrange="-1.69 1.69"/>
+    <position class="sts3215" name="arm_7_wrist_flex" joint="arm_7_wrist_flex" forcerange="-5.5 5.5" ctrlrange="-1.65806 1.65806"/>
+    <position class="sts3215" name="arm_7_wrist_roll" joint="arm_7_wrist_roll" forcerange="-5.5 5.5" ctrlrange="-2.74385 2.84121"/>
+    <position class="sts3215" name="arm_7_gripper" joint="arm_7_gripper" kp="130" forcerange="-8.5 8.5" ctrlrange="-0.17453 1.74533"/>
+    <position class="sts3215" name="arm_8_shoulder_pan" joint="arm_8_shoulder_pan" forcerange="-5.5 5.5" ctrlrange="-1.91986 1.91986"/>
+    <position class="sts3215" name="arm_8_shoulder_lift" joint="arm_8_shoulder_lift" forcerange="-5.5 5.5" ctrlrange="-1.74533 1.74533"/>
+    <position class="sts3215" name="arm_8_elbow_flex" joint="arm_8_elbow_flex" forcerange="-5.5 5.5" ctrlrange="-1.69 1.69"/>
+    <position class="sts3215" name="arm_8_wrist_flex" joint="arm_8_wrist_flex" forcerange="-5.5 5.5" ctrlrange="-1.65806 1.65806"/>
+    <position class="sts3215" name="arm_8_wrist_roll" joint="arm_8_wrist_roll" forcerange="-5.5 5.5" ctrlrange="-2.74385 2.84121"/>
+    <position class="sts3215" name="arm_8_gripper" joint="arm_8_gripper" kp="130" forcerange="-8.5 8.5" ctrlrange="-0.17453 1.74533"/>
+    <position class="sts3215" name="arm_9_shoulder_pan" joint="arm_9_shoulder_pan" forcerange="-5.5 5.5" ctrlrange="-1.91986 1.91986"/>
+    <position class="sts3215" name="arm_9_shoulder_lift" joint="arm_9_shoulder_lift" forcerange="-5.5 5.5" ctrlrange="-1.74533 1.74533"/>
+    <position class="sts3215" name="arm_9_elbow_flex" joint="arm_9_elbow_flex" forcerange="-5.5 5.5" ctrlrange="-1.69 1.69"/>
+    <position class="sts3215" name="arm_9_wrist_flex" joint="arm_9_wrist_flex" forcerange="-5.5 5.5" ctrlrange="-1.65806 1.65806"/>
+    <position class="sts3215" name="arm_9_wrist_roll" joint="arm_9_wrist_roll" forcerange="-5.5 5.5" ctrlrange="-2.74385 2.84121"/>
+    <position class="sts3215" name="arm_9_gripper" joint="arm_9_gripper" kp="130" forcerange="-8.5 8.5" ctrlrange="-0.17453 1.74533"/>
+  </actuator>
+</mujoco>

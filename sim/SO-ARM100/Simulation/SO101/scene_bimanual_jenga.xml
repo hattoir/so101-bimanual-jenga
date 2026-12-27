@@ -1,0 +1,332 @@
+<?xml version="1.0" ?>
+<mujoco model="so101_bimanual_jenga">
+  <compiler angle="radian" meshdir="assets" autolimits="true"/>
+  <option timestep="0.002" gravity="0 0 -9.81" integrator="implicitfast" cone="elliptic" impratio="10" solver="Newton" iterations="60"/>
+
+  <visual>
+    <headlight diffuse="0.60 0.60 0.60" ambient="0.35 0.35 0.35" specular="0.15 0.15 0.15"/>
+    <rgba haze="0.12 0.18 0.26 1"/>
+    <global azimuth="180" elevation="-22" offwidth="640" offheight="480"/>
+  </visual>
+
+  <default>
+    <default class="so101_arm">
+      <joint damping="1.0" frictionloss="0.1" armature="0.005"/>
+      <position kp="65"/>
+      <default class="visual">
+        <geom type="mesh" contype="0" conaffinity="0" group="2"/>
+      </default>
+      <default class="collision">
+        <geom group="3" friction="0.8 0.02 0.002" condim="4"/>
+      </default>
+    </default>
+    <default class="sts3215">
+      <geom contype="0" conaffinity="0"/>
+      <joint damping="0.65" frictionloss="0.052" armature="0.028"/>
+      <position kp="65.0" kv="2.8" forcerange="-3.35 3.35"/>
+    </default>
+  </default>
+
+  <asset>
+    <mesh file="waveshare_mounting_plate_so101_v2.stl"/>
+    <mesh file="sts3215_03a_v1.stl"/>
+    <mesh file="motor_holder_so101_base_v1.stl"/>
+    <mesh file="wrist_roll_follower_so101_v1.stl"/>
+    <mesh file="moving_jaw_so101_v1.stl"/>
+    <mesh file="base_motor_holder_so101_v1.stl"/>
+    <mesh file="upper_arm_so101_v1.stl"/>
+    <mesh file="wrist_roll_pitch_so101_v2.stl"/>
+    <mesh file="under_arm_so101_v1.stl"/>
+    <mesh file="rotation_pitch_so101_v1.stl"/>
+    <mesh file="motor_holder_so101_wrist_v1.stl"/>
+    <mesh file="sts3215_03a_no_horn_v1.stl"/>
+    <mesh file="base_so101_v2.stl"/>
+    <mesh file="wrist_camera_mount_so101_v1.stl" scale="0.001 0.001 0.001"/>
+    <mesh file="wrist_camera_so101_v1.stl"/>
+
+    <texture type="skybox" builtin="gradient" rgb1="0.25 0.36 0.48" rgb2="0.06 0.09 0.14" width="512" height="3072"/>
+    <texture type="2d" name="groundplane" builtin="checker" mark="edge" rgb1="0.20 0.25 0.30" rgb2="0.14 0.18 0.22" markrgb="0.45 0.50 0.55" width="300" height="300"/>
+    <material name="groundplane" texture="groundplane" texuniform="true" texrepeat="6 6" reflectance="0.12"/>
+    <material name="servo_black" rgba="0.12 0.12 0.14 1.0" specular="0.2"/>
+    <material name="pedestal_mat" rgba="0.32 0.22 0.14 1.0" specular="0.1"/>
+    <material name="jenga_wood_light" rgba="0.86 0.72 0.50 1.0" specular="0.04" shininess="0.1"/>
+    <material name="jenga_wood_warm" rgba="0.74 0.58 0.36 1.0" specular="0.04" shininess="0.1"/>
+    <material name="jenga_target_mat" rgba="0.86 0.72 0.50 1.0" specular="0.04" shininess="0.1"/>
+  </asset>
+
+  <worldbody>
+    <light pos="0.45 -0.25 1.4" dir="-0.25 0.20 -1" directional="true" diffuse="0.65 0.65 0.62"/>
+    <light pos="0.65 0.35 1.2" dir="-0.4 -0.2 -1" directional="false" diffuse="0.35 0.35 0.38"/>
+    <light pos="0.65 -0.35 1.2" dir="-0.4 0.2 -1" directional="false" diffuse="0.35 0.35 0.38"/>
+    <geom name="floor" size="1.2 1.2 0.05" pos="0 0 0" type="plane" material="groundplane" contype="1" conaffinity="7" friction="0.8 0.01 0.001"/>
+
+    <!-- Overview Cameras -->
+    <camera name="front" pos="0.74 0.0 0.34" xyaxes="0 1 0 -0.42 0 0.91" fovy="48"/>
+    <camera name="top" pos="0.24 0.0 0.68" xyaxes="0 -1 0 1 0 0" fovy="52"/>
+    <camera name="angle" pos="0.64 -0.34 0.36" xyaxes="0.55 0.83 0 -0.38 0.25 0.89" fovy="48"/>
+    <!-- Dedicated Real-Game Vision Cameras (No color cheating: zooms into Layer 1/3 holes & Layer 6 slots) -->
+    <camera name="tower_face" pos="0.36 -0.20 0.115" xyaxes="0.857 0.514 0 -0.148 0.246 0.958" fovy="36"/>
+    <camera name="tower_top" pos="0.24 0.0 0.36" xyaxes="0 -1 0 1 0 0" fovy="38"/>
+
+    <!-- Riser Stand for Left SO-101 Arm -->
+    <body name="left_arm_riser" pos="0.24 0.280 0.0325">
+      <geom name="left_riser_geom" type="box" size="0.055 0.065 0.0325" rgba="0.22 0.24 0.28 1.0" contype="1" conaffinity="7"/>
+    </body>
+
+
+    <!-- ==================== LEFT_ SO-101 ARM ==================== -->
+    <body name="left_base" pos="0.24 0.270 0.065" quat="0.70710678 0 0 -0.70710678" childclass="so101_arm">
+      <inertial pos="0.0137179 -5.19711e-05 0.0334843" mass="0.147" fullinertia="0.000114686 0.000136117 0.000130364 -4.59787e-07 4.97151e-06 9.75275e-08"/>
+      <geom type="mesh" class="visual" pos="-0.00636471 -9.94414e-05 -0.0024" quat="0.5 0.5 0.5 0.5" mesh="base_motor_holder_so101_v1" rgba="1.0 0.82 0.12 1.0"/>
+      <geom type="mesh" class="visual" pos="-0.00636471 -8.97657e-09 -0.0024" quat="0.5 0.5 0.5 0.5" mesh="base_so101_v2" rgba="1.0 0.82 0.12 1.0"/>
+      <geom type="mesh" class="visual" pos="0.0263353 -8.97657e-09 0.0437" quat="1 0 0 0" mesh="sts3215_03a_v1" material="servo_black"/>
+      <geom type="mesh" class="visual" pos="-0.0309827 -0.000199441 0.0474" quat="0.5 0.5 0.5 0.5" mesh="waveshare_mounting_plate_so101_v2" rgba="1.0 0.82 0.12 1.0"/>
+      <geom name="left_base_col" type="box" class="collision" pos="0.015 0 0.034" size="0.042 0.045 0.034" contype="2" conaffinity="5"/>
+      <site group="3" name="left_baseframe" pos="0 0 0" quat="1 0 0 0"/>
+
+      <body name="left_shoulder" pos="0.0388353 -8.97657e-09 0.0624" quat="3.56167e-16 1.22818e-15 -1 -4.14635e-16">
+        <joint axis="0 0 1" name="left_shoulder_pan" type="hinge" range="-1.91986218 1.91986218" class="sts3215"/>
+        <inertial pos="-0.0307604 -1.66727e-05 -0.0252713" mass="0.100006" fullinertia="8.3759e-05 8.10403e-05 2.39783e-05 7.55525e-08 -1.16342e-06 1.54663e-07"/>
+        <geom type="mesh" class="visual" pos="-0.0303992 0.000422241 -0.0417" quat="0.5 0.5 0.5 -0.5" mesh="sts3215_03a_v1" material="servo_black"/>
+        <geom type="mesh" class="visual" pos="-0.0675992 -0.000177759 0.0158499" quat="0.5 0.5 -0.5 0.5" mesh="motor_holder_so101_base_v1" rgba="1.0 0.82 0.12 1.0"/>
+        <geom type="mesh" class="visual" pos="0.0122008 2.22413e-05 0.0464" quat="0.707107 -0.707107 0 0" mesh="rotation_pitch_so101_v1" rgba="1.0 0.82 0.12 1.0"/>
+        <geom name="left_shoulder_col" type="box" class="collision" pos="-0.020 0 -0.010" size="0.028 0.024 0.042" contype="2" conaffinity="5"/>
+
+        <body name="left_upper_arm" pos="-0.0303992 -0.0182778 -0.0542" quat="0.5 -0.5 -0.5 -0.5">
+          <joint axis="0 0 1" name="left_shoulder_lift" type="hinge" range="-1.74532925 1.74532925" class="sts3215"/>
+          <inertial pos="-0.0898471 -0.00838224 0.0184089" mass="0.103" fullinertia="4.08002e-05 0.000147318 0.000142487 -1.97819e-05 -4.03016e-08 8.97326e-09"/>
+          <geom type="mesh" class="visual" pos="-0.11257 -0.0155 0.0187" quat="0 -0.707107 0.707107 0" mesh="sts3215_03a_v1" material="servo_black"/>
+          <geom type="mesh" class="visual" pos="-0.065085 0.012 0.0182" quat="0 1 0 0" mesh="upper_arm_so101_v1" rgba="1.0 0.82 0.12 1.0"/>
+          <geom name="left_upper_arm_col" type="box" class="collision" pos="-0.060 0.0 0.018" size="0.065 0.016 0.022" contype="2" conaffinity="5"/>
+
+          <body name="left_lower_arm" pos="-0.11257 -0.028 0" quat="0.707107 0 0 0.707107">
+            <joint axis="0 0 1" name="left_elbow_flex" type="hinge" range="-1.69 1.69" class="sts3215"/>
+            <inertial pos="-0.0980701 0.00324376 0.0182831" mass="0.104" fullinertia="2.87438e-05 0.000159844 0.00014529 7.41152e-06 1.26409e-06 -4.90188e-08"/>
+            <geom type="mesh" class="visual" pos="-0.0648499 -0.032 0.0182" quat="0 1 0 0" mesh="under_arm_so101_v1" rgba="1.0 0.82 0.12 1.0"/>
+            <geom type="mesh" class="visual" pos="-0.0648499 -0.032 0.018" quat="0 -1 0 0" mesh="motor_holder_so101_wrist_v1" rgba="1.0 0.82 0.12 1.0"/>
+            <geom type="mesh" class="visual" pos="-0.1224 0.0052 0.0187" quat="0 0 1 0" mesh="sts3215_03a_v1" material="servo_black"/>
+            <geom name="left_lower_arm_col" type="box" class="collision" pos="-0.065 0.0 0.018" size="0.065 0.016 0.022" contype="2" conaffinity="5"/>
+
+            <body name="left_wrist" pos="-0.1349 0.0052 0" quat="0.707107 0 0 -0.707107">
+              <joint axis="0 0 1" name="left_wrist_flex" type="hinge" range="-1.65806285 1.65806273" class="sts3215"/>
+              <inertial pos="-0.000103312 -0.0386143 0.0281156" mass="0.079" fullinertia="3.68263e-05 2.5391e-05 2.1e-05 1.7893e-08 -5.28128e-08 3.6412e-06"/>
+              <geom type="mesh" class="visual" pos="0 -0.0424 0.0306" quat="0.5 0.5 0.5 -0.5" mesh="sts3215_03a_no_horn_v1" material="servo_black"/>
+              <geom type="mesh" class="visual" pos="0 -0.028 0.0181" quat="0.5 -0.5 -0.5 -0.5" mesh="wrist_roll_pitch_so101_v2" rgba="1.0 0.82 0.12 1.0"/>
+              <geom name="left_wrist_col" type="box" class="collision" pos="0 -0.030 0.022" size="0.018 0.032 0.026" contype="2" conaffinity="5"/>
+
+              <body name="left_gripper" pos="0 -0.0611 0.0181" quat="0.0172091 -0.0172091 0.706897 0.706897">
+                <joint axis="0 0 1" name="left_wrist_roll" type="hinge" range="-2.7438473 2.84120631" class="sts3215"/>
+                <inertial pos="0.000213627 0.000245138 -0.025187" mass="0.087" fullinertia="2.75087e-05 4.33657e-05 3.45059e-05 -3.35241e-07 -5.7352e-06 -5.17847e-08"/>
+                <geom type="mesh" class="visual" pos="0.0077 0.0001 -0.0234" quat="0.707107 -0.707107 0 0" mesh="sts3215_03a_v1" material="servo_black"/>
+                <geom type="mesh" class="visual" pos="0 -0.000218214 0.000949706" quat="0 1 0 0" mesh="wrist_roll_follower_so101_v1" rgba="1.0 0.82 0.12 1.0"/>
+                <!-- Gripper palm housing + full-length fixed jaw collision pad down to tip z=-0.1045m -->
+                <geom name="left_gripper_palm_col" type="box" class="collision" pos="0.0 0.0 -0.022" size="0.028 0.022 0.022" contype="2" conaffinity="5"/>
+                <geom name="left_fixed_jaw_pad" type="box" class="collision" pos="-0.0135 0 -0.0750" size="0.0045 0.0065 0.0295" contype="2" conaffinity="5" priority="2" friction="2.8 0.06 0.006" condim="4" solref="0.005 1"/>
+                <site group="3" name="left_gripperframe" pos="0.002 0.0 -0.072" quat="0.707107 0 0.707107 0"/>
+                <site group="3" name="left_poketip" pos="0.0 0.0 -0.152" quat="0.707107 0 0.707107 0"/>
+
+                <body name="left_wrist_camera_mount" pos="-0.0150 0.0240 -0.0315" quat="0.499798 -0.500200 0.499802 -0.500200">
+                  <inertial pos="0 0 0" mass="0.02" diaginertia="1e-5 1e-5 1e-5"/>
+                  <geom type="mesh" class="visual" mesh="wrist_camera_mount_so101_v1" rgba="1.0 0.82 0.12 1.0"/>
+                  <geom name="left_cam_mount_col" type="box" class="collision" pos="-0.030 -0.024 0.017" size="0.028 0.020 0.016" contype="2" conaffinity="5"/>
+                  <body name="left_wrist_camera" pos="-0.04941 -0.03813 0.0175" quat="0.379787 -0.596458 -0.379788 -0.596456">
+                    <inertial pos="0 0 0" mass="0.015" diaginertia="1e-5 1e-5 1e-5"/>
+                    <geom type="mesh" class="visual" mesh="wrist_camera_so101_v1" material="servo_black"/>
+                    <geom name="left_cam_col" type="box" class="collision" pos="0 0 0.010" size="0.016 0.016 0.016" contype="2" conaffinity="5"/>
+                    <camera name="left_wrist" pos="0 0 0.024" quat="0.091069 0.715304 0.692136 -0.031529" fovy="70"/>
+                  </body>
+                </body>
+
+                <body name="left_moving_jaw" pos="0.0202 0.0188 -0.0234" quat="0.707107 0.707107 0 0">
+                  <joint axis="0 0 1" name="left_gripper" type="hinge" range="-0.17453298 1.7453292" class="sts3215"/>
+                  <inertial pos="-0.00157495 -0.0300244 0.0192755" mass="0.012" fullinertia="6.61427e-06 1.89032e-06 5.28738e-06 -3.19807e-07 -5.90717e-09 -1.09945e-07"/>
+                  <geom type="mesh" class="visual" pos="0 0 0.0189" quat="1 0 0 0" mesh="moving_jaw_so101_v1" rgba="1.0 0.82 0.12 1.0"/>
+                  <!-- Full-length moving jaw collision pad down to tip y=-0.0820m (z=-0.1054m in gripper frame) -->
+                  <geom name="left_moving_jaw_pad" type="box" class="collision" pos="-0.0055 -0.0525 0.019" size="0.0045 0.0295 0.0070" contype="2" conaffinity="5" priority="2" friction="2.8 0.06 0.006" condim="4" solref="0.005 1"/>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+
+
+    <!-- ==================== RIGHT_ SO-101 ARM ==================== -->
+    <body name="right_base" pos="0.24 -0.420 0.0" quat="0.70710678 0 0 0.70710678" childclass="so101_arm">
+      <inertial pos="0.0137179 -5.19711e-05 0.0334843" mass="0.147" fullinertia="0.000114686 0.000136117 0.000130364 -4.59787e-07 4.97151e-06 9.75275e-08"/>
+      <geom type="mesh" class="visual" pos="-0.00636471 -9.94414e-05 -0.0024" quat="0.5 0.5 0.5 0.5" mesh="base_motor_holder_so101_v1" rgba="0.20 0.68 0.95 1.0"/>
+      <geom type="mesh" class="visual" pos="-0.00636471 -8.97657e-09 -0.0024" quat="0.5 0.5 0.5 0.5" mesh="base_so101_v2" rgba="0.20 0.68 0.95 1.0"/>
+      <geom type="mesh" class="visual" pos="0.0263353 -8.97657e-09 0.0437" quat="1 0 0 0" mesh="sts3215_03a_v1" material="servo_black"/>
+      <geom type="mesh" class="visual" pos="-0.0309827 -0.000199441 0.0474" quat="0.5 0.5 0.5 0.5" mesh="waveshare_mounting_plate_so101_v2" rgba="0.20 0.68 0.95 1.0"/>
+      <geom name="right_base_col" type="box" class="collision" pos="0.015 0 0.034" size="0.042 0.045 0.034" contype="4" conaffinity="3"/>
+      <site group="3" name="right_baseframe" pos="0 0 0" quat="1 0 0 0"/>
+
+      <body name="right_shoulder" pos="0.0388353 -8.97657e-09 0.0624" quat="3.56167e-16 1.22818e-15 -1 -4.14635e-16">
+        <joint axis="0 0 1" name="right_shoulder_pan" type="hinge" range="-1.91986218 1.91986218" class="sts3215"/>
+        <inertial pos="-0.0307604 -1.66727e-05 -0.0252713" mass="0.100006" fullinertia="8.3759e-05 8.10403e-05 2.39783e-05 7.55525e-08 -1.16342e-06 1.54663e-07"/>
+        <geom type="mesh" class="visual" pos="-0.0303992 0.000422241 -0.0417" quat="0.5 0.5 0.5 -0.5" mesh="sts3215_03a_v1" material="servo_black"/>
+        <geom type="mesh" class="visual" pos="-0.0675992 -0.000177759 0.0158499" quat="0.5 0.5 -0.5 0.5" mesh="motor_holder_so101_base_v1" rgba="0.20 0.68 0.95 1.0"/>
+        <geom type="mesh" class="visual" pos="0.0122008 2.22413e-05 0.0464" quat="0.707107 -0.707107 0 0" mesh="rotation_pitch_so101_v1" rgba="0.20 0.68 0.95 1.0"/>
+        <geom name="right_shoulder_col" type="box" class="collision" pos="-0.020 0 -0.010" size="0.028 0.024 0.042" contype="4" conaffinity="3"/>
+
+        <body name="right_upper_arm" pos="-0.0303992 -0.0182778 -0.0542" quat="0.5 -0.5 -0.5 -0.5">
+          <joint axis="0 0 1" name="right_shoulder_lift" type="hinge" range="-1.74532925 1.74532925" class="sts3215"/>
+          <inertial pos="-0.0898471 -0.00838224 0.0184089" mass="0.103" fullinertia="4.08002e-05 0.000147318 0.000142487 -1.97819e-05 -4.03016e-08 8.97326e-09"/>
+          <geom type="mesh" class="visual" pos="-0.11257 -0.0155 0.0187" quat="0 -0.707107 0.707107 0" mesh="sts3215_03a_v1" material="servo_black"/>
+          <geom type="mesh" class="visual" pos="-0.065085 0.012 0.0182" quat="0 1 0 0" mesh="upper_arm_so101_v1" rgba="0.20 0.68 0.95 1.0"/>
+          <geom name="right_upper_arm_col" type="box" class="collision" pos="-0.060 0.0 0.018" size="0.065 0.016 0.022" contype="4" conaffinity="3"/>
+
+          <body name="right_lower_arm" pos="-0.11257 -0.028 0" quat="0.707107 0 0 0.707107">
+            <joint axis="0 0 1" name="right_elbow_flex" type="hinge" range="-1.69 1.69" class="sts3215"/>
+            <inertial pos="-0.0980701 0.00324376 0.0182831" mass="0.104" fullinertia="2.87438e-05 0.000159844 0.00014529 7.41152e-06 1.26409e-06 -4.90188e-08"/>
+            <geom type="mesh" class="visual" pos="-0.0648499 -0.032 0.0182" quat="0 1 0 0" mesh="under_arm_so101_v1" rgba="0.20 0.68 0.95 1.0"/>
+            <geom type="mesh" class="visual" pos="-0.0648499 -0.032 0.018" quat="0 -1 0 0" mesh="motor_holder_so101_wrist_v1" rgba="0.20 0.68 0.95 1.0"/>
+            <geom type="mesh" class="visual" pos="-0.1224 0.0052 0.0187" quat="0 0 1 0" mesh="sts3215_03a_v1" material="servo_black"/>
+            <geom name="right_lower_arm_col" type="box" class="collision" pos="-0.065 0.0 0.018" size="0.065 0.016 0.022" contype="4" conaffinity="3"/>
+
+            <body name="right_wrist" pos="-0.1349 0.0052 0" quat="0.707107 0 0 -0.707107">
+              <joint axis="0 0 1" name="right_wrist_flex" type="hinge" range="-1.65806285 1.65806273" class="sts3215"/>
+              <inertial pos="-0.000103312 -0.0386143 0.0281156" mass="0.079" fullinertia="3.68263e-05 2.5391e-05 2.1e-05 1.7893e-08 -5.28128e-08 3.6412e-06"/>
+              <geom type="mesh" class="visual" pos="0 -0.0424 0.0306" quat="0.5 0.5 0.5 -0.5" mesh="sts3215_03a_no_horn_v1" material="servo_black"/>
+              <geom type="mesh" class="visual" pos="0 -0.028 0.0181" quat="0.5 -0.5 -0.5 -0.5" mesh="wrist_roll_pitch_so101_v2" rgba="0.20 0.68 0.95 1.0"/>
+              <geom name="right_wrist_col" type="box" class="collision" pos="0 -0.030 0.022" size="0.018 0.032 0.026" contype="4" conaffinity="3"/>
+
+              <body name="right_gripper" pos="0 -0.0611 0.0181" quat="0.0172091 -0.0172091 0.706897 0.706897">
+                <joint axis="0 0 1" name="right_wrist_roll" type="hinge" range="-2.7438473 2.84120631" class="sts3215"/>
+                <inertial pos="0.000213627 0.000245138 -0.025187" mass="0.087" fullinertia="2.75087e-05 4.33657e-05 3.45059e-05 -3.35241e-07 -5.7352e-06 -5.17847e-08"/>
+                <geom type="mesh" class="visual" pos="0.0077 0.0001 -0.0234" quat="0.707107 -0.707107 0 0" mesh="sts3215_03a_v1" material="servo_black"/>
+                <geom type="mesh" class="visual" pos="0 -0.000218214 0.000949706" quat="0 1 0 0" mesh="wrist_roll_follower_so101_v1" rgba="0.20 0.68 0.95 1.0"/>
+                <!-- Gripper palm housing + full-length fixed jaw collision pad down to tip z=-0.1045m -->
+                <geom name="right_gripper_palm_col" type="box" class="collision" pos="0.0 0.0 -0.022" size="0.028 0.022 0.022" contype="4" conaffinity="3"/>
+                <geom name="right_fixed_jaw_pad" type="box" class="collision" pos="-0.0135 0 -0.0750" size="0.0045 0.0065 0.0295" contype="4" conaffinity="3" priority="2" friction="1.5 0.03 0.003" condim="4"/>
+                <geom name="right_poker_tip_geom" type="box" class="collision" pos="0.0 0.0 -0.150" size="0.0060 0.0025 0.0035" contype="4" conaffinity="3" priority="2" friction="0.25 0.005 0.0005" condim="4"/>
+                <geom name="right_poker_shaft_geom" type="box" class="collision" pos="0.0 0.0 -0.125" size="0.0035 0.0025 0.025" contype="4" conaffinity="3" friction="0.25 0.005 0.0005" condim="4"/>
+                <geom type="box" class="visual" pos="0.0 0.0 -0.125" size="0.0035 0.0025 0.028" rgba="0.18 0.18 0.22 1.0"/>
+                <site group="3" name="right_gripperframe" pos="0.002 0.0 -0.072" quat="0.707107 0 0.707107 0"/>
+                <site group="3" name="right_poketip" pos="0.0 0.0 -0.152" quat="0.707107 0 0.707107 0"/>
+
+                <body name="right_wrist_camera_mount" pos="-0.0150 0.0240 -0.0315" quat="0.499798 -0.500200 0.499802 -0.500200">
+                  <inertial pos="0 0 0" mass="0.02" diaginertia="1e-5 1e-5 1e-5"/>
+                  <geom type="mesh" class="visual" mesh="wrist_camera_mount_so101_v1" rgba="0.20 0.68 0.95 1.0"/>
+                  <geom name="right_cam_mount_col" type="box" class="collision" pos="-0.030 -0.024 0.017" size="0.028 0.020 0.016" contype="4" conaffinity="3"/>
+                  <body name="right_wrist_camera" pos="-0.04941 -0.03813 0.0175" quat="0.379787 -0.596458 -0.379788 -0.596456">
+                    <inertial pos="0 0 0" mass="0.015" diaginertia="1e-5 1e-5 1e-5"/>
+                    <geom type="mesh" class="visual" mesh="wrist_camera_so101_v1" material="servo_black"/>
+                    <geom name="right_cam_col" type="box" class="collision" pos="0 0 0.010" size="0.016 0.016 0.016" contype="4" conaffinity="3"/>
+                    <camera name="right_wrist" pos="0 0 0.024" quat="0.091069 0.715304 0.692136 -0.031529" fovy="70"/>
+                  </body>
+                </body>
+
+                <body name="right_moving_jaw" pos="0.0202 0.0188 -0.0234" quat="0.707107 0.707107 0 0">
+                  <joint axis="0 0 1" name="right_gripper" type="hinge" range="-0.17453298 1.7453292" class="sts3215"/>
+                  <inertial pos="-0.00157495 -0.0300244 0.0192755" mass="0.012" fullinertia="6.61427e-06 1.89032e-06 5.28738e-06 -3.19807e-07 -5.90717e-09 -1.09945e-07"/>
+                  <geom type="mesh" class="visual" pos="0 0 0.0189" quat="1 0 0 0" mesh="moving_jaw_so101_v1" rgba="0.20 0.68 0.95 1.0"/>
+                  <!-- Full-length moving jaw collision pad down to tip y=-0.0820m (z=-0.1054m in gripper frame) -->
+                  <geom name="right_moving_jaw_pad" type="box" class="collision" pos="-0.0055 -0.0525 0.019" size="0.0045 0.0295 0.0070" contype="4" conaffinity="3" priority="2" friction="1.5 0.03 0.003" condim="4"/>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+
+    <!-- Wooden Pedestal under Jenga Tower (flush at -Y=-0.038m for Right Arm Layer-1 clearance, extended to +Y=+0.068m for Layer-1 extraction support) -->
+    <body name="jenga_pedestal" pos="0.24 0.0150 0.0100">
+      <geom name="pedestal_geom" type="box" size="0.045 0.053 0.0100" material="pedestal_mat" contype="1" conaffinity="7" friction="0.45 0.01 0.001" condim="4"/>
+    </body>
+    <!-- Target Zone on Top of Layer 5 (invisible to camera for zero color cheating) -->
+    <site name="tower_top_goal" pos="0.24 0.0 0.1080" size="0.036 0.012 0.002" type="box" rgba="0.15 0.85 0.35 0.0"/>
+    <body name="jenga_0_0" pos="0.21580 0.00000 0.02800">
+      <freejoint name="jenga_0_0_jnt"/>
+      <inertial pos="0 0 0" mass="0.024" diaginertia="1.08e-5 1.88e-6 1.15e-5"/>
+      <geom name="jenga_0_0_geom" type="box" size="0.01170 0.03600 0.00800" material="jenga_wood_light" contype="1" conaffinity="7" friction="0.28 0.005 0.0005" condim="4" solref="0.005 1"/>
+    </body>
+    <body name="jenga_0_1" pos="0.24000 0.00000 0.02800">
+      <freejoint name="jenga_0_1_jnt"/>
+      <inertial pos="0 0 0" mass="0.024" diaginertia="1.08e-5 1.88e-6 1.15e-5"/>
+      <geom name="jenga_0_1_geom" type="box" size="0.01170 0.03600 0.00800" material="jenga_wood_warm" contype="1" conaffinity="7" friction="0.28 0.005 0.0005" condim="4" solref="0.005 1"/>
+    </body>
+    <body name="jenga_0_2" pos="0.26420 0.00000 0.02800">
+      <freejoint name="jenga_0_2_jnt"/>
+      <inertial pos="0 0 0" mass="0.024" diaginertia="1.08e-5 1.88e-6 1.15e-5"/>
+      <geom name="jenga_0_2_geom" type="box" size="0.01170 0.03600 0.00800" material="jenga_wood_light" contype="1" conaffinity="7" friction="0.28 0.005 0.0005" condim="4" solref="0.005 1"/>
+    </body>
+    <body name="jenga_1_0" pos="0.24000 -0.02420 0.04400">
+      <freejoint name="jenga_1_0_jnt"/>
+      <inertial pos="0 0 0" mass="0.024" diaginertia="1.88e-6 1.08e-5 1.15e-5"/>
+      <geom name="jenga_1_0_geom" type="box" size="0.03600 0.01170 0.00800" material="jenga_wood_warm" contype="1" conaffinity="7" friction="0.28 0.005 0.0005" condim="4" solref="0.005 1"/>
+    </body>
+    <body name="jenga_1_1" pos="0.24000 0.00000 0.04400">
+      <freejoint name="jenga_1_1_jnt"/>
+      <inertial pos="0 0 0" mass="0.024" diaginertia="1.88e-6 1.08e-5 1.15e-5"/>
+      <geom name="jenga_1_1_geom" type="box" size="0.03600 0.01170 0.00800" material="jenga_wood_light" contype="1" conaffinity="7" friction="0.28 0.005 0.0005" condim="4" solref="0.005 1"/>
+    </body>
+    <body name="jenga_1_2" pos="0.24000 0.02420 0.04400">
+      <freejoint name="jenga_1_2_jnt"/>
+      <inertial pos="0 0 0" mass="0.024" diaginertia="1.88e-6 1.08e-5 1.15e-5"/>
+      <geom name="jenga_1_2_geom" type="box" size="0.03600 0.01170 0.00800" material="jenga_wood_warm" contype="1" conaffinity="7" friction="0.28 0.005 0.0005" condim="4" solref="0.005 1"/>
+    </body>
+    <body name="jenga_2_0" pos="0.21580 0.00000 0.06000">
+      <freejoint name="jenga_2_0_jnt"/>
+      <inertial pos="0 0 0" mass="0.024" diaginertia="1.08e-5 1.88e-6 1.15e-5"/>
+      <geom name="jenga_2_0_geom" type="box" size="0.01170 0.03600 0.00800" material="jenga_wood_light" contype="1" conaffinity="7" friction="0.28 0.005 0.0005" condim="4" solref="0.005 1"/>
+    </body>
+    <body name="jenga_2_1" pos="0.24000 0.00000 0.06000">
+      <freejoint name="jenga_2_1_jnt"/>
+      <inertial pos="0 0 0" mass="0.024" diaginertia="1.08e-5 1.88e-6 1.15e-5"/>
+      <geom name="jenga_2_1_geom" type="box" size="0.01170 0.03600 0.00792" material="jenga_target_mat" priority="1" contype="1" conaffinity="7" friction="0.14 0.003 0.0003" condim="4" solref="0.005 1"/>
+    </body>
+    <body name="jenga_2_2" pos="0.26420 0.00000 0.06000">
+      <freejoint name="jenga_2_2_jnt"/>
+      <inertial pos="0 0 0" mass="0.024" diaginertia="1.08e-5 1.88e-6 1.15e-5"/>
+      <geom name="jenga_2_2_geom" type="box" size="0.01170 0.03600 0.00800" material="jenga_wood_light" contype="1" conaffinity="7" friction="0.28 0.005 0.0005" condim="4" solref="0.005 1"/>
+    </body>
+    <body name="jenga_3_0" pos="0.24000 -0.02420 0.07600">
+      <freejoint name="jenga_3_0_jnt"/>
+      <inertial pos="0 0 0" mass="0.024" diaginertia="1.88e-6 1.08e-5 1.15e-5"/>
+      <geom name="jenga_3_0_geom" type="box" size="0.03600 0.01170 0.00800" material="jenga_wood_warm" contype="1" conaffinity="7" friction="0.28 0.005 0.0005" condim="4" solref="0.005 1"/>
+    </body>
+    <body name="jenga_3_1" pos="0.24000 0.00000 0.07600">
+      <freejoint name="jenga_3_1_jnt"/>
+      <inertial pos="0 0 0" mass="0.024" diaginertia="1.88e-6 1.08e-5 1.15e-5"/>
+      <geom name="jenga_3_1_geom" type="box" size="0.03600 0.01170 0.00800" material="jenga_wood_light" contype="1" conaffinity="7" friction="0.28 0.005 0.0005" condim="4" solref="0.005 1"/>
+    </body>
+    <body name="jenga_3_2" pos="0.24000 0.02420 0.07600">
+      <freejoint name="jenga_3_2_jnt"/>
+      <inertial pos="0 0 0" mass="0.024" diaginertia="1.88e-6 1.08e-5 1.15e-5"/>
+      <geom name="jenga_3_2_geom" type="box" size="0.03600 0.01170 0.00800" material="jenga_wood_warm" contype="1" conaffinity="7" friction="0.28 0.005 0.0005" condim="4" solref="0.005 1"/>
+    </body>
+    <body name="jenga_4_0" pos="0.21580 0.00000 0.09200">
+      <freejoint name="jenga_4_0_jnt"/>
+      <inertial pos="0 0 0" mass="0.024" diaginertia="1.08e-5 1.88e-6 1.15e-5"/>
+      <geom name="jenga_4_0_geom" type="box" size="0.01170 0.03600 0.00800" material="jenga_wood_light" contype="1" conaffinity="7" friction="0.28 0.005 0.0005" condim="4" solref="0.005 1"/>
+    </body>
+    <body name="jenga_4_1" pos="0.24000 0.00000 0.09200">
+      <freejoint name="jenga_4_1_jnt"/>
+      <inertial pos="0 0 0" mass="0.024" diaginertia="1.08e-5 1.88e-6 1.15e-5"/>
+      <geom name="jenga_4_1_geom" type="box" size="0.01170 0.03600 0.00800" material="jenga_wood_warm" contype="1" conaffinity="7" friction="0.28 0.005 0.0005" condim="4" solref="0.005 1"/>
+    </body>
+    <body name="jenga_4_2" pos="0.26420 0.00000 0.09200">
+      <freejoint name="jenga_4_2_jnt"/>
+      <inertial pos="0 0 0" mass="0.024" diaginertia="1.08e-5 1.88e-6 1.15e-5"/>
+      <geom name="jenga_4_2_geom" type="box" size="0.01170 0.03600 0.00800" material="jenga_wood_light" contype="1" conaffinity="7" friction="0.28 0.005 0.0005" condim="4" solref="0.005 1"/>
+    </body>
+  </worldbody>
+
+  <actuator>
+    <position class="sts3215" name="left_shoulder_pan" joint="left_shoulder_pan" forcerange="-3.35 3.35" ctrlrange="-1.91986 1.91986"/>
+    <position class="sts3215" name="left_shoulder_lift" joint="left_shoulder_lift" forcerange="-3.35 3.35" ctrlrange="-1.74533 1.74533"/>
+    <position class="sts3215" name="left_elbow_flex" joint="left_elbow_flex" forcerange="-3.35 3.35" ctrlrange="-1.69 1.69"/>
+    <position class="sts3215" name="left_wrist_flex" joint="left_wrist_flex" forcerange="-3.35 3.35" ctrlrange="-1.65806 1.65806"/>
+    <position class="sts3215" name="left_wrist_roll" joint="left_wrist_roll" forcerange="-3.35 3.35" ctrlrange="-2.74385 2.84121"/>
+    <position class="sts3215" name="left_gripper" joint="left_gripper" forcerange="-3.35 3.35" ctrlrange="-0.17453 1.74533"/>
+    <position class="sts3215" name="right_shoulder_pan" joint="right_shoulder_pan" forcerange="-3.35 3.35" ctrlrange="-1.91986 1.91986"/>
+    <position class="sts3215" name="right_shoulder_lift" joint="right_shoulder_lift" forcerange="-3.35 3.35" ctrlrange="-1.74533 1.74533"/>
+    <position class="sts3215" name="right_elbow_flex" joint="right_elbow_flex" forcerange="-3.35 3.35" ctrlrange="-1.69 1.69"/>
+    <position class="sts3215" name="right_wrist_flex" joint="right_wrist_flex" forcerange="-3.35 3.35" ctrlrange="-1.65806 1.65806"/>
+    <position class="sts3215" name="right_wrist_roll" joint="right_wrist_roll" forcerange="-3.35 3.35" ctrlrange="-2.74385 2.84121"/>
+    <position class="sts3215" name="right_gripper" joint="right_gripper" forcerange="-3.35 3.35" ctrlrange="-0.17453 1.74533"/>
+  </actuator>
+</mujoco>
